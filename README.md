@@ -4,10 +4,6 @@
 
 <sub>Official clip · <i>Chainsaw Man – The Movie: Reze Arc</i></sub>
 
-<a href="https://moh23rd.github.io/portfolio/"><img src="https://img.shields.io/badge/PORTFOLIO-VISIT-E11D2E?style=for-the-badge&amp;labelColor=0D0D0D&amp;logo=googlechrome&amp;logoColor=FFFFFF" alt="Portfolio"></a> <a href="https://github.com/Moh23rd"><img src="https://img.shields.io/badge/GITHUB-MOH23RD-0D0D0D?style=for-the-badge&amp;labelColor=E11D2E&amp;logo=github&amp;logoColor=FFFFFF" alt="GitHub"></a> <a href="https://x.com/Moh23rd"><img src="https://img.shields.io/badge/X-%40MOH23RD-0D0D0D?style=for-the-badge&amp;labelColor=E11D2E&amp;logo=x&amp;logoColor=FFFFFF" alt="X"></a> <a href="mailto:mohrd9685@gmail.com"><img src="https://img.shields.io/badge/EMAIL-SAY_HI-E11D2E?style=for-the-badge&amp;labelColor=0D0D0D&amp;logo=gmail&amp;logoColor=FFFFFF" alt="Email"></a>
-
-<a href="https://komarev.com/ghpvc/?username=Moh23rd"><img src="https://komarev.com/ghpvc/?username=Moh23rd&amp;style=for-the-badge&amp;color=E11D2E&amp;label=PROFILE+VIEWS" alt="Profile views"></a>
-
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/strip-01.png" width="100%" alt="01 // About" />
 
 </div>
@@ -62,8 +58,12 @@
 
 <a href="https://github.com/Moh23rd"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Moh23rd&amp;theme=github_dark&amp;bg_color=0D0D0D&amp;title_color=FF3B30&amp;text_color=F2E9E4&amp;icon_color=FF3B30&amp;border_color=4A0A0F&amp;chart_color=FF3B30" width="100%" alt="Moh23rd GitHub profile summary"></a>
 
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/repos-by-language.svg" width="49%" alt="Repositories by language">
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/code-by-language.svg" width="49%" alt="Top languages by code">
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/repos-by-language.svg" width="100%" alt="Repositories by language"></td>
+<td width="50%" align="center" valign="top"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/code-by-language.svg" width="100%" alt="Top languages by code"></td>
+</tr>
+</table>
 
 <p align="center"><a href="https://github.com/Moh23rd/Moh23rd/actions/workflows/stats.yml"><img src="https://github.com/Moh23rd/Moh23rd/actions/workflows/stats.yml/badge.svg?branch=main" alt="Update stats cards status"></a><br><sub>Language cards · updated daily by <a href="https://github.com/Moh23rd/Moh23rd/actions/workflows/stats.yml">GitHub Actions</a></sub></p>
 
