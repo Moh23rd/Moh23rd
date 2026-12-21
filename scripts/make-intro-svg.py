@@ -24,16 +24,16 @@ LINES = [
 # phones get a narrower canvas with a larger relative font, so the lines stay
 # readable in the small GitHub mobile column.
 VARIANTS = {
-    '': {'W': 680, 'fs': 23.0, 'icon': 0.31, 'gap': 0.50, 'speed': 520.0},
-    'mid': {'W': 580, 'fs': 21.5, 'icon': 0.31, 'gap': 0.50, 'speed': 520.0},
-    'narrow': {'W': 390, 'fs': 18.5, 'icon': 0.28, 'gap': 0.35, 'speed': 480.0},
+    '': {'W': 680, 'fs': 23.0, 'icon': 0.31, 'gap': 0.50, 'speed': 250.0},
+    'mid': {'W': 580, 'fs': 21.5, 'icon': 0.31, 'gap': 0.50, 'speed': 250.0},
+    'narrow': {'W': 390, 'fs': 18.5, 'icon': 0.28, 'gap': 0.35, 'speed': 235.0},
 }
 LINE_H_RATIO = 1.55
 BASE_Y_RATIO = 2.25
 BOTTOM_RATIO = 1.15
-START = 0.12
-MIN_DUR = 0.42
-PAUSE = 0.10
+START = 0.25
+MIN_DUR = 0.62
+PAUSE = 0.34
 
 FONT_CHARS = ''.join(sorted({ch for line in LINES for word in line for ch in word}))
 

@@ -36,10 +36,10 @@ QUOTES = [
     ('Enemies are enemies. We’re only using them.', 'Aki Hayakawa'),
     ('The secret to a happy life is to stay ignorant and foolish.', 'Quanxi'),
 ]
-TOTAL_CYCLE = 48.0  # 10 quotes, 4.8 s each
+TOTAL_CYCLE = 70.0  # 10 quotes, 7.0 s each
 SLOT = TOTAL_CYCLE / len(QUOTES)
-FADE = 0.28
-START_TYPE = 0.10
+FADE = 0.45
+START_TYPE = 0.14
 END_HOLD = 0.30  # fade starts this long before the slot ends
 # Safety margins: browser glyph rounding can make text about 3% wider than
 # the raw font metrics, so wrap a little early and give each reveal clip
@@ -194,7 +194,7 @@ def build(V, text_color, accent_color):
             f'begin="0s" repeatCount="indefinite" calcMode="linear" />'
         )
         # Type time scales with the quote length, within a pleasant range.
-        type_total = max(0.7, min(1.65, 0.35 + len(quote) * 0.021))
+        type_total = max(0.95, min(2.35, 0.45 + len(quote) * 0.028))
         weights = [max(1, len(line)) for line in lines]
         total_w = sum(weights)
         parts = [f'    <g class="q" opacity="0">', opacity_anim]
@@ -233,8 +233,8 @@ def build(V, text_color, accent_color):
         attr_x = (W - attr_w) / 2
         attr_y = attr_base
         # Reveal the attribution just after the quote text finishes.
-        attr_start = min(cursor_t, start + 1.9)
-        attr_dur = 0.28
+        attr_start = min(cursor_t, start + 2.6)
+        attr_dur = 0.48
         defs.append(
             f'      <clipPath id="q{qi}-a">\n'
             f'        <rect x="{attr_x - CLIP_PAD:.2f}" y="{attr_y - V["attr_fs"] * 1.02:.2f}" width="0" height="{V["attr_fs"] * 1.36:.2f}">\n'

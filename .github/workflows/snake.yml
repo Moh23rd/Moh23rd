@@ -13,6 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - uses: actions/checkout@v7
       - name: Generate snake SVGs
         uses: Platane/snk/svg-only@v3
         with:
@@ -20,6 +21,8 @@ jobs:
           outputs: |
             dist/snake-dark.svg?palette=github-dark&color_snake=#ff3b30&color_dots=#242021,#3d0b0e,#6e1016,#a3161f,#e11d2e
             dist/snake-light.svg?palette=github&color_snake=#c1121f&color_dots=#ece3e3,#d8a7aa,#b85c64,#9b1c26,#c1121f
+      - name: Slow down the snake animation
+        run: node scripts/slow-snake.mjs
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
