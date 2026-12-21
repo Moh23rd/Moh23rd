@@ -11,9 +11,9 @@
 
 <!-- INTRO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Share%20Tech%20Mono&weight=700&size=20&duration=700&pause=0&color=F2E9E4&center=true&vCenter=true&multiline=true&repeat=false&width=760&height=225&lines=%2F%2F%20developer%20-%20Flutter%20%2F%20JavaScript%20%2F%20CSS;%2F%2F%20clean%20UI%20%2F%20sharp%20UX;%2F%2F%20building%20EXIFolio;%2F%2F%20anime%20%2F%20gaming%20%2F%20soccer;%2F%2F%20books%20%2F%20music%20%2F%20podcasts;%2F%2F%20photography" />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Share%20Tech%20Mono&weight=700&size=20&duration=700&pause=0&color=7A0F18&center=true&vCenter=true&multiline=true&repeat=false&width=760&height=225&lines=%2F%2F%20developer%20-%20Flutter%20%2F%20JavaScript%20%2F%20CSS;%2F%2F%20clean%20UI%20%2F%20sharp%20UX;%2F%2F%20building%20EXIFolio;%2F%2F%20anime%20%2F%20gaming%20%2F%20soccer;%2F%2F%20books%20%2F%20music%20%2F%20podcasts;%2F%2F%20photography" />
-  <img src="https://readme-typing-svg.demolab.com?font=Share%20Tech%20Mono&weight=700&size=20&duration=700&pause=0&color=F2E9E4&center=true&vCenter=true&multiline=true&repeat=false&width=760&height=225&lines=%2F%2F%20developer%20-%20Flutter%20%2F%20JavaScript%20%2F%20CSS;%2F%2F%20clean%20UI%20%2F%20sharp%20UX;%2F%2F%20building%20EXIFolio;%2F%2F%20anime%20%2F%20gaming%20%2F%20soccer;%2F%2F%20books%20%2F%20music%20%2F%20podcasts;%2F%2F%20photography" width="760" alt="About Moh23rd: developer, Flutter, JavaScript, CSS, clean UI, building EXIFolio, anime, gaming, soccer, books, music, podcasts, photography" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark.svg" width="760" alt="About Moh23rd: developer — Flutter, JavaScript, CSS; clean UI, sharp UX; building EXIFolio; anime, gaming, soccer; books, music, podcasts; photography" />
 </picture>
 
 <!-- QUOTE -->
@@ -65,7 +65,7 @@
 
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=FF3B30)](https://moh23rd.github.io/portfolio/) [![GitHub](https://img.shields.io/badge/GITHUB-0D0D0D?style=for-the-badge&logo=github&logoColor=F2E9E4)](https://github.com/Moh23rd) [![X](https://img.shields.io/badge/X-0D0D0D?style=for-the-badge&logo=x&logoColor=FF3B30)](https://x.com/Moh23rd) [![Email](https://img.shields.io/badge/EMAIL-0D0D0D?style=for-the-badge&logo=gmail&logoColor=F2E9E4)](mailto:mohrd9685@gmail.com)
 
-<!-- FOOTER -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/8abe69951020795c940284d6771ce0101609bb64/assets/footer-v4.png" width="100%" alt="MOH23RD - build pretty much anything fun" />
+<!-- FOOTER LINE -->
+<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
 
 </div>
