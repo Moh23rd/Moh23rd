@@ -1,0 +1,46 @@
+name: Import profile assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          mkdir -p assets
+          curl -fsSL -o assets/hero.gif "https://tmpfiles.org/dl/1797872662.0133fd8b0c72b0b5/w8AHkXwfiuUn/hero.gif"
+          curl -fsSL -o assets/footer.gif "https://tmpfiles.org/dl/1797872663.04fc4f7097c6a4f8/wEArk4wRipdn/footer.gif"
+          curl -fsSL -o assets/sec-01.png "https://tmpfiles.org/dl/1797872663.a5604294b1988217/wjAekMwji2WX/sec-01.png"
+          curl -fsSL -o assets/sec-02.png "https://tmpfiles.org/dl/1797872664.86daa28093ae0a43/wSAukbwti9yo/sec-02.png"
+          curl -fsSL -o assets/sec-03.png "https://tmpfiles.org/dl/1797872664.b3ac51beb534aa59/wWAGk1wViTbp/sec-03.png"
+          curl -fsSL -o assets/sec-04.png "https://tmpfiles.org/dl/1797872665.7a086de8dfa1db58/weAbkRw2iD3j/sec-04.png"
+          curl -fsSL -o assets/sec-05.png "https://tmpfiles.org/dl/1797872665.8b5c79a646b15acb/wEABkxwViUQw/sec-05.png"
+          curl -fsSL -o assets/sec-06.png "https://tmpfiles.org/dl/1797872666.09a992dd588d94e5/w2AdkMwaifDZ/sec-06.png"
+          sha256sum -c <<'SUMS'
+          3d753446373e0463be43fd892b1ecb0a2514a5a8e8d40e63cb3eb2bd6624351e  assets/hero.gif
+          438f050952c1e1ba334e212661f8a9e802b91750941cda68a839e2d7f8f4587b  assets/footer.gif
+          d698619513dbc93eb363f1875e316fc23fdcfb218b7bd966a3c68a94df268222  assets/sec-01.png
+          6beb903cb8dc9fd8672de565fef814294ff1879cf5ce11b4ef8f2f90b7caa43e  assets/sec-02.png
+          117760d43a705d803d15e59768986e8659bc4c3398d9a1b90187a46b14a86ff3  assets/sec-03.png
+          4523bb0e4c8a76a93143ef5c15dfd7a55161d703c59426df683c1aed274897ba  assets/sec-04.png
+          d8fe662da12ab0ef0f5d63af0f85de99a05c374fea1e908272cb8553e626ea2f  assets/sec-05.png
+          26b73e515b2aa378870f0b9d0d00e0782142eb197797a8a75fe8af76e633bbfa  assets/sec-06.png
+          SUMS
+          base64 -d .tmp/readme.patch.gz.b64 > /tmp/readme.patch.gz
+          gzip -dc /tmp/readme.patch.gz > /tmp/readme.patch
+          git apply --check /tmp/readme.patch
+          git apply /tmp/readme.patch
+      - name: Commit assets and README
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md
+          git commit -m "Redesign profile README with Chainsaw Man theme and add animated banners"
+          git push origin HEAD:refs/heads/main
