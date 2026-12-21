@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="96" viewBox="0 0 560 96" role="img" aria-label="Quotes from Chainsaw Man">
+  <style>
+    @font-face {
+      font-family: 'EB Garamond';
+      font-style: normal;
+      font-weight: 500;
+      src: url(data:font/woff2;base64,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) format('woff2');
+    }
+  </style>
+  <defs>
+    <g id="ql0">
+      <clipPath id="q0-0">
+        <rect x="140.52" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;278.95;278.95;0" keyTimes="0;0.00208;0.02250;0.10000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q0-a">
+        <rect x="245.01" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;69.99;69.99;0" keyTimes="0;0.02292;0.02875;0.10000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql1">
+      <clipPath id="q1-0">
+        <rect x="110.40" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;339.19;339.19;0" keyTimes="0;0.10208;0.12425;0.20000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q1-a">
+        <rect x="245.01" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;69.99;69.99;0" keyTimes="0;0.12467;0.13050;0.20000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql2">
+      <clipPath id="q2-0">
+        <rect x="88.23" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;383.54;383.54;0" keyTimes="0;0.20208;0.22862;0.30000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q2-a">
+        <rect x="245.01" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;69.99;69.99;0" keyTimes="0;0.22904;0.23487;0.30000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql3">
+      <clipPath id="q3-0">
+        <rect x="19.65" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;520.70;520.70;0" keyTimes="0;0.30208;0.33387;0.40000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q3-a">
+        <rect x="245.01" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;69.99;69.99;0" keyTimes="0;0.33429;0.34013;0.40000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql4">
+      <clipPath id="q4-0">
+        <rect x="119.49" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;321.02;321.02;0" keyTimes="0;0.40208;0.42083;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q4-1">
+        <rect x="130.37" y="35.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;299.26;299.26;0" keyTimes="0;0.42125;0.43687;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q4-a">
+        <rect x="236.88" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;86.24;86.24;0" keyTimes="0;0.43729;0.44312;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql5">
+      <clipPath id="q5-0">
+        <rect x="148.74" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;262.51;262.51;0" keyTimes="0;0.50208;0.51870;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q5-1">
+        <rect x="141.59" y="35.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;276.82;276.82;0" keyTimes="0;0.51912;0.53517;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q5-a">
+        <rect x="234.28" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;91.43;91.43;0" keyTimes="0;0.53558;0.54142;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql6">
+      <clipPath id="q6-0">
+        <rect x="129.05" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;301.90;301.90;0" keyTimes="0;0.60208;0.62337;0.70000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q6-a">
+        <rect x="234.28" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;91.43;91.43;0" keyTimes="0;0.62379;0.62962;0.70000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql7">
+      <clipPath id="q7-0">
+        <rect x="71.88" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;416.23;416.23;0" keyTimes="0;0.70208;0.72644;0.80000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q7-a">
+        <rect x="241.64" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;76.71;76.71;0" keyTimes="0;0.72685;0.73269;0.80000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql8">
+      <clipPath id="q8-0">
+        <rect x="66.82" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;426.36;426.36;0" keyTimes="0;0.80208;0.82819;0.90000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q8-a">
+        <rect x="209.31" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;141.37;141.37;0" keyTimes="0;0.82860;0.83444;0.90000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+    <g id="ql9">
+      <clipPath id="q9-0">
+        <rect x="150.30" y="5.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;259.39;259.39;0" keyTimes="0;0.90208;0.91864;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q9-1">
+        <rect x="145.77" y="35.20" width="0" height="31.68">
+          <animate attributeName="width" values="0;0;268.46;268.46;0" keyTimes="0;0.91905;0.93560;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+      <clipPath id="q9-a">
+        <rect x="237.37" y="63.79" width="0" height="26.52">
+          <animate attributeName="width" values="0;0;85.27;85.27;0" keyTimes="0;0.93602;0.94185;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+        </rect>
+      </clipPath>
+    </g>
+  </defs>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.00010;0.00104;0.09417;0.10000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q0-0)">
+        <text x="142.02" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">I like the people who like me.</text>
+      </g>
+      <g clip-path="url(#q0-a)">
+        <text x="246.51" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Denji</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.10000;0.10583;0.19417;0.20000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q1-0)">
+        <text x="111.90" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">Doesn’t anyone want Denji’s heart?</text>
+      </g>
+      <g clip-path="url(#q1-a)">
+        <text x="246.51" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Denji</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.20000;0.20583;0.29417;0.30000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q2-0)">
+        <text x="89.73" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">I’m willing to die to keep living like this.</text>
+      </g>
+      <g clip-path="url(#q2-a)">
+        <text x="246.51" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Denji</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.30000;0.30583;0.39417;0.40000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q3-0)">
+        <text x="21.15" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">If dreams do come true, I wanna hug a girl before I die.</text>
+      </g>
+      <g clip-path="url(#q3-a)">
+        <text x="246.51" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Denji</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.40000;0.40583;0.49417;0.50000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q4-0)">
+        <text x="120.99" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">This is a contract. I’ll give you my</text>
+      </g>
+      <g clip-path="url(#q4-1)">
+        <text x="131.87" y="59.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">heart, so show me your dreams.</text>
+      </g>
+      <g clip-path="url(#q4-a)">
+        <text x="238.38" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Pochita</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.50000;0.50583;0.59417;0.60000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q5-0)">
+        <text x="150.24" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">You can either die as a devil</text>
+      </g>
+      <g clip-path="url(#q5-1)">
+        <text x="143.09" y="59.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">or be kept by me as a human.</text>
+      </g>
+      <g clip-path="url(#q5-a)">
+        <text x="235.78" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Makima</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.60000;0.60583;0.69417;0.70000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q6-0)">
+        <text x="130.55" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">All devils are born with a name.</text>
+      </g>
+      <g clip-path="url(#q6-a)">
+        <text x="235.78" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Makima</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.70000;0.70583;0.79417;0.80000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q7-0)">
+        <text x="73.38" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">Bow before me, human! My name is Power!</text>
+      </g>
+      <g clip-path="url(#q7-a)">
+        <text x="243.14" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Power</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.80000;0.80583;0.89417;0.90000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q8-0)">
+        <text x="68.32" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">Enemies are enemies. We’re only using them.</text>
+      </g>
+      <g clip-path="url(#q8-a)">
+        <text x="210.81" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Aki Hayakawa</text>
+      </g>
+    </g>
+    <g class="q" opacity="0">
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.90000;0.90583;0.99417;1.00000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <g clip-path="url(#q9-0)">
+        <text x="151.80" y="29.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">The secret to a happy life is</text>
+      </g>
+      <g clip-path="url(#q9-1)">
+        <text x="147.27" y="59.68" font-family="'EB Garamond', Georgia, serif" font-size="24" fill="#7A0F18" xml:space="preserve">to stay ignorant and foolish.</text>
+      </g>
+      <g clip-path="url(#q9-a)">
+        <text x="238.87" y="83.68" font-family="'EB Garamond', Georgia, serif" font-size="19.5" fill="#E11D2E" xml:space="preserve">— Quanxi</text>
+      </g>
+    </g>
+</svg>
