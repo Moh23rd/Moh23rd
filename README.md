@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- TOP CLIP -->
-<a href="https://chainsawman.dog/movie/"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/clip-flame.gif" width="680" style="border-radius:12px;" alt="Official animated clip from Chainsaw Man – The Movie: Reze Arc" /></a>
+<a href="https://chainsawman.dog/movie/"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/clip-flame.webp" width="680" alt="Official animated clip from Chainsaw Man – The Movie: Reze Arc" /></a>
 
 <!-- DIVIDER -->
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
@@ -24,7 +24,7 @@
 </picture>
 
 <!-- KEY ART -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/poster.jpg" width="300" style="border-radius:12px;" alt="Official key art for Chainsaw Man – The Movie: Reze Arc" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/poster.webp" width="300" alt="Official key art for Chainsaw Man – The Movie: Reze Arc" />
 
 <!-- DIVIDER -->
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
@@ -55,7 +55,7 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
 
 <!-- VISUAL BREAK -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/tv-key-visual-wide.jpg" width="100%" style="border-radius:12px;" alt="Chainsaw Man standing on rubble between city buildings" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/tv-key-visual-wide.webp" width="100%" alt="Chainsaw Man standing on rubble between city buildings" />
 
 <!-- DIVIDER -->
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
@@ -66,6 +66,6 @@
 [![Portfolio](https://img.shields.io/badge/PORTFOLIO-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=FF3B30)](https://moh23rd.github.io/portfolio/) [![GitHub](https://img.shields.io/badge/GITHUB-0D0D0D?style=for-the-badge&logo=github&logoColor=F2E9E4)](https://github.com/Moh23rd) [![X](https://img.shields.io/badge/X-0D0D0D?style=for-the-badge&logo=x&logoColor=FF3B30)](https://x.com/Moh23rd) [![Email](https://img.shields.io/badge/EMAIL-0D0D0D?style=for-the-badge&logo=gmail&logoColor=F2E9E4)](mailto:mohrd9685@gmail.com)
 
 <!-- FOOTER -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-v4.png" width="100%" style="border-radius:12px;" alt="MOH23RD - build pretty much anything fun" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/8abe69951020795c940284d6771ce0101609bb64/assets/footer-v4.png" width="100%" alt="MOH23RD - build pretty much anything fun" />
 
 </div>
