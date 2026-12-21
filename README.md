@@ -75,7 +75,7 @@
   <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-mid.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-wide.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" alt="MOH23RD wordmark with white Gerbera daisies on the left corners and red Gerbera daisies on the right corners" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" alt="Wilted MOH23RD wordmark with dying white daisies on the left corners and dying red daisies on the right corners" />
 </picture>
 
 </div>
