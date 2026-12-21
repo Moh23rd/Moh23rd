@@ -1,0 +1,32 @@
+name: Generate footer art
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/make-footer-svg.py
+      - .github/workflows/generate-footer-art.yml
+
+permissions:
+  contents: write
+
+jobs:
+  art:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Install font tools
+        run: pip install --quiet fonttools brotli
+      - name: Build footer graphic
+        run: python3 scripts/make-footer-svg.py
+      - name: Commit footer graphics
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/footer-*.svg
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update horror daisy footer graphics"
+          git push origin HEAD:refs/heads/main
