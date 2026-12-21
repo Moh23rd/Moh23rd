@@ -41,6 +41,13 @@ SLOT = TOTAL_CYCLE / len(QUOTES)
 FADE = 0.28
 START_TYPE = 0.10
 END_HOLD = 0.30  # fade starts this long before the slot ends
+# Safety margins: browser glyph rounding can make text about 3% wider than
+# the raw font metrics, so wrap a little early and give each reveal clip
+# generous side padding.
+WRAP_SAFETY = 1.035
+CENTER_SAFETY = 1.015
+CLIP_SAFETY = 1.05
+CLIP_PAD = 14.0
 
 VARIANTS = {
     '': {
@@ -153,7 +160,7 @@ def build(V, text_color, accent_color):
     W = V['W']
     fs = V['fs']
     max_w = W - 2 * V['pad_x']
-    wrapped = [wrap_balanced(q, max_w, fs) for q, _ in QUOTES]
+    wrapped = [wrap_balanced(q, max_w / WRAP_SAFETY, fs) for q, _ in QUOTES]
     max_lines = max(len(lines) for lines in wrapped)
     first_base = V['pad_top'] + fs * 0.82
     last_quote_base = first_base + (max_lines - 1) * V['lh']
@@ -194,15 +201,17 @@ def build(V, text_color, accent_color):
         defs.append(f'    <g id="ql{qi}">')
         cursor_t = start + START_TYPE
         for li, line in enumerate(lines):
-            width = text_width(line, fs)
+            raw_w = text_width(line, fs)
+            width = raw_w * CENTER_SAFETY
             x = (W - width) / 2
+            clip_w = raw_w * CLIP_SAFETY + 2 * CLIP_PAD
             baseline = first_base + li * V['lh']
             line_dur = max(0.16, type_total * weights[li] / total_w)
             type_end = cursor_t + line_dur
             defs.append(
                 f'      <clipPath id="q{qi}-{li}">\n'
-                f'        <rect x="{x - 1.5:.2f}" y="{baseline - fs * 1.02:.2f}" width="0" height="{fs * 1.32:.2f}">\n'
-                f'          <animate attributeName="width" values="0;0;{width + 3:.2f};{width + 3:.2f};0" '
+                f'        <rect x="{x - CLIP_PAD:.2f}" y="{baseline - fs * 1.02:.2f}" width="0" height="{fs * 1.32:.2f}">\n'
+                f'          <animate attributeName="width" values="0;0;{clip_w:.2f};{clip_w:.2f};0" '
                 f'keyTimes="0;{cursor_t / TOTAL_CYCLE:.5f};{type_end / TOTAL_CYCLE:.5f};'
                 f'{end / TOTAL_CYCLE:.5f};1" dur="{TOTAL_CYCLE:g}s" begin="0s" '
                 f'repeatCount="indefinite" calcMode="linear" />\n'
@@ -218,7 +227,9 @@ def build(V, text_color, accent_color):
             cursor_t = type_end + 0.02
         # Attribution line, centred under the quote.
         attr = f'— {who}'
-        attr_w = text_width(attr, V['attr_fs']) * 1.02
+        raw_attr_w = text_width(attr, V['attr_fs'])
+        attr_w = raw_attr_w * CENTER_SAFETY
+        attr_clip_w = raw_attr_w * CLIP_SAFETY + 2 * CLIP_PAD
         attr_x = (W - attr_w) / 2
         attr_y = attr_base
         # Reveal the attribution just after the quote text finishes.
@@ -226,8 +237,8 @@ def build(V, text_color, accent_color):
         attr_dur = 0.28
         defs.append(
             f'      <clipPath id="q{qi}-a">\n'
-            f'        <rect x="{attr_x - 1.5:.2f}" y="{attr_y - V["attr_fs"] * 1.02:.2f}" width="0" height="{V["attr_fs"] * 1.36:.2f}">\n'
-            f'          <animate attributeName="width" values="0;0;{attr_w + 3:.2f};{attr_w + 3:.2f};0" '
+            f'        <rect x="{attr_x - CLIP_PAD:.2f}" y="{attr_y - V["attr_fs"] * 1.02:.2f}" width="0" height="{V["attr_fs"] * 1.36:.2f}">\n'
+            f'          <animate attributeName="width" values="0;0;{attr_clip_w:.2f};{attr_clip_w:.2f};0" '
             f'keyTimes="0;{attr_start / TOTAL_CYCLE:.5f};{(attr_start + attr_dur) / TOTAL_CYCLE:.5f};'
             f'{end / TOTAL_CYCLE:.5f};1" dur="{TOTAL_CYCLE:g}s" begin="0s" '
             f'repeatCount="indefinite" calcMode="linear" />\n'
