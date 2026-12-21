@@ -47,8 +47,8 @@ def load_font():
         css_url = 'https://fonts.googleapis.com/css2?family=Orbitron:wght@900&display=swap'
         req = urllib.request.Request(css_url, headers=headers)
         css = urllib.request.urlopen(req, timeout=30).read().decode()
-        block = re.search(r'/\\* latin \\*/\\s*@font-face\\s*\\{([^}]+)\\}', css).group(1)
-        font_url = re.search(r'url\\((https://[^)]+)\\)', block).group(1)
+        css_latin = css.split('/* latin */', 1)[1]
+        font_url = css_latin.split('url(', 1)[1].split(')', 1)[0]
         full = tmp / 'moh-orbitron-full.woff2'
         full.write_bytes(urllib.request.urlopen(urllib.request.Request(font_url, headers=headers), timeout=30).read())
         font = TTFont(full)
