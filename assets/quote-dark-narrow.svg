@@ -11,161 +11,161 @@
     <g id="ql0">
       <clipPath id="q0-0">
         <rect x="39.30" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;269.46;269.46;0" keyTimes="0;0.00208;0.02250;0.10000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;269.46;269.46;0" keyTimes="0;0.00200;0.02043;0.10000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q0-a">
         <rect x="127.80" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.02292;0.02875;0.10000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.02071;0.02757;0.10000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql1">
       <clipPath id="q1-0">
         <rect x="13.82" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;322.17;322.17;0" keyTimes="0;0.10208;0.12425;0.20000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;322.17;322.17;0" keyTimes="0;0.10200;0.12203;0.20000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q1-a">
         <rect x="127.80" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.12467;0.13050;0.20000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.12231;0.12917;0.20000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql2">
       <clipPath id="q2-0">
         <rect x="76.56" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;192.37;192.37;0" keyTimes="0;0.20208;0.21505;0.30000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;192.37;192.37;0" keyTimes="0;0.20200;0.21373;0.30000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q2-1">
         <rect x="76.67" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;192.14;192.14;0" keyTimes="0;0.21546;0.22904;0.30000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;192.14;192.14;0" keyTimes="0;0.21402;0.22631;0.30000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q2-a">
         <rect x="127.80" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.22946;0.23529;0.30000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.22660;0.23346;0.30000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql3">
       <clipPath id="q3-0">
         <rect x="55.53" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;235.88;235.88;0" keyTimes="0;0.30208;0.31653;0.40000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;235.88;235.88;0" keyTimes="0;0.30200;0.31510;0.40000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q3-1">
         <rect x="39.69" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;268.64;268.64;0" keyTimes="0;0.31695;0.33429;0.40000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;268.64;268.64;0" keyTimes="0;0.31539;0.33111;0.40000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q3-a">
         <rect x="127.80" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.33471;0.34054;0.40000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;86.35;86.35;0" keyTimes="0;0.33140;0.33826;0.40000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql4">
       <clipPath id="q4-0">
         <rect x="21.50" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;306.27;306.27;0" keyTimes="0;0.40208;0.42083;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;306.27;306.27;0" keyTimes="0;0.40200;0.42012;0.50000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q4-1">
         <rect x="30.71" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;287.22;287.22;0" keyTimes="0;0.42125;0.43687;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;287.22;287.22;0" keyTimes="0;0.42041;0.43551;0.50000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q4-a">
         <rect x="120.96" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;100.51;100.51;0" keyTimes="0;0.43729;0.44312;0.50000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;100.51;100.51;0" keyTimes="0;0.43580;0.44266;0.50000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql5">
       <clipPath id="q5-0">
         <rect x="46.25" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;255.07;255.07;0" keyTimes="0;0.50208;0.51870;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;255.07;255.07;0" keyTimes="0;0.50200;0.51707;0.60000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q5-1">
         <rect x="40.20" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;267.59;267.59;0" keyTimes="0;0.51912;0.53517;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;267.59;267.59;0" keyTimes="0;0.51736;0.53191;0.60000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q5-a">
         <rect x="118.77" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;105.03;105.03;0" keyTimes="0;0.53558;0.54142;0.60000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;105.03;105.03;0" keyTimes="0;0.53220;0.53906;0.60000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql6">
       <clipPath id="q6-0">
         <rect x="29.59" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;289.53;289.53;0" keyTimes="0;0.60208;0.62337;0.70000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;289.53;289.53;0" keyTimes="0;0.60200;0.62123;0.70000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q6-a">
         <rect x="118.77" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;105.03;105.03;0" keyTimes="0;0.62379;0.62962;0.70000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;105.03;105.03;0" keyTimes="0;0.62151;0.62837;0.70000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql7">
       <clipPath id="q7-0">
         <rect x="59.97" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;226.68;226.68;0" keyTimes="0;0.70208;0.71554;0.80000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;226.68;226.68;0" keyTimes="0;0.70200;0.71417;0.80000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q7-1">
         <rect x="79.43" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;186.42;186.42;0" keyTimes="0;0.71596;0.72685;0.80000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;186.42;186.42;0" keyTimes="0;0.71446;0.72431;0.80000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q7-a">
         <rect x="124.97" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;92.21;92.21;0" keyTimes="0;0.72727;0.73310;0.80000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;92.21;92.21;0" keyTimes="0;0.72460;0.73146;0.80000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql8">
       <clipPath id="q8-0">
         <rect x="72.15" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;201.48;201.48;0" keyTimes="0;0.80208;0.81451;0.90000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;201.48;201.48;0" keyTimes="0;0.80200;0.81325;0.90000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q8-1">
         <rect x="62.97" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;220.49;220.49;0" keyTimes="0;0.81493;0.82860;0.90000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;220.49;220.49;0" keyTimes="0;0.81354;0.82591;0.90000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q8-a">
         <rect x="97.74" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;148.53;148.53;0" keyTimes="0;0.82902;0.83485;0.90000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;148.53;148.53;0" keyTimes="0;0.82620;0.83306;0.90000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
     <g id="ql9">
       <clipPath id="q9-0">
         <rect x="47.57" y="6.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;252.34;252.34;0" keyTimes="0;0.90208;0.91864;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;252.34;252.34;0" keyTimes="0;0.90200;0.91701;1.00000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q9-1">
         <rect x="43.73" y="31.00" width="0" height="26.40">
-          <animate attributeName="width" values="0;0;260.28;260.28;0" keyTimes="0;0.91905;0.93560;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;260.28;260.28;0" keyTimes="0;0.91730;0.93231;1.00000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
       <clipPath id="q9-a">
         <rect x="121.37" y="54.57" width="0" height="22.44">
-          <animate attributeName="width" values="0;0;99.66;99.66;0" keyTimes="0;0.93602;0.94185;1.00000;1" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+          <animate attributeName="width" values="0;0;99.66;99.66;0" keyTimes="0;0.93260;0.93946;1.00000;1" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
         </rect>
       </clipPath>
     </g>
   </defs>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.00010;0.00104;0.09417;0.10000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.00010;0.00071;0.09357;0.10000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q0-0)">
         <text x="53.30" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">I like the people who like me.</text>
       </g>
@@ -174,7 +174,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.10000;0.10583;0.19417;0.20000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.10000;0.10643;0.19357;0.20000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q1-0)">
         <text x="27.82" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">Doesn’t anyone want Denji’s heart?</text>
       </g>
@@ -183,7 +183,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.20000;0.20583;0.29417;0.30000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.20000;0.20643;0.29357;0.30000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q2-0)">
         <text x="90.56" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">I’m willing to die to</text>
       </g>
@@ -195,7 +195,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.30000;0.30583;0.39417;0.40000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.30000;0.30643;0.39357;0.40000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q3-0)">
         <text x="69.53" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">If dreams do come true, I</text>
       </g>
@@ -207,7 +207,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.40000;0.40583;0.49417;0.50000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.40000;0.40643;0.49357;0.50000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q4-0)">
         <text x="35.50" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">This is a contract. I’ll give you my</text>
       </g>
@@ -219,7 +219,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.50000;0.50583;0.59417;0.60000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.50000;0.50643;0.59357;0.60000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q5-0)">
         <text x="60.25" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">You can either die as a devil</text>
       </g>
@@ -231,7 +231,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.60000;0.60583;0.69417;0.70000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.60000;0.60643;0.69357;0.70000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q6-0)">
         <text x="43.59" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">All devils are born with a name.</text>
       </g>
@@ -240,7 +240,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.70000;0.70583;0.79417;0.80000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.70000;0.70643;0.79357;0.80000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q7-0)">
         <text x="73.97" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">Bow before me, human!</text>
       </g>
@@ -252,7 +252,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.80000;0.80583;0.89417;0.90000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.80000;0.80643;0.89357;0.90000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q8-0)">
         <text x="86.15" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">Enemies are enemies.</text>
       </g>
@@ -264,7 +264,7 @@
       </g>
     </g>
     <g class="q" opacity="0">
-      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.90000;0.90583;0.99417;1.00000;1.00000" dur="48s" begin="0s" repeatCount="indefinite" calcMode="linear" />
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0.00000;0.90000;0.90643;0.99357;1.00000;1.00000" dur="70s" begin="0s" repeatCount="indefinite" calcMode="linear" />
       <g clip-path="url(#q9-0)">
         <text x="61.57" y="26.40" font-family="'EB Garamond', Georgia, serif" font-size="20" fill="#F2E9E4" xml:space="preserve">The secret to a happy life is</text>
       </g>

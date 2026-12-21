@@ -10,27 +10,27 @@
   <defs>
     <clipPath id="c0">
       <rect x="67.58" y="25.80" width="0" height="34.40">
-        <animate attributeName="width" from="0" to="444.84" begin="0.12s" dur="0.86s" fill="freeze" calcMode="linear" />
+        <animate attributeName="width" from="0" to="444.84" begin="0.25s" dur="1.78s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c1">
       <rect x="172.61" y="59.12" width="0" height="34.40">
-        <animate attributeName="width" from="0" to="234.78" begin="1.08s" dur="0.45s" fill="freeze" calcMode="linear" />
+        <animate attributeName="width" from="0" to="234.78" begin="2.37s" dur="0.94s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c2">
       <rect x="152.62" y="92.45" width="0" height="34.40">
-        <animate attributeName="width" from="0" to="274.77" begin="1.63s" dur="0.53s" fill="freeze" calcMode="linear" />
+        <animate attributeName="width" from="0" to="274.77" begin="3.65s" dur="1.10s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c3">
       <rect x="146.70" y="125.78" width="0" height="34.40">
-        <animate attributeName="width" from="0" to="286.60" begin="2.26s" dur="0.55s" fill="freeze" calcMode="linear" />
+        <animate attributeName="width" from="0" to="286.60" begin="5.09s" dur="1.15s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c4">
       <rect x="216.25" y="159.10" width="0" height="34.40">
-        <animate attributeName="width" from="0" to="147.49" begin="2.91s" dur="0.42s" fill="freeze" calcMode="linear" />
+        <animate attributeName="width" from="0" to="147.49" begin="6.58s" dur="0.62s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
   </defs>
