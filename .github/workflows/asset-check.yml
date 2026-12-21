@@ -1,0 +1,19 @@
+name: Check README images
+
+on:
+  schedule:
+    # Every Monday at 06:43 UTC, before the weekly portfolio build.
+    - cron: '43 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v7
+      - name: Check every README image
+        run: python3 scripts/check-readme-assets.py
