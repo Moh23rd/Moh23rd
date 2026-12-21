@@ -11,16 +11,24 @@
 
 <!-- INTRO -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark.svg" width="760" alt="About Moh23rd: developer — Flutter, JavaScript, CSS; clean UI, sharp UX; building EXIFolio; anime, gaming, soccer; books, music, podcasts; photography" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-narrow.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light-narrow.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-mid.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light-mid.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-wide.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light-wide.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-wide.svg" alt="About Moh23rd: developer — Flutter, JavaScript, CSS; clean UI, sharp UX; anime, gaming, soccer; books, music, podcasts; photography" />
 </picture>
 
 <!-- QUOTE -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=EB%20Garamond&weight=500&size=28&duration=3500&pause=2000&color=F2E9E4&center=true&vCenter=true&repeat=true&width=900&height=64&lines=%22I%20like%20the%20people%20who%20like%20me.%22%20%E2%80%94%20Denji;%22Doesn%27t%20anyone%20want%20Denji%27s%20heart%3F%22%20%E2%80%94%20Denji;%22I%27m%20willing%20to%20die%20to%20keep%20living%20like%20this.%22%20%E2%80%94%20Denji;%22If%20dreams%20do%20come%20true%2C%20I%20wanna%20hug%20a%20girl%20before%20I%20die.%22%20%E2%80%94%20Denji;%22This%20is%20a%20contract.%20I%27ll%20give%20you%20my%20heart%2C%20so%20show%20me%20your%20dreams.%22%20%E2%80%94%20Pochita;%22You%20can%20either%20die%20as%20a%20devil%20or%20be%20kept%20by%20me%20as%20a%20human.%22%20%E2%80%94%20Makima;%22All%20devils%20are%20born%20with%20a%20name.%22%20%E2%80%94%20Makima;%22Bow%20before%20me%2C%20human%21%20My%20name%20is%20Power%21%22%20%E2%80%94%20Power;%22Enemies%20are%20enemies.%20We%27re%20only%20using%20them.%22%20%E2%80%94%20Aki%20Hayakawa;%22The%20secret%20to%20a%20happy%20life%20is%20to%20stay%20ignorant%20and%20foolish.%22%20%E2%80%94%20Quanxi" />
-  <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=EB%20Garamond&weight=500&size=28&duration=3500&pause=2000&color=7A0F18&center=true&vCenter=true&repeat=true&width=900&height=64&lines=%22I%20like%20the%20people%20who%20like%20me.%22%20%E2%80%94%20Denji;%22Doesn%27t%20anyone%20want%20Denji%27s%20heart%3F%22%20%E2%80%94%20Denji;%22I%27m%20willing%20to%20die%20to%20keep%20living%20like%20this.%22%20%E2%80%94%20Denji;%22If%20dreams%20do%20come%20true%2C%20I%20wanna%20hug%20a%20girl%20before%20I%20die.%22%20%E2%80%94%20Denji;%22This%20is%20a%20contract.%20I%27ll%20give%20you%20my%20heart%2C%20so%20show%20me%20your%20dreams.%22%20%E2%80%94%20Pochita;%22You%20can%20either%20die%20as%20a%20devil%20or%20be%20kept%20by%20me%20as%20a%20human.%22%20%E2%80%94%20Makima;%22All%20devils%20are%20born%20with%20a%20name.%22%20%E2%80%94%20Makima;%22Bow%20before%20me%2C%20human%21%20My%20name%20is%20Power%21%22%20%E2%80%94%20Power;%22Enemies%20are%20enemies.%20We%27re%20only%20using%20them.%22%20%E2%80%94%20Aki%20Hayakawa;%22The%20secret%20to%20a%20happy%20life%20is%20to%20stay%20ignorant%20and%20foolish.%22%20%E2%80%94%20Quanxi" />
-  <img src="https://readme-typing-svg.demolab.com?font=EB%20Garamond&weight=500&size=28&duration=3500&pause=2000&color=F2E9E4&center=true&vCenter=true&repeat=true&width=900&height=64&lines=%22I%20like%20the%20people%20who%20like%20me.%22%20%E2%80%94%20Denji;%22Doesn%27t%20anyone%20want%20Denji%27s%20heart%3F%22%20%E2%80%94%20Denji;%22I%27m%20willing%20to%20die%20to%20keep%20living%20like%20this.%22%20%E2%80%94%20Denji;%22If%20dreams%20do%20come%20true%2C%20I%20wanna%20hug%20a%20girl%20before%20I%20die.%22%20%E2%80%94%20Denji;%22This%20is%20a%20contract.%20I%27ll%20give%20you%20my%20heart%2C%20so%20show%20me%20your%20dreams.%22%20%E2%80%94%20Pochita;%22You%20can%20either%20die%20as%20a%20devil%20or%20be%20kept%20by%20me%20as%20a%20human.%22%20%E2%80%94%20Makima;%22All%20devils%20are%20born%20with%20a%20name.%22%20%E2%80%94%20Makima;%22Bow%20before%20me%2C%20human%21%20My%20name%20is%20Power%21%22%20%E2%80%94%20Power;%22Enemies%20are%20enemies.%20We%27re%20only%20using%20them.%22%20%E2%80%94%20Aki%20Hayakawa;%22The%20secret%20to%20a%20happy%20life%20is%20to%20stay%20ignorant%20and%20foolish.%22%20%E2%80%94%20Quanxi" width="900" alt="Quotes from Chainsaw Man" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-dark-narrow.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-light-narrow.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-dark-mid.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-light-mid.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-dark-wide.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-light-wide.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/quote-dark-wide.svg" alt="Quotes from Chainsaw Man" />
 </picture>
 
 <!-- KEY ART -->
@@ -36,12 +44,11 @@
 
 <a href="https://github.com/Moh23rd"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Moh23rd&amp;theme=github_dark&amp;bg_color=0D0D0D&amp;title_color=FF3B30&amp;text_color=F2E9E4&amp;icon_color=FF3B30&amp;border_color=4A0A0F&amp;chart_color=FF3B30" width="100%" alt="Moh23rd GitHub profile summary" /></a>
 
-<table>
-<tr>
-<td width="50%" align="center" valign="top"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/repos-by-language.svg" width="100%" alt="Repositories by language" /></td>
-<td width="50%" align="center" valign="top"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/code-by-language.svg" width="100%" alt="Top languages by code" /></td>
-</tr>
-</table>
+<picture>
+  <source media="(max-width: 480px)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/language-cards-narrow.svg" />
+  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/language-cards-mid.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/language-cards-wide.svg" alt="Language stats: repositories by language and top languages by code" />
+</picture>
 
 <img width="100%" src="https://streak-stats.demolab.com/?user=Moh23rd&amp;theme=dark&amp;hide_border=true&amp;ring=FF3B30&amp;fire=E11D2E&amp;currStreakLabel=FF3B30&amp;background=0D0D0D&amp;stroke=FF3B3020&amp;sideLabels=F2E9E4&amp;dates=F2E9E4&amp;currStreakNum=F2E9E4&amp;sideNums=F2E9E4" alt="Moh23rd GitHub streak stats" />
 
@@ -63,7 +70,7 @@
 <!-- SAY HI -->
 <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=40&duration=1000&pause=0&color=E11D2E&center=true&vCenter=true&repeat=false&width=520&height=72&stroke=E11D2E&strokeWidth=1&lines=SAY%20HI" alt="SAY HI" />
 
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=FF3B30)](https://moh23rd.github.io/portfolio/) [![GitHub](https://img.shields.io/badge/GITHUB-0D0D0D?style=for-the-badge&logo=github&logoColor=F2E9E4)](https://github.com/Moh23rd) [![X](https://img.shields.io/badge/X-0D0D0D?style=for-the-badge&logo=x&logoColor=FF3B30)](https://x.com/Moh23rd) [![Email](https://img.shields.io/badge/EMAIL-0D0D0D?style=for-the-badge&logo=gmail&logoColor=F2E9E4)](mailto:mohrd9685@gmail.com)
+[![Portfolio](https://img.shields.io/badge/PORTFOLIO-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=FF3B30)](https://moh23rd.github.io/portfolio/) [![X](https://img.shields.io/badge/X-0D0D0D?style=for-the-badge&logo=x&logoColor=FF3B30)](https://x.com/Moh23rd) [![Email](https://img.shields.io/badge/EMAIL-0D0D0D?style=for-the-badge&logo=gmail&logoColor=F2E9E4)](mailto:mohrd9685@gmail.com)
 
 <!-- FOOTER LINE -->
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
