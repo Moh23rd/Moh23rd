@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build wide visual from official TV key visual
+      - name: Download wide visual
         run: |
-          curl -fsSL https://chainsawman.dog/tvseries/assets/img/index/main_img.jpg -o /tmp/main_img.jpg
           mkdir -p assets/official
-          convert /tmp/main_img.jpg -crop 1600x890+160+560 +repage -resize 1200x668! -strip -interlace Plane -quality 74 assets/official/tv-key-visual-wide.jpg
+          curl -fsSL "https://tmpfiles.org/dl/1797879174.da98c955db231fe8/wfA1kpgtAAkh/tv-key-visual-wide.jpg" -o assets/official/tv-key-visual-wide.jpg
+          file assets/official/tv-key-visual-wide.jpg
           ls -la assets/official/tv-key-visual-wide.jpg
       - name: Commit image
         run: |
