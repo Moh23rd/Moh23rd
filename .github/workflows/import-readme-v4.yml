@@ -1,0 +1,38 @@
+name: Import profile assets
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Download and verify assets
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 -o "assets/strip-01.png" "https://tmpfiles.org/dl/1797876499.1aa89a206a98096d/wmAPkRftZzUN/strip-01.png"
+          curl -fsSL --retry 2 -o "assets/strip-02.png" "https://tmpfiles.org/dl/1797876501.b99acfb6620d35b5/wKAfk3fSZjoU/strip-02.png"
+          curl -fsSL --retry 2 -o "assets/strip-03.png" "https://tmpfiles.org/dl/1797876505.30af1e6e1678c8de/w8A1k2foZNbL/strip-03.png"
+          curl -fsSL --retry 2 -o "assets/strip-04.png" "https://tmpfiles.org/dl/1797876507.8eec51335f0e5047/wrAfk4fNZA1k/strip-04.png"
+          curl -fsSL --retry 2 -o "assets/footer-v4.png" "https://tmpfiles.org/dl/1797876511.c6dea0d7027a2f65/wTASkufFZbFP/footer.png"
+          sha256sum -c <<'SUMS'
+          2dabf676a05fd2370a9119094153fa84c3dff445cb35089bbb3f0e3c3d5169c5  assets/strip-01.png
+          f064ea8fd62ec8d7fefebf82b871b79ea8a694464cdb6da22e2d8a05cd61aa69  assets/strip-02.png
+          e424c656fcae91a8a0ec35955634075771090e4c058fbe6af2b2031c073651a9  assets/strip-03.png
+          c185c826bbff7feaddfa4d41788b0011612f035befa59e47f085fef19cea95bb  assets/strip-04.png
+          75171f15876b23ee60a7b8089fe0a7ea54ce5eee5ef94d29fa0ea24accb08b80  assets/footer-v4.png
+          SUMS
+          GITHUB_TOKEN="${{ secrets.GITHUB_TOKEN }}" node scripts/stats.mjs
+          git rm -f assets/banner.png assets/footer.png assets/sec-01.png assets/sec-02.png assets/sec-03.png assets/sec-04.png assets/sec-05.png assets/sec-06.png assets/sec-07.png assets/official/clip-boom.gif assets/official/clip-chainsaw.gif
+      - name: Commit assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Add README strips, footer and red language cards"
+          git push origin HEAD:refs/heads/main
