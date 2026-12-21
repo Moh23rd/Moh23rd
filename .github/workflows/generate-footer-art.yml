@@ -19,6 +19,22 @@ jobs:
           ref: main
       - name: Install font tools
         run: pip install --quiet fonttools brotli
+      - name: Fix font lookup in footer generator
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('scripts/make-footer-svg.py')
+          s = p.read_text()
+          start = s.index("        block = re.search(")
+          end = s.index("        full = tmp / 'moh-orbitron-full.woff2'")
+          new = ("        css_latin = css.split('/* latin */', 1)[1]\n"
+                 "        font_url = css_latin.split('url(', 1)[1].split(')', 1)[0]\n")
+          s = s[:start] + new + s[end:]
+          bs = chr(92)
+          s = s.replace('{' + bs + '"' + bs + '"', '{ ""'.replace(' ', ''))
+          p.write_text(s)
+          print('fixed font lookup')
+          PY
       - name: Build footer graphic
         run: python3 scripts/make-footer-svg.py
       - name: Commit footer graphics
@@ -26,7 +42,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/footer-*.svg
+          git add scripts/make-footer-svg.py assets/footer-*.svg
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Update horror daisy footer graphics"
+          git commit -m "Fix footer font lookup and add horror daisy footer graphics"
           git push origin HEAD:refs/heads/main
