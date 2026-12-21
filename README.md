@@ -7,7 +7,7 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
 
 <!-- HEADER -->
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=44&duration=1000&pause=0&color=FF3B30&center=true&vCenter=true&repeat=false&width=560&height=76&stroke=FF3B30&strokeWidth=1&lines=MOH23RD" alt="MOH23RD" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=44&duration=2400&pause=0&color=FF3B30&center=true&vCenter=true&repeat=false&width=560&height=76&stroke=FF3B30&strokeWidth=1&lines=MOH23RD" alt="MOH23RD" />
 
 <!-- INTRO -->
 <picture>
@@ -38,7 +38,7 @@
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
 
 <!-- GITHUB STATS -->
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=40&duration=1000&pause=0&color=E11D2E&center=true&vCenter=true&repeat=false&width=680&height=72&stroke=E11D2E&strokeWidth=1&lines=GITHUB%20STATS" alt="GITHUB STATS" />
+<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=40&duration=2600&pause=0&color=E11D2E&center=true&vCenter=true&repeat=false&width=680&height=72&stroke=E11D2E&strokeWidth=1&lines=GITHUB%20STATS" alt="GITHUB STATS" />
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D" alt="" />
 
@@ -67,12 +67,15 @@
 <!-- DIVIDER -->
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
 
-<!-- SAY HI -->
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=40&duration=1000&pause=0&color=E11D2E&center=true&vCenter=true&repeat=false&width=520&height=72&stroke=E11D2E&strokeWidth=1&lines=SAY%20HI" alt="SAY HI" />
-
-[![Portfolio](https://img.shields.io/badge/PORTFOLIO-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=FF3B30)](https://moh23rd.github.io/portfolio/) [![X](https://img.shields.io/badge/X-0D0D0D?style=for-the-badge&logo=x&logoColor=FF3B30)](https://x.com/Moh23rd) [![Email](https://img.shields.io/badge/EMAIL-0D0D0D?style=for-the-badge&logo=gmail&logoColor=F2E9E4)](mailto:mohrd9685@gmail.com)
-
-<!-- FOOTER LINE -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
+<!-- FOOTER -->
+<picture>
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-narrow.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-narrow.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-mid.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-mid.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-wide.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" alt="MOH23RD wordmark with white Gerbera daisies on the left corners and red Gerbera daisies on the right corners" />
+</picture>
 
 </div>

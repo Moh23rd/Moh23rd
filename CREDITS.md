@@ -7,11 +7,11 @@ This profile README is fan-made. It is not affiliated with the owners of Chainsa
 - **Official animated clip used at the top:** Sony Pictures on GIPHY — https://giphy.com/gifs/sonypictures-chainsaw-man-movie-the-1RR5COYayq9lC3hiax
 - **Official key art:** chainsawman.dog — https://chainsawman.dog/movie/
 - **Wide visual break:** cropped from the official TV anime key visual on chainsawman.dog — https://chainsawman.dog/tvseries/
-- **Contribution snake:** Platane/snk — https://github.com/Platane/snk
+- **Contribution snake:** Platane/snk — https://github.com/Platane/snk (the SVG loop is slowed by `scripts/slow-snake.mjs`)
 - **Profile summary and streak cards:** github-profile-summary-cards (https://github.com/vn7n24fzkq/github-profile-summary-cards) and streak-stats.demolab.com (https://github.com/DenverCoder1/github-readme-streak-stats).
 - **Language cards:** built in this repository by `scripts/stats.mjs` and updated by `.github/workflows/stats.yml`.
 - **Intro graphic and font:** built in this repository by `scripts/make-intro-svg.py` (wide, mid and narrow versions), using Share Tech Mono by Carrois Type Design (SIL Open Font License) — https://fonts.google.com/specimen/Share+Tech+Mono
 - **Quote graphic and font:** built in this repository by `scripts/make-quote-svg.py` (wide, mid and narrow versions), using EB Garamond by Georg Duffner and Octavio Pardo (SIL Open Font License) — https://fonts.google.com/specimen/EB+Garamond
+- **Footer graphic and font:** built in this repository by `scripts/make-footer-svg.py` (wide, mid and narrow versions), using Bagel Fat One by Kyungwon Kim and JAMO (SIL Open Font License) — https://fonts.google.com/specimen/Bagel+Fat+One
 - **Animated typing text:** readme-typing-svg by DenverCoder1 — https://github.com/DenverCoder1/readme-typing-svg
 - **Divider lines:** capsule-render — https://github.com/kyechan99/capsule-render
-- **Badges:** shields.io — https://shields.io
