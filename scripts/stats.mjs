@@ -1,4 +1,4 @@
-// Builds two language stat cards for the profile README.
+// Builds the language stat cards for the profile README.
 // All colours stay in the red, black and cream palette.
 // Usage: node scripts/stats.mjs            (writes ../assets/stats/)
 //        node scripts/stats.mjs <outDir>   (writes to another folder)
@@ -62,54 +62,175 @@ function formatBytes(bytes) {
   return `${bytes} B`;
 }
 
-function renderCard({ title, meta, aria, rows }) {
-  const W = 520;
-  const H = 200;
-  const barX = 22;
-  const barY = 64;
-  const barW = W - barX * 2;
-  const barH = 20;
+// Large card layout, used for the single cards and the side-by-side pair.
+const WIDE = {
+  W: 520,
+  H: 200,
+  pad: 22,
+  accentY: 21,
+  accentH: 17,
+  accentW: 4,
+  titleX: 34,
+  titleY: 35,
+  titleFs: 14.5,
+  titleLs: 1.3,
+  metaY: 34,
+  metaFs: 10.5,
+  metaLs: 1.2,
+  lineY: 50,
+  barY: 64,
+  barH: 20,
+  barRx: 6,
+  colGap: 20,
+  rowY: [116, 142, 168],
+  rowTop: 10,
+  nameFs: 13.5,
+  pctFs: 12.5,
+  square: 10,
+};
+
+// Compact layouts for the stacked pairs on tablets and phones.
+const MID = {
+  W: 500,
+  H: 138,
+  pad: 16,
+  accentY: 16,
+  accentH: 15,
+  accentW: 4,
+  titleX: 29,
+  titleY: 28,
+  titleFs: 14,
+  titleLs: 1.1,
+  metaY: 27,
+  metaFs: 10.5,
+  metaLs: 1.0,
+  lineY: 38,
+  barY: 48,
+  barH: 14,
+  barRx: 5,
+  colGap: 16,
+  rowY: [83, 104, 125],
+  rowTop: 10,
+  nameFs: 13.5,
+  pctFs: 12,
+  square: 10,
+};
+
+const NARROW = {
+  W: 300,
+  H: 116,
+  pad: 12,
+  accentY: 12,
+  accentH: 13,
+  accentW: 4,
+  titleX: 24,
+  titleY: 23,
+  titleFs: 12,
+  titleLs: 0.7,
+  metaY: 22,
+  metaFs: 8.5,
+  metaLs: 0.7,
+  lineY: 33,
+  barY: 42,
+  barH: 11,
+  barRx: 5,
+  colGap: 10,
+  rowY: [71, 88, 105],
+  rowTop: 9,
+  nameFs: 12.5,
+  pctFs: 10.5,
+  square: 9,
+};
+
+// One card drawn at (ox, oy) inside a parent SVG. Layouts:
+// wide -> 520x200 card, compact -> the MID or NARROW card.
+function cardMarkup({ title, meta, rows, layout: L, ox = 0, oy = 0, clipId = 'bar', wide = true }) {
+  const W = L.W;
+  const H = L.H;
+  const barX = L.pad;
+  const barY = L.barY;
+  const barW = W - L.pad * 2;
   const total = rows.reduce((sum, r) => sum + r.value, 0) || 1;
 
   let cursor = barX;
   const segments = rows.map((row, i) => {
     const last = i === rows.length - 1;
     const width = last ? barX + barW - cursor : Math.round((row.value / total) * barW);
-    const rect = `<rect x="${cursor.toFixed(1)}" y="${barY}" width="${width}" height="${barH}" fill="${row.color}"/>`;
+    const rect = `<rect x="${(ox + cursor).toFixed(1)}" y="${oy + barY}" width="${width}" height="${L.barH}" fill="${row.color}"/>`;
     cursor += width;
     return rect;
   });
 
   const perCol = Math.ceil(rows.length / 2);
-  const colX = [22, 270];
-  const rowY = [116, 142, 168];
+  const colW = (barW - L.colGap) / 2;
   const legend = rows
     .map((row, i) => {
       const col = i < perCol ? 0 : 1;
       const line = i < perCol ? i : i - perCol;
-      const x = colX[col];
-      const y = rowY[line];
-      const right = x + 228;
+      const x = L.pad + col * (colW + L.colGap);
+      const y = L.rowY[line];
+      const right = x + colW;
       return [
-        `<rect x="${x}" y="${y - 10}" width="10" height="10" rx="2" fill="${row.color}"/>`,
-        `<text x="${x + 18}" y="${y}" font-family="${SANS}" font-size="13.5" fill="${C.cream}">${escapeXml(row.name)}</text>`,
-        `<text x="${right}" y="${y}" text-anchor="end" font-family="${MONO}" font-size="12.5" fill="${C.muted}">${row.percent}%</text>`,
+        `<rect x="${ox + x}" y="${oy + y - L.rowTop}" width="${L.square}" height="${L.square}" rx="2" fill="${row.color}"/>`,
+        `<text x="${ox + x + L.square + 7}" y="${oy + y}" font-family="${SANS}" font-size="${L.nameFs}" fill="${C.cream}">${escapeXml(row.name)}</text>`,
+        `<text x="${ox + right}" y="${oy + y}" text-anchor="end" font-family="${MONO}" font-size="${L.pctFs}" fill="${C.muted}">${row.percent}%</text>`,
       ].join('');
     })
     .join('');
 
+  const radius = wide ? 14 : 12;
+  return [
+    `<rect x="${ox + 0.5}" y="${oy + 0.5}" width="${W - 1}" height="${H - 1}" rx="${radius}" fill="${C.bg}" stroke="${C.border}"/>`,
+    `<rect x="${ox + L.pad}" y="${oy + L.accentY}" width="${L.accentW}" height="${L.accentH}" fill="${C.red}"/>`,
+    `<text x="${ox + L.titleX}" y="${oy + L.titleY}" font-family="${SANS}" font-size="${L.titleFs}" font-weight="700" letter-spacing="${L.titleLs}" fill="${C.red}">${escapeXml(title)}</text>`,
+    `<text x="${ox + W - L.pad}" y="${oy + L.metaY}" text-anchor="end" font-family="${MONO}" font-size="${L.metaFs}" letter-spacing="${L.metaLs}" fill="${C.muted}">${escapeXml(meta)}</text>`,
+    `<line x1="${ox + L.pad}" y1="${oy + L.lineY}" x2="${ox + W - L.pad}" y2="${oy + L.lineY}" stroke="${C.border}"/>`,
+    `<rect x="${ox + barX}" y="${oy + barY}" width="${barW}" height="${L.barH}" rx="${L.barRx}" fill="${C.track}"/>`,
+    `<g clip-path="url(#${clipId})">${segments.join('')}</g>`,
+    legend,
+  ].join('');
+}
+
+function clipMarkup({ layout: L, ox = 0, oy = 0, clipId = 'bar' }) {
+  const barX = L.pad;
+  const barW = L.W - L.pad * 2;
+  return `<clipPath id="${clipId}"><rect x="${ox + barX}" y="${oy + L.barY}" width="${barW}" height="${L.barH}" rx="${L.barRx}"/></clipPath>`;
+}
+
+function renderCard(params) {
+  const { title, meta, aria, rows } = params;
+  const body = cardMarkup({ ...params, layout: WIDE });
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE.W}" height="${WIDE.H}" viewBox="0 0 ${WIDE.W} ${WIDE.H}" role="img" aria-label="${escapeXml(aria)}">
+  <defs>
+    ${clipMarkup({ layout: WIDE, clipId: 'bar' })}
+  </defs>
+  <g>${body}</g>
+</svg>
+`;
+}
+
+function renderCombined({ W, H, aria, cards }) {
+  const defs = cards.map((card) => clipMarkup({ layout: card.layout, ox: card.ox, oy: card.oy, clipId: card.clipId })).join('\n    ');
+  const groups = cards
+    .map(
+      (card) =>
+        `<g>${cardMarkup({
+          title: card.title,
+          meta: card.meta,
+          rows: card.rows,
+          layout: card.layout,
+          ox: card.ox,
+          oy: card.oy,
+          clipId: card.clipId,
+          wide: card.layout === WIDE,
+        })}</g>`
+    )
+    .join('\n  ');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeXml(aria)}">
   <defs>
-    <clipPath id="bar"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6"/></clipPath>
+    ${defs}
   </defs>
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="14" fill="${C.bg}" stroke="${C.border}"/>
-  <rect x="22" y="21" width="4" height="17" fill="${C.red}"/>
-  <text x="34" y="35" font-family="${SANS}" font-size="14.5" font-weight="700" letter-spacing="1.3" fill="${C.red}">${escapeXml(title)}</text>
-  <text x="${W - 22}" y="34" text-anchor="end" font-family="${MONO}" font-size="10.5" letter-spacing="1.2" fill="${C.muted}">${escapeXml(meta)}</text>
-  <line x1="22" y1="50" x2="${W - 22}" y2="50" stroke="${C.border}"/>
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="${C.track}"/>
-  <g clip-path="url(#bar)">${segments.join('')}</g>
-  ${legend}
+  ${groups}
 </svg>
 `;
 }
@@ -158,22 +279,64 @@ async function main() {
   );
 
   const repoCount = repoCard.rows.reduce((sum, r) => sum + r.value, 0);
-  const reposSvg = renderCard({
+  const reposInfo = {
     title: 'REPOSITORIES BY LANGUAGE',
     meta: `${repoCount} REPOS`,
     aria: 'Repositories by primary language',
     rows: repoCard.rows,
-  });
-  const codeSvg = renderCard({
+  };
+  const codeInfo = {
     title: 'TOP LANGUAGES BY CODE',
     meta: formatBytes(codeCard.total),
     aria: 'Top languages by code size',
     rows: codeCard.rows,
+  };
+  const reposSvg = renderCard(reposInfo);
+  const codeSvg = renderCard(codeInfo);
+
+  // Side-by-side pair for wide screens.
+  const wideGap = 20;
+  const wideW = WIDE.W * 2 + wideGap;
+  const wideSvg = renderCombined({
+    W: wideW,
+    H: WIDE.H,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: WIDE, ox: 0, oy: 0, clipId: 'cards-wide-repos' },
+      { ...codeInfo, layout: WIDE, ox: WIDE.W + wideGap, oy: 0, clipId: 'cards-wide-code' },
+    ],
+  });
+
+  // Stacked pair for tablets (two 500px cards).
+  const midGap = 14;
+  const midSvg = renderCombined({
+    W: MID.W,
+    H: MID.H * 2 + midGap,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: MID, ox: 0, oy: 0, clipId: 'cards-mid-repos' },
+      { ...codeInfo, layout: MID, ox: 0, oy: MID.H + midGap, clipId: 'cards-mid-code' },
+    ],
+  });
+
+  // Stacked pair for phones (two 300px cards).
+  const narrowGap = 10;
+  const narrowSvg = renderCombined({
+    W: NARROW.W,
+    H: NARROW.H * 2 + narrowGap,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: NARROW, ox: 0, oy: 0, clipId: 'cards-narrow-repos' },
+      { ...codeInfo, layout: NARROW, ox: 0, oy: NARROW.H + narrowGap, clipId: 'cards-narrow-code' },
+    ],
   });
 
   await mkdir(OUT_DIR, { recursive: true });
   await writeFile(path.join(OUT_DIR, 'repos-by-language.svg'), reposSvg);
   await writeFile(path.join(OUT_DIR, 'code-by-language.svg'), codeSvg);
+  await writeFile(path.join(OUT_DIR, 'language-cards-wide.svg'), wideSvg);
+  await writeFile(path.join(OUT_DIR, 'language-cards-mid.svg'), midSvg);
+  await writeFile(path.join(OUT_DIR, 'language-cards-narrow.svg'), narrowSvg);
 
   console.log('Repositories:', repoCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
   console.log('Code:', codeCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
