@@ -52,6 +52,7 @@ jobs:
             exit 0
           fi
           git commit -m "Rebuild narrow footer GIFs"
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/main
       - name: Open or update failure alert
         if: failure()

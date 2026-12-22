@@ -28,6 +28,7 @@ jobs:
           git add assets/stats
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -m "Update language stats cards"
+          git pull --rebase origin main
           git push origin HEAD:refs/heads/main
       - name: Open or update failure alert
         if: failure()
