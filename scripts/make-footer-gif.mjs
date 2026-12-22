@@ -87,7 +87,7 @@ async function main() {
       if (!/<animate(?:Transform|Motion)?\b/.test(source)) {
         throw new Error(`No SMIL animations found in ${svgPath}`);
       }
-      const svg = source.replace(/dur=\"[^\"]+\"/g, `dur=\"${LOOP_SECONDS}s\"`);
+      const svg = source.replace(/dur="[^"]+"/g, `dur="${LOOP_SECONDS}s"`);
       const framesDir = path.join(tmp, `frames-${theme.name}`);
       fs.mkdirSync(framesDir, { recursive: true });
 
