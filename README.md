@@ -53,9 +53,9 @@
 <img width="100%" src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/cards/streak.svg" alt="Moh23rd GitHub streak stats" />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-light.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-dark.svg" width="100%" alt="Animated contribution snake eating my GitHub contribution graph" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-dark.svg" width="100%" alt="Animated contribution snake eating my GitHub contribution graph" />
 </picture>
 
 <!-- DIVIDER -->
