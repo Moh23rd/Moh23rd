@@ -42,7 +42,7 @@
 
 <img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D" alt="" />
 
-<a href="https://github.com/Moh23rd"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Moh23rd&amp;theme=github_dark&amp;bg_color=0D0D0D&amp;title_color=FF3B30&amp;text_color=F2E9E4&amp;icon_color=FF3B30&amp;border_color=4A0A0F&amp;chart_color=FF3B30" width="100%" alt="Moh23rd GitHub profile summary" /></a>
+<a href="https://github.com/Moh23rd"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/cards/profile-summary.svg" width="100%" alt="Moh23rd GitHub profile summary" /></a>
 
 <picture>
   <source media="(max-width: 480px)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/language-cards-narrow.svg" />
@@ -50,7 +50,7 @@
   <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/stats/language-cards-wide.svg" alt="Language stats: repositories by language and top languages by code" />
 </picture>
 
-<img width="100%" src="https://streak-stats.demolab.com/?user=Moh23rd&amp;theme=dark&amp;hide_border=true&amp;ring=FF3B30&amp;fire=E11D2E&amp;currStreakLabel=FF3B30&amp;background=0D0D0D&amp;stroke=FF3B3020&amp;sideLabels=F2E9E4&amp;dates=F2E9E4&amp;currStreakNum=F2E9E4&amp;sideNums=F2E9E4" alt="Moh23rd GitHub streak stats" />
+<img width="100%" src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/cards/streak.svg" alt="Moh23rd GitHub streak stats" />
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-dark.svg" />

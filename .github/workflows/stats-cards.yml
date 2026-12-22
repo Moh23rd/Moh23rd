@@ -1,0 +1,40 @@
+name: Update streak and summary cards
+
+on:
+  schedule:
+    # Every 3 hours at :23 UTC, away from the top of the hour.
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-cards
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Fetch streak and profile summary cards
+        run: python3 scripts/fetch-stat-cards.py
+
+      - name: Commit cards
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/cards/profile-summary.svg assets/cards/streak.svg
+          if git diff --cached --quiet; then
+            echo "No card changes"
+            exit 0
+          fi
+          git commit -m "Update streak and summary cards"
+          git push origin HEAD:refs/heads/main

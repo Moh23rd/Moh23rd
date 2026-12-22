@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Fetches the streak and profile summary cards into assets/cards/.
+
+The README loads the saved SVG files from this repository. That avoids the
+long image cache on the card services' own URLs. Run from the repo root:
+
+    python3 scripts/fetch-stat-cards.py
+
+Each request carries a fresh query value so the services do not return an
+old cached copy. Both responses must be valid SVG cards with the expected
+text. If either request fails, the workflow fails and the old files stay.
+"""
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT_DIR = ROOT / 'assets' / 'cards'
+TIMEOUT = 30
+TRIES = 3
+MAX_BYTES = 256 * 1024
+HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (compatible; moh23rd-profile-card-refresh/1.0)',
+    'Accept': 'image/svg+xml,image/*;q=0.8,*/*;q=0.1',
+}
+CARDS = [
+    {
+        'name': 'profile-summary',
+        'url': (
+            'https://github-profile-summary-cards.vercel.app/api/cards/profile-details'
+            '?username=Moh23rd&theme=github_dark&bg_color=0D0D0D&title_color=FF3B30'
+            '&text_color=F2E9E4&icon_color=FF3B30&border_color=4A0A0F&chart_color=FF3B30'
+        ),
+        'texts': ('Contributions on GitHub',),
+    },
+    {
+        'name': 'streak',
+        'url': (
+            'https://streak-stats.demolab.com/?user=Moh23rd&theme=dark&hide_border=true'
+            '&ring=FF3B30&fire=E11D2E&currStreakLabel=FF3B30&background=0D0D0D'
+            '&stroke=FF3B3020&sideLabels=F2E9E4&dates=F2E9E4&currStreakNum=F2E9E4'
+            '&sideNums=F2E9E4'
+        ),
+        'texts': ('Total Contributions', 'Current Streak', 'Longest Streak'),
+    },
+]
+
+
+def fetch(url):
+    sep = '&' if '?' in url else '?'
+    bust = f'{url}{sep}_refresh={time.time_ns()}'
+    last_error = 'request failed'
+    for attempt in range(TRIES):
+        try:
+            request = urllib.request.Request(bust, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                status = response.status
+                data = response.read(MAX_BYTES + 1)
+            if status != 200:
+                last_error = f'HTTP {status}'
+                break
+            if len(data) > MAX_BYTES:
+                raise ValueError(f'response is larger than {MAX_BYTES // 1024} KB')
+            return data.decode('utf-8')
+        except urllib.error.HTTPError as error:
+            last_error = f'HTTP {error.code}'
+            if error.code not in (429, 500, 502, 503, 504):
+                break
+        except Exception as error:
+            last_error = f'{type(error).__name__}: {error}'
+        if attempt + 1 < TRIES:
+            time.sleep(2 * (attempt + 1))
+    raise RuntimeError(last_error)
+
+
+def validate(card, text):
+    stripped = text.strip()
+    if not (stripped.startswith('<svg') or stripped.startswith('<?xml')):
+        raise ValueError('response is not an SVG')
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as error:
+        raise ValueError(f'invalid SVG: {error}') from error
+    if root.tag.split('}')[-1].lower() != 'svg':
+        raise ValueError(f'XML root is {root.tag}, not svg')
+    if '<script' in text.lower():
+        raise ValueError('SVG contains a script')
+    for phrase in card['texts']:
+        if phrase not in text:
+            raise ValueError(f'SVG is missing "{phrase}"')
+
+
+def main():
+    results = []
+    for card in CARDS:
+        print(f"Fetching {card['name']} card")
+        try:
+            text = fetch(card['url'])
+            validate(card, text)
+        except Exception as error:
+            print(f"ERROR: {card['name']}: {error}", file=sys.stderr)
+            return 1
+        results.append((card['name'], text))
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for name, text in results:
+        destination = OUT_DIR / f'{name}.svg'
+        destination.write_text(text, encoding='utf-8')
+        print(f"Saved {destination.relative_to(ROOT)} ({len(text.encode('utf-8'))} bytes)")
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
