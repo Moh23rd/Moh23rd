@@ -12,7 +12,7 @@
 //   - ffmpeg on PATH (or set FFMPEG=/path/to/ffmpeg)
 //
 // The settings are fixed so a rebuild matches the committed files:
-// 3x resolution (1020x378), 16 second loop, 10 fps and a 256-colour palette.
+// 2x resolution (680x252), 16 second loop, 10 fps and a 256-colour palette.
 // Every SMIL duration is set to the loop length, so the GIF loops cleanly.
 //
 // Frames are drawn on the theme background, then that exact background colour
@@ -33,7 +33,7 @@ const ASSETS = path.join(ROOT, 'assets');
 
 const WIDTH = 340;
 const HEIGHT = 126;
-const SCALE = 3;
+const SCALE = 2;
 const LOOP_SECONDS = 16;
 const FPS = 10;
 const PALETTE_COLORS = 256;
@@ -87,7 +87,7 @@ async function main() {
       if (!/<animate(?:Transform|Motion)?\b/.test(source)) {
         throw new Error(`No SMIL animations found in ${svgPath}`);
       }
-      const svg = source.replace(/dur="[^"]+"/g, `dur="${LOOP_SECONDS}s"`);
+      const svg = source.replace(/dur=\"[^\"]+\"/g, `dur=\"${LOOP_SECONDS}s\"`);
       const framesDir = path.join(tmp, `frames-${theme.name}`);
       fs.mkdirSync(framesDir, { recursive: true });
 
