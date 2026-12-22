@@ -1,0 +1,81 @@
+name: Watch scheduled updates
+
+on:
+  schedule:
+    # Every 3 hours at :17 UTC, between the card refresh runs.
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  issues: write
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check each scheduled update had a good run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          now=$(date -u +%s)
+          actions_url="https://github.com/${GH_REPO}/actions/workflows"
+
+          open_issue() {
+            gh issue list --state open --limit 100 --json number,title \
+              --jq "[.[] | select(.title == \"$1\") | .number][0] // \"\""
+          }
+
+          check() {
+            local workflow="$1" label="$2" stopped_title="$3" failed_title="$4" limit_hours="$5"
+            local latest created url stale created_ts age existing_stopped body
+            latest=$(gh api "repos/${GH_REPO}/actions/workflows/${workflow}/runs?branch=main&status=success&per_page=1" \
+              --jq '(.["workflow_runs"][0] // {}) | [(.created_at // ""), (.html_url // "")] | @tsv')
+            created=$(printf '%s' "$latest" | cut -f1)
+            url=$(printf '%s' "$latest" | cut -f2)
+            stale=1
+            if [ -n "$created" ]; then
+              created_ts=$(date -u -d "$created" +%s)
+              age=$((now - created_ts))
+              if [ "$age" -le $((limit_hours * 3600)) ]; then
+                stale=0
+              fi
+            fi
+            existing_stopped=$(open_issue "$stopped_title")
+            if [ "$stale" = "1" ]; then
+              if [ -n "$(open_issue "$failed_title")" ]; then
+                echo "$workflow: late, but a failure alert is already open"
+                return 0
+              fi
+              if [ -n "$existing_stopped" ]; then
+                echo "$workflow: stopped alert already open (#$existing_stopped)"
+                return 0
+              fi
+              if [ -n "$created" ]; then
+                body="The ${label} has not had a successful run since ${created} (more than ${limit_hours} hours ago). The schedule may have stopped. @Moh23rd see the workflow: ${actions_url}/${workflow} and the last good run: ${url}"
+              else
+                body="The ${label} has no successful run in its history. The schedule may have stopped. @Moh23rd see the workflow: ${actions_url}/${workflow}"
+              fi
+              gh issue create --title "$stopped_title" --body "$body"
+              echo "$workflow: opened stopped alert"
+            else
+              if [ -n "$existing_stopped" ]; then
+                gh issue close "$existing_stopped" --comment "The ${label} is running again. The last good run was ${created}. @Moh23rd see: ${url}"
+                echo "$workflow: closed stopped alert (#$existing_stopped)"
+              else
+                echo "$workflow: OK (last good run ${created})"
+              fi
+            fi
+          }
+
+          check "stats-cards.yml" "3-hour card refresh" "Card refresh has stopped" "Card refresh failed" 9
+          check "stats.yml" "language card update" "Language card update has stopped" "Language card update failed" 30
+          check "snake.yml" "snake update" "Snake update has stopped" "Snake update failed" 30
+          check "asset-check.yml" "README check" "README check has stopped" "README check failed" 30

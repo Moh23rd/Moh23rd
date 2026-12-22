@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 jobs:
   stats:
@@ -30,34 +29,3 @@ jobs:
           git commit -m "Update language stats cards"
           git pull --rebase origin main
           git push origin HEAD:refs/heads/main
-      - name: Open or update failure alert
-        if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          existing=$(gh issue list --state open --limit 100 --json number,title \
-            --jq '.[] | select(.title == "Language card update failed") | .number' | head -n 1)
-          body="The language card update failed. The saved cards stay as they are until a later run succeeds. @Moh23rd see the run: $RUN_URL"
-          if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
-          else
-            gh issue create --title "Language card update failed" --body "$body"
-          fi
-
-      - name: Close failure alert after a good run
-        if: success()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          existing=$(gh issue list --state open --limit 100 --json number,title \
-            --jq '.[] | select(.title == "Language card update failed") | .number' | head -n 1)
-          if [ -n "$existing" ]; then
-            gh issue close "$existing" --comment "The language card update works again. The cards are updating. @Moh23rd see the run: $RUN_URL"
-          fi

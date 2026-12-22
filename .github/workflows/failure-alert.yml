@@ -1,0 +1,114 @@
+name: Report workflow failures
+
+on:
+  workflow_run:
+    workflows:
+      - "Update streak and summary cards"
+      - "Update stats cards"
+      - "Generate snake"
+      - "Rebuild footer GIFs"
+      - "Check README images and links"
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      workflow_file:
+        description: "Workflow file name for a test alert"
+        required: true
+        type: choice
+        options:
+          - stats-cards.yml
+          - stats.yml
+          - snake.yml
+          - footer-gif.yml
+          - asset-check.yml
+      result:
+        description: "Result to report"
+        required: true
+        type: choice
+        options:
+          - success
+          - failure
+
+permissions:
+  issues: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open or close the alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_PATH: ${{ github.event.workflow_run.path }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          INPUT_WORKFLOW: ${{ inputs.workflow_file }}
+          INPUT_RESULT: ${{ inputs.result }}
+          TEST_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            path=".github/workflows/${INPUT_WORKFLOW}"
+            conclusion="$INPUT_RESULT"
+            run_url="$TEST_URL"
+          else
+            path="$RUN_PATH"
+            conclusion="$RUN_CONCLUSION"
+            run_url="$RUN_URL"
+          fi
+
+          case "$path" in
+            .github/workflows/stats-cards.yml)
+              title="Card refresh failed"
+              failed="The 3-hour card refresh failed. The saved cards stay as they are until a later run succeeds. @Moh23rd see the run: $run_url"
+              fixed="The card refresh works again. The cards are updating. @Moh23rd see the run: $run_url"
+              ;;
+            .github/workflows/stats.yml)
+              title="Language card update failed"
+              failed="The language card update failed. The saved cards stay as they are until a later run succeeds. @Moh23rd see the run: $run_url"
+              fixed="The language card update works again. The cards are updating. @Moh23rd see the run: $run_url"
+              ;;
+            .github/workflows/snake.yml)
+              title="Snake update failed"
+              failed="The snake update failed. The saved snake images stay as they are until a later run succeeds. @Moh23rd see the run: $run_url"
+              fixed="The snake update works again. The snake images are updating. @Moh23rd see the run: $run_url"
+              ;;
+            .github/workflows/footer-gif.yml)
+              title="Footer GIF rebuild failed"
+              failed="The footer GIF rebuild failed. The saved GIFs stay as they are until a later run succeeds. @Moh23rd see the run: $run_url"
+              fixed="The footer GIF rebuild works again. The GIFs are updating. @Moh23rd see the run: $run_url"
+              ;;
+            .github/workflows/asset-check.yml)
+              title="README check failed"
+              failed="The README image and link check failed. A README image or link may be missing or broken. @Moh23rd see the run: $run_url"
+              fixed="The README image and link check works again. All README images and links load. @Moh23rd see the run: $run_url"
+              ;;
+            *)
+              echo "Not a watched workflow path: $path"
+              exit 0
+              ;;
+          esac
+
+          open_issue=$(gh issue list --state open --limit 100 --json number,title \
+            --jq "[.[] | select(.title == \"$title\") | .number][0] // \"\"")
+
+          case "$conclusion" in
+            failure|timed_out)
+              if [ -n "$open_issue" ]; then
+                gh issue comment "$open_issue" --body "$failed"
+              else
+                gh issue create --title "$title" --body "$failed"
+              fi
+              ;;
+            success)
+              if [ -n "$open_issue" ]; then
+                gh issue close "$open_issue" --comment "$fixed"
+              fi
+              ;;
+            *)
+              echo "No alert for result: $conclusion"
+              ;;
+          esac
