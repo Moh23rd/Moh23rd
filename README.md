@@ -69,8 +69,8 @@
 
 <!-- FOOTER -->
 <picture>
-  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-narrow.svg" />
-  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-narrow.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-narrow.gif" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-narrow.gif" />
   <source media="(max-width: 1100px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-mid.svg" />
   <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-mid.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" />
