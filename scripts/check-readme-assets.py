@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Checks every image that the profile README loads.
+"""Checks every image and link in the profile README.
 
-The README uses images from GitHub and from a few outside image services
-(typing text, dividers, stats cards, streak card). This script requests each
-image, checks that it is a real image, and writes a short report. A broken or
-missing image fails the run; a slow image is marked SLOW in the report.
+The README loads images saved in this repository, the snake on the output
+branch, and the profile views badge from hits.sh. This script requests each
+image and checks that it is a real image. It also requests every plain link in
+README.md and CREDITS.md. A broken or missing image or link fails the run; a
+slow response is marked SLOW in the report, and a site that blocks automated
+checks (HTTP 401, 403, 405, 406 or 429) is marked BLOCKED and does not fail the
+run.
 """
 import concurrent.futures
 import os
@@ -19,13 +22,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / 'README.md'
+CREDITS = ROOT / 'CREDITS.md'
 SLOW_MS = 8000
 TIMEOUT = 25
 TRIES = 3
 MAX_BYTES = 8 * 1024 * 1024
+LINK_READ_BYTES = 64 * 1024
+BLOCKED_CODES = (401, 403, 405, 406, 429)
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (compatible; moh23rd-profile-image-check/1.0)',
     'Accept': 'image/svg+xml,image/webp,image/png,image/*;q=0.8,*/*;q=0.1',
+}
+LINK_HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (compatible; moh23rd-profile-link-check/1.0)',
+    'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
 }
 
 
@@ -33,16 +43,38 @@ def read_image_urls(path):
     """Return every image URL from src and srcset, in README order."""
     text = path.read_text(encoding='utf-8')
     urls = []
-    for value in re.findall(r'\b(?:src|srcset)="([^"]+)"', text):
+
+    def add(value, many):
         # README markdown escapes literal ampersands as &amp;. Only undo that;
         # HTML5 unescaping would turn '&center=true' into '¢er=true'.
         value = value.replace('&amp;', '&')
-        for part in value.split(','):
+        # Only srcset is a comma-separated list. A URL in src can contain
+        # commas (for example a color list), so keep src as one value.
+        for part in (value.split(',') if many else [value]):
             bits = part.strip().split()
             if not bits:
                 continue
             url = bits[0]
             if url.startswith(('http://', 'https://')) and url not in urls:
+                urls.append(url)
+
+    for value in re.findall(r'\bsrc="([^"]+)"', text):
+        add(value, False)
+    for value in re.findall(r'\bsrcset="([^"]+)"', text):
+        add(value, True)
+    return urls
+
+
+def read_link_urls(paths, image_urls):
+    """Return every plain URL in the given files, except image URLs."""
+    urls = []
+    for path in paths:
+        if not path.exists():
+            continue
+        text = path.read_text(encoding='utf-8')
+        for found in re.findall(r"https?://[^\s<>()]+", text):
+            url = found.rstrip('.,;:')
+            if url and url not in image_urls and url not in urls:
                 urls.append(url)
     return urls
 
@@ -136,6 +168,63 @@ def check_one(url):
     }
 
 
+def check_link(url):
+    started = time.monotonic()
+    last_error = 'request failed'
+    for attempt in range(TRIES):
+        try:
+            request = urllib.request.Request(url, headers=LINK_HEADERS)
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                status = getattr(response, 'status', 200)
+                final_url = response.geturl()
+                response.read(LINK_READ_BYTES)
+            ms = int((time.monotonic() - started) * 1000)
+            if status != 200:
+                last_error = f'HTTP {status}'
+                break
+            return {
+                'url': url,
+                'ok': True,
+                'blocked': False,
+                'ms': ms,
+                'status': status,
+                'final_url': final_url,
+                'slow': ms > SLOW_MS,
+                'error': '',
+            }
+        except urllib.error.HTTPError as error:
+            if error.code in BLOCKED_CODES:
+                ms = int((time.monotonic() - started) * 1000)
+                return {
+                    'url': url,
+                    'ok': True,
+                    'blocked': True,
+                    'ms': ms,
+                    'status': error.code,
+                    'final_url': url,
+                    'slow': False,
+                    'error': f'HTTP {error.code} (site blocks automated checks)',
+                }
+            last_error = f'HTTP {error.code}'
+            if error.code not in (408, 500, 502, 503, 504):
+                break
+        except Exception as error:  # network errors, timeouts and bad URLs
+            last_error = f'{type(error).__name__}: {error}'
+        if attempt + 1 < TRIES:
+            time.sleep(2 * (attempt + 1))
+    ms = int((time.monotonic() - started) * 1000)
+    return {
+        'url': url,
+        'ok': False,
+        'blocked': False,
+        'ms': ms,
+        'status': 0,
+        'final_url': url,
+        'slow': False,
+        'error': last_error,
+    }
+
+
 def short_url(url):
     return url if len(url) <= 120 else url[:117] + '...'
 
@@ -144,49 +233,85 @@ def main():
     if not README.exists():
         print(f'README.md not found at {README}', file=sys.stderr)
         return 1
-    urls = read_image_urls(README)
-    if not urls:
+    image_urls = read_image_urls(README)
+    if not image_urls:
         print('No image URLs found in README.md', file=sys.stderr)
         return 1
-    print(f'Checking {len(urls)} README images...', flush=True)
-    results = []
+    link_urls = read_link_urls([README, CREDITS], set(image_urls))
+    print(f'Checking {len(image_urls)} README images...', flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(check_one, url) for url in urls]
-        for future in futures:
-            results.append(future.result())
-
-    passed = [r for r in results if r['ok']]
-    failed = [r for r in results if not r['ok']]
-    slow = [r for r in passed if r['slow']]
-
-    for r in results:
+        image_results = list(pool.map(check_one, image_urls))
+    passed_images = [r for r in image_results if r['ok']]
+    failed_images = [r for r in image_results if not r['ok']]
+    slow_images = [r for r in passed_images if r['slow']]
+    for r in image_results:
         if r['ok']:
             label = 'SLOW' if r['slow'] else 'OK  '
             print(f"{label} {r['ms']:5d} ms  {r['bytes']:7d} B  {r['kind']:<14} {short_url(r['url'])}")
         else:
             print(f"FAIL {r['ms']:5d} ms  {r['error']}: {short_url(r['url'])}")
 
+    link_results = []
+    if link_urls:
+        print(f'\nChecking {len(link_urls)} README and CREDITS links...', flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            link_results = list(pool.map(check_link, link_urls))
+    passed_links = [r for r in link_results if r['ok'] and not r['blocked']]
+    blocked_links = [r for r in link_results if r['ok'] and r['blocked']]
+    failed_links = [r for r in link_results if not r['ok']]
+    slow_links = [r for r in passed_links if r['slow']]
+    for r in link_results:
+        if r['ok'] and r['blocked']:
+            print(f"SKIP {r['ms']:5d} ms  {r['error']}  {short_url(r['url'])}")
+        elif r['ok']:
+            label = 'SLOW' if r['slow'] else 'OK  '
+            redirect = f" -> {short_url(r['final_url'])}" if r['final_url'] != r['url'] else ''
+            print(f"{label} {r['ms']:5d} ms  HTTP {r['status']}  {short_url(r['url'])}{redirect}")
+        else:
+            print(f"FAIL {r['ms']:5d} ms  {r['error']}: {short_url(r['url'])}")
+
     lines = [
-        '# README image check',
+        '# README image and link check',
         '',
-        f"Checked {len(results)} images: {len(passed)} passed, {len(failed)} failed, {len(slow)} slow (over {SLOW_MS // 1000} s).",
+        f"Checked {len(image_results)} images: {len(passed_images)} passed, {len(failed_images)} failed, {len(slow_images)} slow (over {SLOW_MS // 1000} s).",
         '',
         '| Result | Time | Size | Type | URL |',
         '| --- | --- | --- | --- | --- |',
     ]
-    for r in results:
+    for r in image_results:
         state = 'FAIL' if not r['ok'] else ('SLOW' if r['slow'] else 'OK')
         detail = r['error'] if not r['ok'] else r['kind']
         lines.append(
             f"| {state} | {r['ms']} ms | {r['bytes']} B | {detail} | {r['url'].replace('|', '%7C')} |"
+        )
+    lines += [
+        '',
+        f"Checked {len(link_results)} links: {len(passed_links)} passed, {len(blocked_links)} blocked, {len(failed_links)} failed, {len(slow_links)} slow (over {SLOW_MS // 1000} s).",
+        '',
+        '| Result | Time | HTTP | Detail | URL |',
+        '| --- | --- | --- | --- | --- |',
+    ]
+    for r in link_results:
+        if not r['ok']:
+            state = 'FAIL'
+            detail = r['error'].replace('|', '%7C')
+        elif r['blocked']:
+            state = 'BLOCKED'
+            detail = r['error'].replace('|', '%7C')
+        else:
+            state = 'SLOW' if r['slow'] else 'OK'
+            detail = r['final_url'] if r['final_url'] != r['url'] else ''
+        lines.append(
+            f"| {state} | {r['ms']} ms | {r['status']} | {detail} | {r['url'].replace('|', '%7C')} |"
         )
     lines.append('')
     report = '\n'.join(lines)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:
             handle.write(report + '\n')
-    print(f'\n{len(passed)} passed, {len(failed)} failed, {len(slow)} slow')
-    return 1 if failed else 0
+    print(f'\nImages: {len(passed_images)} passed, {len(failed_images)} failed, {len(slow_images)} slow')
+    print(f'Links: {len(passed_links)} passed, {len(blocked_links)} blocked, {len(failed_links)} failed, {len(slow_links)} slow')
+    return 1 if (failed_images or failed_links) else 0
 
 
 if __name__ == '__main__':
