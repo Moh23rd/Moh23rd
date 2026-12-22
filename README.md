@@ -9,9 +9,6 @@
 <!-- HEADER -->
 <img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=44&duration=2400&pause=0&color=FF3B30&center=true&vCenter=true&repeat=false&width=560&height=76&stroke=FF3B30&strokeWidth=1&lines=MOH23RD" alt="MOH23RD" />
 
-<!-- PROFILE VIEWS -->
-<a href="https://hits.sh/github.com/Moh23rd/Moh23rd/"><img src="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" alt="Profile views" /></a>
-
 <!-- INTRO -->
 <picture>
   <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-narrow.svg" />
@@ -80,5 +77,8 @@
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-light-wide.svg" />
   <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/footer-dark-wide.svg" alt="Wilted MOH23RD wordmark with dying white daisies on the left corners and dying red daisies on the right corners" />
 </picture>
+
+<!-- PROFILE VIEWS -->
+<a href="https://hits.sh/github.com/Moh23rd/Moh23rd/"><img src="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" alt="Profile views" /></a>
 
 </div>
