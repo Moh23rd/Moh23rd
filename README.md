@@ -53,9 +53,9 @@
 <img width="100%" src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/cards/streak.svg" alt="Moh23rd GitHub streak stats" />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-light.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/output/snake-dark.svg" width="100%" alt="Animated contribution snake eating my GitHub contribution graph" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-light.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/output/snake-dark.svg" width="100%" alt="Animated contribution snake eating my GitHub contribution graph" />
 </picture>
 
 <!-- DIVIDER -->
@@ -79,10 +79,10 @@
 </picture>
 
 <!-- PROFILE VIEWS -->
-<a href="https://hits.sh/github.com/Moh23rd/Moh23rd/"><picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=5A0D15&color=E11D2E&style=for-the-badge&logo=github" />
   <source media="(prefers-color-scheme: light)" srcset="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" />
   <img src="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" alt="Profile views" />
-</picture></a>
+</picture>
 
 </div>
