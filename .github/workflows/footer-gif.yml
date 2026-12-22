@@ -1,0 +1,54 @@
+name: Rebuild footer GIFs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - assets/footer-dark-narrow.svg
+      - assets/footer-light-narrow.svg
+      - scripts/make-footer-gif.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: footer-gif
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install playwright-core
+        run: npm install --no-save --no-package-lock playwright-core
+
+      - name: Rebuild narrow footer GIFs
+        run: node scripts/make-footer-gif.mjs
+
+      - name: Commit GIFs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/footer-dark-narrow.gif assets/footer-light-narrow.gif
+          if git diff --cached --quiet; then
+            echo "No GIF changes"
+            exit 0
+          fi
+          git commit -m "Rebuild narrow footer GIFs"
+          git push origin HEAD:refs/heads/main
