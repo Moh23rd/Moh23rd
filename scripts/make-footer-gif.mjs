@@ -14,6 +14,11 @@
 // The settings are fixed so a rebuild matches the committed files:
 // 3x resolution (1020x378), 16 second loop, 10 fps and a 256-colour palette.
 // Every SMIL duration is set to the loop length, so the GIF loops cleanly.
+//
+// Frames are drawn on the theme background, then that exact background colour
+// is made transparent. The edges stay blended with the theme colour and the
+// footer blends with the page in dark and light mode, on the Web and in the
+// GitHub mobile app.
 
 import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -126,6 +131,7 @@ async function main() {
       await context.close();
 
       const output = path.join(tmp, `footer-${theme.name}-narrow.gif`);
+      const keyColor = `0x${theme.background.slice(1)}`;
       runFfmpeg(ffmpeg, [
         '-hide_banner',
         '-loglevel',
@@ -136,7 +142,7 @@ async function main() {
         '-i',
         path.join(framesDir, 'frame-%04d.png'),
         '-filter_complex',
-        `[0:v]split[a][b];[a]palettegen=max_colors=${PALETTE_COLORS}:stats_mode=diff[p];[b][p]paletteuse=dither=none:diff_mode=rectangle`,
+        `[0:v]split[a][b];[a]palettegen=max_colors=${PALETTE_COLORS}:reserve_transparent=1:stats_mode=diff[p];[b]colorkey=${keyColor}:0.01:0.0[k];[k][p]paletteuse=dither=none:diff_mode=rectangle:alpha_threshold=128`,
         '-loop',
         '0',
         output,
