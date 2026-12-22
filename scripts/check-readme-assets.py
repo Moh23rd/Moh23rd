@@ -72,7 +72,7 @@ def read_link_urls(paths, image_urls):
         if not path.exists():
             continue
         text = path.read_text(encoding='utf-8')
-        for found in re.findall(r"https?://[^\s<>()]+", text):
+        for found in re.findall(r'https?://[^\s<>()"\']+', text):
             url = found.rstrip('.,;:')
             if url and url not in image_urls and url not in urls:
                 urls.append(url)

@@ -13,6 +13,6 @@ This profile README is fan-made. It is not affiliated with the owners of Chainsa
 - **Intro graphic and font:** built in this repository by `scripts/make-intro-svg.py` (wide, mid and narrow versions), using Share Tech Mono by Carrois Type Design (SIL Open Font License) — https://fonts.google.com/specimen/Share+Tech+Mono
 - **Quote graphic and font:** built in this repository by `scripts/make-quote-svg.py` (wide, mid and narrow versions), using EB Garamond by Georg Duffner and Octavio Pardo (SIL Open Font License) — https://fonts.google.com/specimen/EB+Garamond
 - **Footer graphic and font:** built in this repository by `scripts/make-footer-svg.py` (wide, mid and narrow versions), using Orbitron by Matt McInerney (SIL Open Font License) — https://fonts.google.com/specimen/Orbitron. The dying white and red daisies are original fan-art vectors inspired by the daisies in Chainsaw Man – The Movie: Reze Arc. The narrow footer GIFs are rebuilt from the narrow SVGs by `scripts/make-footer-gif.mjs` (needs `playwright-core`, Chrome or Chromium, and `ffmpeg`).
-- **Animated typing text:** readme-typing-svg by DenverCoder1 — https://github.com/DenverCoder1/readme-typing-svg
-- **Divider lines:** capsule-render — https://github.com/kyechan99/capsule-render
+- **Animated typing text:** readme-typing-svg by DenverCoder1 — https://github.com/DenverCoder1/readme-typing-svg. Local SVG copies of the two headings are saved in `assets/headings/` and used by the README.
+- **Divider lines:** capsule-render by kyechan99 — https://github.com/kyechan99/capsule-render. A local SVG copy is saved at `assets/divider.svg` and used by the README.
 - **Profile views badge:** hits.sh by Hyesung Lee — https://github.com/silentsoft/hits

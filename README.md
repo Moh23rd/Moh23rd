@@ -4,10 +4,10 @@
 <a href="https://chainsawman.dog/movie/"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/clip-flame.webp" width="680" alt="Official animated clip from Chainsaw Man – The Movie: Reze Arc" /></a>
 
 <!-- DIVIDER -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/divider.svg" alt="" />
 
 <!-- HEADER -->
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=44&duration=2400&pause=0&color=FF3B30&center=true&vCenter=true&repeat=false&width=560&height=76&stroke=FF3B30&strokeWidth=1&lines=MOH23RD" alt="MOH23RD" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/headings/moh23rd.svg" alt="MOH23RD" />
 
 <!-- INTRO -->
 <picture>
@@ -35,12 +35,12 @@
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/poster.webp" width="300" alt="Official key art for Chainsaw Man – The Movie: Reze Arc" />
 
 <!-- DIVIDER -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/divider.svg" alt="" />
 
 <!-- GITHUB STATS -->
-<img src="https://readme-typing-svg.demolab.com?font=Orbitron&weight=900&size=40&duration=2600&pause=0&color=E11D2E&center=true&vCenter=true&repeat=false&width=680&height=72&stroke=E11D2E&strokeWidth=1&lines=GITHUB%20STATS" alt="GITHUB STATS" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/headings/github-stats.svg" alt="GITHUB STATS" />
 
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D" alt="" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/divider.svg" alt="" />
 
 <a href="https://github.com/Moh23rd"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/cards/profile-summary.svg" width="100%" alt="Moh23rd GitHub profile summary" /></a>
 
@@ -59,13 +59,13 @@
 </picture>
 
 <!-- DIVIDER -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/divider.svg" alt="" />
 
 <!-- VISUAL BREAK -->
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/official/tv-key-visual-wide.webp" width="100%" alt="Chainsaw Man standing on rubble between city buildings" />
 
 <!-- DIVIDER -->
-<img src="https://capsule-render.vercel.app/api?type=rect&height=2&color=0:0D0D0D,40:E11D2E,60:E11D2E,100:0D0D0D&animation=fadeIn" alt="" />
+<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/divider.svg" alt="" />
 
 <!-- FOOTER -->
 <picture>
