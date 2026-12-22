@@ -15,3 +15,4 @@ This profile README is fan-made. It is not affiliated with the owners of Chainsa
 - **Footer graphic and font:** built in this repository by `scripts/make-footer-svg.py` (wide, mid and narrow versions), using Orbitron by Matt McInerney (SIL Open Font License) — https://fonts.google.com/specimen/Orbitron. The dying white and red daisies are original fan-art vectors inspired by the daisies in Chainsaw Man – The Movie: Reze Arc. The narrow footer GIFs are rebuilt from the narrow SVGs by `scripts/make-footer-gif.mjs` (needs `playwright-core`, Chrome or Chromium, and `ffmpeg`).
 - **Animated typing text:** readme-typing-svg by DenverCoder1 — https://github.com/DenverCoder1/readme-typing-svg
 - **Divider lines:** capsule-render — https://github.com/kyechan99/capsule-render
+- **Profile views badge:** hits.sh by Hyesung Lee — https://github.com/silentsoft/hits
