@@ -57,20 +57,17 @@ def fetch(url):
         try:
             request = urllib.request.Request(bust, headers=HEADERS)
             with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-                status = response.status
                 data = response.read(MAX_BYTES + 1)
-            if status != 200:
-                last_error = f'HTTP {status}'
-                break
-            if len(data) > MAX_BYTES:
-                raise ValueError(f'response is larger than {MAX_BYTES // 1024} KB')
-            return data.decode('utf-8')
         except urllib.error.HTTPError as error:
             last_error = f'HTTP {error.code}'
             if error.code not in (429, 500, 502, 503, 504):
                 break
         except Exception as error:
             last_error = f'{type(error).__name__}: {error}'
+        else:
+            if len(data) > MAX_BYTES:
+                raise ValueError(f'response is larger than {MAX_BYTES // 1024} KB')
+            return data.decode('utf-8')
         if attempt + 1 < TRIES:
             time.sleep(2 * (attempt + 1))
     raise RuntimeError(last_error)
