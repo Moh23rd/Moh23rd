@@ -79,6 +79,10 @@
 </picture>
 
 <!-- PROFILE VIEWS -->
-<a href="https://hits.sh/github.com/Moh23rd/Moh23rd/"><img src="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" alt="Profile views" /></a>
+<a href="https://hits.sh/github.com/Moh23rd/Moh23rd/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=5A0D15&color=E11D2E&style=for-the-badge&logo=github" />
+  <source media="(prefers-color-scheme: light)" srcset="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" />
+  <img src="https://hits.sh/github.com/Moh23rd/Moh23rd.svg?label=PROFILE%20VIEWS&labelColor=0D0D0D&color=E11D2E&style=for-the-badge&logo=github" alt="Profile views" />
+</picture></a>
 
 </div>
