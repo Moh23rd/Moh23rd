@@ -2,8 +2,8 @@ name: Update streak and summary cards
 
 on:
   schedule:
-    # Every 3 hours at :23 UTC, away from the top of the hour.
-    - cron: '23 */3 * * *'
+    # Every hour at :23 UTC, away from the top of the hour.
+    - cron: '23 * * * *'
   workflow_dispatch:
 
 permissions:
