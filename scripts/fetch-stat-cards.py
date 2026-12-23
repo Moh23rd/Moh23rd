@@ -10,9 +10,9 @@ Each request carries a fresh query value so the services do not return an
 old cached copy. Both responses must be valid SVG cards with the expected
 text. If either request fails, the workflow fails and the old files stay.
 
-The profile summary service can show old totals for hours or longer. To keep
-the summary card current, the contribution total and public repo count are
-replaced with live values from the GitHub profile pages. The chart stays as
+Both services can show old totals for hours or longer. To keep the cards
+current, the contribution total and public repo count are replaced with live
+values from the GitHub profile pages. The chart and streak details stay as
 served.
 """
 import re
@@ -144,22 +144,35 @@ def apply_counts(svg, total, repos):
     return svg
 
 
-def correct_summary(svg):
-    """Make the summary card show live GitHub totals."""
-    totals = live_totals()
-    print(f"Live totals: {totals['total']:,} contributions, {totals['repos']} public repos")
-    return apply_counts(svg, totals['total'], totals['repos'])
+def apply_streak_total(svg, total):
+    """Put the live contribution total into the streak card."""
+    svg, count = re.subn(
+        r'(<!--\s*Total Contributions big number\s*-->.*?<text\b[^>]*>\s*)[\d,]+(?=\s*</text>)',
+        lambda m: f'{m.group(1)}{total:,}',
+        svg, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError('streak card has no total contributions number')
+    return svg
 
 
 def main():
     results = []
+    try:
+        totals = live_totals()
+    except Exception as error:
+        print(f'ERROR: live totals: {error}', file=sys.stderr)
+        return 1
+    print(f"Live totals: {totals['total']:,} contributions, {totals['repos']} public repos")
     for card in CARDS:
         print(f"Fetching {card['name']} card")
         try:
             text = fetch(card['url'])
             validate(card, text)
             if card['name'] == 'profile-summary':
-                text = correct_summary(text)
+                text = apply_counts(text, totals['total'], totals['repos'])
+                validate(card, text)
+            elif card['name'] == 'streak':
+                text = apply_streak_total(text, totals['total'])
                 validate(card, text)
         except Exception as error:
             print(f"ERROR: {card['name']}: {error}", file=sys.stderr)
