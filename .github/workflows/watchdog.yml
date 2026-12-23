@@ -75,7 +75,7 @@ jobs:
             fi
           }
 
-          check "stats-cards.yml" "3-hour card refresh" "Card refresh has stopped" "Card refresh failed" 9
+          check "stats-cards.yml" "hourly card refresh" "Card refresh has stopped" "Card refresh failed" 9
           check "stats.yml" "language card update" "Language card update has stopped" "Language card update failed" 30
           check "snake.yml" "snake update" "Snake update has stopped" "Snake update failed" 30
           check "asset-check.yml" "README check" "README check has stopped" "README check failed" 30
