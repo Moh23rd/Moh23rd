@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the animated Chainsaw Man intro SVGs.
 
-Five lines in three widths (wide, mid, narrow) and two themes (dark, light).
+Six lines in three widths (wide, mid, narrow) and two themes (dark, light).
 Each line types in from left to right. Word gaps use a small red blood-drop
 shape between the words, plus one at the start of each line (no emojis, no
 slashes). Share Tech Mono (SIL OFL) is embedded as base64 WOFF2.
@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / 'assets'
 
 LINES = [
-    ['developer', 'Flutter', 'JavaScript', 'CSS'],
+    ['developer'],
+    ['CSS', 'Flutter', 'JavaScript', 'Kotlin'],
     ['clean UI', 'sharp UX'],
     ['anime', 'gaming', 'soccer'],
     ['books', 'music', 'podcasts'],
@@ -157,7 +158,7 @@ def build(V, text_color, icon_color):
         t += dur + PAUSE
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-        'aria-label="About Moh23rd: developer, Flutter, JavaScript, CSS; clean UI, sharp UX; '
+        'aria-label="About Moh23rd: developer, CSS, Flutter, JavaScript, Kotlin; clean UI, sharp UX; '
         'anime, gaming, soccer; books, music, podcasts; photography">\n'
         '  <style>\n'
         '    @font-face {\n'
