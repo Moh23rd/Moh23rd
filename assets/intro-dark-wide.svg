@@ -1,73 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="221" viewBox="0 0 680 221" role="img" aria-label="About Moh23rd: developer, Flutter, JavaScript, CSS; clean UI, sharp UX; anime, gaming, soccer; books, music, podcasts; photography">
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="256" viewBox="0 0 680 256" role="img" aria-label="About Moh23rd: developer, CSS, Flutter, JavaScript, Kotlin; clean UI, sharp UX; anime, gaming, soccer; books, music, podcasts; photography">
   <style>
     @font-face {
       font-family: 'Share Tech Mono';
       font-style: normal;
       font-weight: 400;
-      src: url(data:font/woff2;base64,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) format('woff2');
+      src: url(data:font/woff2;base64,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) format('woff2');
     }
   </style>
   <defs>
     <clipPath id="c0">
-      <rect x="102.06" y="27.60" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="475.87" begin="0.25s" dur="1.90s" fill="freeze" calcMode="linear" />
+      <rect x="273.76" y="27.60" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="132.48" begin="0.25s" dur="0.62s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c1">
-      <rect x="214.42" y="63.25" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="251.16" begin="2.49s" dur="1.00s" fill="freeze" calcMode="linear" />
+      <rect x="121.04" y="63.25" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="437.92" begin="1.21s" dur="1.75s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c2">
-      <rect x="193.03" y="98.90" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="293.94" begin="3.83s" dur="1.18s" fill="freeze" calcMode="linear" />
+      <rect x="214.42" y="98.90" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="251.16" begin="3.30s" dur="1.00s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c3">
-      <rect x="186.71" y="134.55" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="306.59" begin="5.35s" dur="1.23s" fill="freeze" calcMode="linear" />
+      <rect x="193.03" y="134.55" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="293.94" begin="4.64s" dur="1.18s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c4">
-      <rect x="261.11" y="170.20" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="157.78" begin="6.92s" dur="0.63s" fill="freeze" calcMode="linear" />
+      <rect x="186.71" y="170.20" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="306.59" begin="6.16s" dur="1.23s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+    <clipPath id="c5">
+      <rect x="261.11" y="205.85" width="0" height="36.80">
+        <animate attributeName="width" from="0" to="157.78" begin="7.73s" dur="0.63s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
   </defs>
   <g clip-path="url(#c0)">
-    <path d="M105.63,38.98 C107.81,41.74 109.19,43.70 109.19,45.66 A3.56,3.56 0 1 1 102.06,45.66 C102.06,43.70 103.44,41.74 105.63,38.98 Z" fill="#FF3B30" />
-    <text x="120.69" y="51.75" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">developer</text>
-    <path d="M249.61,38.98 C251.80,41.74 253.18,43.70 253.18,45.66 A3.56,3.56 0 1 1 246.05,45.66 C246.05,43.70 247.43,41.74 249.61,38.98 Z" fill="#FF3B30" />
-    <text x="264.68" y="51.75" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">Flutter</text>
-    <path d="M368.29,38.98 C370.48,41.74 371.86,43.70 371.86,45.66 A3.56,3.56 0 1 1 364.73,45.66 C364.73,43.70 366.11,41.74 368.29,38.98 Z" fill="#FF3B30" />
-    <text x="383.36" y="51.75" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">JavaScript</text>
-    <path d="M524.92,38.98 C527.11,41.74 528.49,43.70 528.49,45.66 A3.56,3.56 0 1 1 521.36,45.66 C521.36,43.70 522.74,41.74 524.92,38.98 Z" fill="#FF3B30" />
-    <text x="539.99" y="51.75" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">CSS</text>
+    <path d="M277.32,38.98 C279.51,41.74 280.89,43.70 280.89,45.66 A3.56,3.56 0 1 1 273.76,45.66 C273.76,43.70 275.14,41.74 277.32,38.98 Z" fill="#FF3B30" />
+    <text x="292.39" y="51.75" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">developer</text>
   </g>
   <g clip-path="url(#c1)">
-    <path d="M217.99,74.64 C220.17,77.40 221.55,79.35 221.55,81.31 A3.56,3.56 0 1 1 214.42,81.31 C214.42,79.35 215.80,77.40 217.99,74.64 Z" fill="#FF3B30" />
-    <text x="233.05" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">clean UI</text>
-    <path d="M349.31,74.64 C351.50,77.40 352.88,79.35 352.88,81.31 A3.56,3.56 0 1 1 345.75,81.31 C345.75,79.35 347.13,77.40 349.31,74.64 Z" fill="#FF3B30" />
-    <text x="364.38" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">sharp UX</text>
+    <path d="M124.61,74.64 C126.79,77.40 128.17,79.35 128.17,81.31 A3.56,3.56 0 1 1 121.04,81.31 C121.04,79.35 122.42,77.40 124.61,74.64 Z" fill="#FF3B30" />
+    <text x="139.67" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">CSS</text>
+    <path d="M192.69,74.64 C194.87,77.40 196.25,79.35 196.25,81.31 A3.56,3.56 0 1 1 189.12,81.31 C189.12,79.35 190.50,77.40 192.69,74.64 Z" fill="#FF3B30" />
+    <text x="207.75" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">Flutter</text>
+    <path d="M311.37,74.64 C313.55,77.40 314.93,79.35 314.93,81.31 A3.56,3.56 0 1 1 307.80,81.31 C307.80,79.35 309.18,77.40 311.37,74.64 Z" fill="#FF3B30" />
+    <text x="326.43" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">JavaScript</text>
+    <path d="M468.00,74.64 C470.18,77.40 471.56,79.35 471.56,81.31 A3.56,3.56 0 1 1 464.43,81.31 C464.43,79.35 465.81,77.40 468.00,74.64 Z" fill="#FF3B30" />
+    <text x="483.06" y="87.40" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">Kotlin</text>
   </g>
   <g clip-path="url(#c2)">
-    <path d="M196.59,110.28 C198.78,113.04 200.16,115.00 200.16,116.95 A3.56,3.56 0 1 1 193.03,116.95 C193.03,115.00 194.41,113.04 196.59,110.28 Z" fill="#FF3B30" />
-    <text x="211.66" y="123.05" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">anime</text>
-    <path d="M289.97,110.28 C292.16,113.04 293.54,115.00 293.54,116.95 A3.56,3.56 0 1 1 286.41,116.95 C286.41,115.00 287.79,113.04 289.97,110.28 Z" fill="#FF3B30" />
-    <text x="305.04" y="123.05" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">gaming</text>
-    <path d="M396.00,110.28 C398.19,113.04 399.57,115.00 399.57,116.95 A3.56,3.56 0 1 1 392.44,116.95 C392.44,115.00 393.82,113.04 396.00,110.28 Z" fill="#FF3B30" />
-    <text x="411.07" y="123.05" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">soccer</text>
+    <path d="M217.99,110.28 C220.17,113.04 221.55,115.00 221.55,116.95 A3.56,3.56 0 1 1 214.42,116.95 C214.42,115.00 215.80,113.04 217.99,110.28 Z" fill="#FF3B30" />
+    <text x="233.05" y="123.05" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">clean UI</text>
+    <path d="M349.31,110.28 C351.50,113.04 352.88,115.00 352.88,116.95 A3.56,3.56 0 1 1 345.75,116.95 C345.75,115.00 347.13,113.04 349.31,110.28 Z" fill="#FF3B30" />
+    <text x="364.38" y="123.05" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">sharp UX</text>
   </g>
   <g clip-path="url(#c3)">
-    <path d="M190.27,145.94 C192.46,148.69 193.84,150.65 193.84,152.60 A3.56,3.56 0 1 1 186.71,152.60 C186.71,150.65 188.09,148.69 190.27,145.94 Z" fill="#FF3B30" />
-    <text x="205.34" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">books</text>
-    <path d="M283.65,145.94 C285.84,148.69 287.22,150.65 287.22,152.60 A3.56,3.56 0 1 1 280.09,152.60 C280.09,150.65 281.47,148.69 283.65,145.94 Z" fill="#FF3B30" />
-    <text x="298.72" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">music</text>
-    <path d="M377.03,145.94 C379.22,148.69 380.60,150.65 380.60,152.60 A3.56,3.56 0 1 1 373.47,152.60 C373.47,150.65 374.85,148.69 377.03,145.94 Z" fill="#FF3B30" />
-    <text x="392.10" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">podcasts</text>
+    <path d="M196.59,145.94 C198.78,148.69 200.16,150.65 200.16,152.60 A3.56,3.56 0 1 1 193.03,152.60 C193.03,150.65 194.41,148.69 196.59,145.94 Z" fill="#FF3B30" />
+    <text x="211.66" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">anime</text>
+    <path d="M289.97,145.94 C292.16,148.69 293.54,150.65 293.54,152.60 A3.56,3.56 0 1 1 286.41,152.60 C286.41,150.65 287.79,148.69 289.97,145.94 Z" fill="#FF3B30" />
+    <text x="305.04" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">gaming</text>
+    <path d="M396.00,145.94 C398.19,148.69 399.57,150.65 399.57,152.60 A3.56,3.56 0 1 1 392.44,152.60 C392.44,150.65 393.82,148.69 396.00,145.94 Z" fill="#FF3B30" />
+    <text x="411.07" y="158.70" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">soccer</text>
   </g>
   <g clip-path="url(#c4)">
-    <path d="M264.68,181.59 C266.86,184.34 268.24,186.30 268.24,188.25 A3.56,3.56 0 1 1 261.11,188.25 C261.11,186.30 262.49,184.34 264.68,181.59 Z" fill="#FF3B30" />
-    <text x="279.74" y="194.35" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">photography</text>
+    <path d="M190.27,181.59 C192.46,184.34 193.84,186.30 193.84,188.25 A3.56,3.56 0 1 1 186.71,188.25 C186.71,186.30 188.09,184.34 190.27,181.59 Z" fill="#FF3B30" />
+    <text x="205.34" y="194.35" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">books</text>
+    <path d="M283.65,181.59 C285.84,184.34 287.22,186.30 287.22,188.25 A3.56,3.56 0 1 1 280.09,188.25 C280.09,186.30 281.47,184.34 283.65,181.59 Z" fill="#FF3B30" />
+    <text x="298.72" y="194.35" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">music</text>
+    <path d="M377.03,181.59 C379.22,184.34 380.60,186.30 380.60,188.25 A3.56,3.56 0 1 1 373.47,188.25 C373.47,186.30 374.85,184.34 377.03,181.59 Z" fill="#FF3B30" />
+    <text x="392.10" y="194.35" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">podcasts</text>
+  </g>
+  <g clip-path="url(#c5)">
+    <path d="M264.68,217.24 C266.86,220.00 268.24,221.95 268.24,223.91 A3.56,3.56 0 1 1 261.11,223.91 C261.11,221.95 262.49,220.00 264.68,217.24 Z" fill="#FF3B30" />
+    <text x="279.74" y="230.00" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve">photography</text>
   </g>
 </svg>
