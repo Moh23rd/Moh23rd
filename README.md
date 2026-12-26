@@ -17,7 +17,7 @@
   <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light-mid.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-wide.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-light-wide.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-wide.svg" alt="About Moh23rd: developer — CSS, Flutter, JavaScript, Kotlin; clean UI, sharp UX; anime, gaming, soccer; books, music, podcasts; photography" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/intro-dark-wide.svg" alt="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; anime, games and soccer; books, music and podcasts; photography" />
 </picture>
 
 <!-- QUOTE -->
