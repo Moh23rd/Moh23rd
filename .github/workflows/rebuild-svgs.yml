@@ -1,0 +1,49 @@
+name: Rebuild intro and quote SVGs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-svgs
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install font tools
+        run: pip install fonttools brotli
+
+      - name: Rebuild intro and quote SVGs
+        run: |
+          set -euo pipefail
+          python3 scripts/make-intro-svg.py
+          python3 scripts/make-quote-svg.py
+
+      - name: Commit SVGs
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/intro-dark-*.svg assets/intro-light-*.svg assets/quote-dark-*.svg assets/quote-light-*.svg
+          if git diff --cached --quiet; then
+            echo "No SVG changes"
+            exit 0
+          fi
+          git commit -m "Rebuild intro and quote SVGs with balanced spacing"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main
