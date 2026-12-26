@@ -52,15 +52,15 @@ CLIP_PAD = 14.0
 VARIANTS = {
     '': {
         'W': 860, 'fs': 26.0, 'lh': 32.0, 'attr_fs': 21.0, 'attr_lh': 27.0,
-        'pad_x': 20.0, 'pad_top': 8.0, 'pad_bottom': 10.0, 'attr_gap': 26.0,
+        'pad_x': 20.0, 'pad_top': 5.0, 'pad_bottom': 23.0, 'attr_gap': 26.0,
     },
     'mid': {
         'W': 560, 'fs': 24.0, 'lh': 30.0, 'attr_fs': 19.5, 'attr_lh': 25.0,
-        'pad_x': 20.0, 'pad_top': 10.0, 'pad_bottom': 12.0, 'attr_gap': 24.0,
+        'pad_x': 20.0, 'pad_top': 6.0, 'pad_bottom': 22.0, 'attr_gap': 24.0,
     },
     'narrow': {
         'W': 340, 'fs': 20.0, 'lh': 25.0, 'attr_fs': 16.5, 'attr_lh': 21.0,
-        'pad_x': 14.0, 'pad_top': 10.0, 'pad_bottom': 11.0, 'attr_gap': 20.0,
+        'pad_x': 14.0, 'pad_top': 8.0, 'pad_bottom': 20.5, 'attr_gap': 20.0,
     },
 }
 
