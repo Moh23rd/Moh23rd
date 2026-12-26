@@ -62,7 +62,7 @@
     <path d="M192.34,138.80 C194.52,141.56 195.90,143.52 195.90,145.47 A3.56,3.56 0 1 1 188.77,145.47 C188.77,143.52 190.15,141.56 192.34,138.80 Z" fill="#FF3B30" />
     <text x="207.40" y="150.65" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve" textLength="62.10" lengthAdjust="spacing">books</text>
     <path d="M284.57,138.80 C286.75,141.56 288.13,143.52 288.13,145.47 A3.56,3.56 0 1 1 281.00,145.47 C281.00,143.52 282.38,141.56 284.57,138.80 Z" fill="#FF3B30" />
-    <text x="299.63" y="150.65" font-family="'Share Techs Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve" textLength="62.10" lengthAdjust="spacing">music</text>
+    <text x="299.63" y="150.65" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve" textLength="62.10" lengthAdjust="spacing">music</text>
     <path d="M376.80,138.80 C378.99,141.56 380.37,143.52 380.37,145.47 A3.56,3.56 0 1 1 373.24,145.47 C373.24,143.52 374.62,141.56 376.80,138.80 Z" fill="#FF3B30" />
     <text x="391.87" y="150.65" font-family="'Share Tech Mono', monospace" font-size="23" fill="#F2E9E4" xml:space="preserve" textLength="99.36" lengthAdjust="spacing">podcasts</text>
   </g>
