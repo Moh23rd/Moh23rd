@@ -53,8 +53,8 @@ VARIANTS = {
 }
 
 THEMES = {
-    'dark': {'quote': '#E9F0FB', 'attr': '#E8C77B'},
-    'light': {'quote': '#1E2E52', 'attr': '#9B7228'},
+    'dark': {'quote': '#E9F0FB', 'attr': '#F4D084'},
+    'light': {'quote': '#1E2E52', 'attr': '#9B6A1E'},
 }
 
 QUOTE_CHARS = ''.join(sorted(set(

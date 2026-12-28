@@ -2,8 +2,10 @@
 """Builds the animated Frieren intro SVGs.
 
 Five lines in three widths (wide, mid, narrow) and two themes (dark, light).
-Each line types in from left to right. A gold four-point star opens every line
-and small azure four-point stars separate the words (no emojis, no slashes).
+The text is kept compact so this block takes little space under the MOH23RD
+heading. Each line types in from left to right. A gold four-point star opens
+every line and small four-point stars in a mix of bright solid colours (azure,
+rose, mint, violet, amber) separate the words (no emojis, no slashes).
 EB Garamond SemiBold (SIL OFL) is embedded as a small base64 WOFF2 subset.
 """
 import sys
@@ -25,12 +27,12 @@ LINES = [
 
 WEIGHT = 600
 VARIANTS = {
-    '': {'W': 680, 'fs': 33.0, 'lead': 0.34, 'sep': 0.24, 'gap': 0.32,
-         'lh': 1.42, 'pad': 56, 'speed': 310.0},
-    'mid': {'W': 580, 'fs': 30.0, 'lead': 0.33, 'sep': 0.235, 'gap': 0.31,
-            'lh': 1.42, 'pad': 42, 'speed': 290.0},
-    'narrow': {'W': 390, 'fs': 24.5, 'lead': 0.30, 'sep': 0.21, 'gap': 0.27,
-               'lh': 1.42, 'pad': 22, 'speed': 245.0},
+    '': {'W': 680, 'fs': 28.5, 'lead': 0.35, 'sep': 0.245, 'gap': 0.33,
+         'lh': 1.36, 'pad': 50, 'speed': 285.0},
+    'mid': {'W': 580, 'fs': 25.5, 'lead': 0.34, 'sep': 0.24, 'gap': 0.32,
+            'lh': 1.36, 'pad': 36, 'speed': 260.0},
+    'narrow': {'W': 390, 'fs': 20.5, 'lead': 0.31, 'sep': 0.215, 'gap': 0.28,
+               'lh': 1.36, 'pad': 18, 'speed': 220.0},
 }
 TOP_PAD = 0.38
 BOTTOM_PAD = 0.36
@@ -39,8 +41,10 @@ MIN_DUR = 0.55
 PAUSE = 0.30
 
 THEMES = {
-    'dark': {'text': '#E9F0FB', 'lead': '#E8C77B', 'sep': '#8CBBFF'},
-    'light': {'text': '#1E2E52', 'lead': '#A5762A', 'sep': '#3568C9'},
+    'dark': {'text': '#E9F0FB', 'lead': '#F4D084',
+             'seps': ['#7FB4FF', '#F7A6C4', '#8AE3CC', '#C4B2FF', '#F7C873']},
+    'light': {'text': '#1E2E52', 'lead': '#A5762A',
+              'seps': ['#3568C9', '#C95288', '#1F9B86', '#7A63D9', '#B07C20']},
 }
 
 FONT_CHARS = ''.join(sorted({ch for line in LINES for word in line for ch in word}))
@@ -106,6 +110,7 @@ def build(V, theme, font):
     defs = []
     groups = []
     t = START
+    sep_i = 0
     for i, words in enumerate(LINES):
         width, items = layout_line(words, V, fs, font)
         baseline = first_base + i * line_h
@@ -127,8 +132,13 @@ def build(V, theme, font):
                 r, role = rest
                 cx = x
                 cy = baseline - 0.30 * fs
+                if role == 'lead':
+                    col = colors['lead']
+                else:
+                    col = colors['seps'][sep_i % len(colors['seps'])]
+                    sep_i += 1
                 parts.append(
-                    f'    <path d="{star(cx, cy, r)}" fill="{colors[role]}" />')
+                    f'    <path d="{star(cx, cy, r)}" fill="{col}" />')
             else:
                 word, wwidth = rest
                 parts.append(
