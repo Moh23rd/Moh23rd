@@ -6,7 +6,7 @@ The root `README.md` and `CREDITS.md` hold the active theme. Both themes keep th
 
 - Root files: `README.md`, `CREDITS.md` (copies are in `themes/frieren/`).
 - Assets: everything under `assets/frieren/` plus `output/snake-frieren-{dark,light}.svg` on the `output` branch.
-- Palette: moonlit navy, silver, gold and azure. Fonts: Cinzel and EB Garamond.
+- Palette: moonlit navy, gold, azure, rose, mint, violet and amber. All generated graphics use flat solid colours, one colour per text, with no gradients. Fonts: Cinzel and EB Garamond.
 
 ## Chainsaw Man
 
@@ -32,4 +32,4 @@ cp themes/frieren/CREDITS.md CREDITS.md
 - `.github/workflows/stats.yml` rebuilds both language card sets (`assets/stats/` and `assets/frieren/stats/`).
 - `.github/workflows/snake.yml` builds both snakes (`snake-{dark,light}.svg` and `snake-frieren-{dark,light}.svg`).
 - `.github/workflows/footer-gif.yml` rebuilds the narrow footer GIFs for both themes.
-- The Frieren fonts and official media can be rebuilt with `scripts/make-frieren-headings-svg.py`, `scripts/make-frieren-divider.py`, `scripts/make-frieren-intro-svg.py`, `scripts/make-frieren-quote-svg.py`, `scripts/make-frieren-footer-svg.py`, `scripts/make-frieren-footer-gif.mjs` and `scripts/make-frieren-media.py`.
+- The Frieren fonts and official media can be rebuilt with `scripts/make-frieren-flowers.py`, `scripts/make-frieren-headings-svg.py`, `scripts/make-frieren-divider.py`, `scripts/make-frieren-intro-svg.py`, `scripts/make-frieren-quote-svg.py`, `scripts/make-frieren-footer-svg.py`, `scripts/make-frieren-footer-gif.mjs` and `scripts/make-frieren-media.py`.
