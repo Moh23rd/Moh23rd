@@ -1,6 +1,7 @@
 // Builds the language stat cards for the profile README.
 // Two themes share one layout:
-//   frieren      -> navy, silver, gold and a wide colourful palette (used by the active README)
+//   frieren      -> navy, silver, gold and a wide colourful palette, plus
+//                   light-background (-light) variants for light mode
 //   chainsaw-man -> red, black and cream (kept for themes/chainsaw-man)
 //
 // Usage: node scripts/stats.mjs                        (both themes)
@@ -41,6 +42,19 @@ const THEMES = {
     },
     // Azure, gold, mint, rose, violet, amber, pale blue. Never one flat blue.
     palette: ['#6FA8FF', '#F1CE7C', '#6FE0C2', '#F59BBF', '#B9A6FF', '#F5AE6E', '#8FC4FF'],
+    // Light-mode cards: white paper, ink-blue text and deeper solid colours
+    // so every label keeps contrast on a light background.
+    light: {
+      C: {
+        bg: '#FFFFFF',
+        border: '#D6DDEA',
+        accent: '#A5762A',
+        text: '#1E2E52',
+        muted: '#5C6B8A',
+        track: '#E9EEF6',
+      },
+      palette: ['#3F76D8', '#C18E2F', '#1E9C86', '#D2578D', '#7C64DC', '#CD7A2C', '#5C90E3'],
+    },
   },
 };
 const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
@@ -289,71 +303,89 @@ function parseSelection(args) {
 }
 
 async function writeTheme(theme, repoEntries, codeEntries) {
-  const repoCard = buildRows(repoEntries, 5, theme.palette);
-  const codeCard = buildRows(codeEntries, 4, theme.palette);
-  const repoCount = repoCard.rows.reduce((sum, r) => sum + r.value, 0);
-  const reposInfo = {
-    title: 'REPOSITORIES BY LANGUAGE',
-    meta: `${repoCount} REPOS`,
-    aria: 'Repositories by primary language',
-    rows: repoCard.rows,
-  };
-  const codeInfo = {
-    title: 'TOP LANGUAGES BY CODE',
-    meta: formatBytes(codeCard.total),
-    aria: 'Top languages by code size',
-    rows: codeCard.rows,
-  };
-  const reposSvg = renderCard(reposInfo, theme);
-  const codeSvg = renderCard(codeInfo, theme);
-
-  // Side-by-side pair for wide screens.
-  const wideGap = 20;
-  const wideW = WIDE.W * 2 + wideGap;
-  const wideSvg = renderCombined({
-    W: wideW,
-    H: WIDE.H,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: WIDE, ox: 0, oy: 0, clipId: 'cards-wide-repos' },
-      { ...codeInfo, layout: WIDE, ox: WIDE.W + wideGap, oy: 0, clipId: 'cards-wide-code' },
-    ],
-  }, theme);
-
-  // Stacked pair for tablets (two 500px cards).
-  const midGap = 14;
-  const midSvg = renderCombined({
-    W: MID.W,
-    H: MID.H * 2 + midGap,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: MID, ox: 0, oy: 0, clipId: 'cards-mid-repos' },
-      { ...codeInfo, layout: MID, ox: 0, oy: MID.H + midGap, clipId: 'cards-mid-code' },
-    ],
-  }, theme);
-
-  // Stacked pair for phones (two 300px cards).
-  const narrowGap = 10;
-  const narrowSvg = renderCombined({
-    W: NARROW.W,
-    H: NARROW.H * 2 + narrowGap,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: NARROW, ox: 0, oy: 0, clipId: 'cards-narrow-repos' },
-      { ...codeInfo, layout: NARROW, ox: 0, oy: NARROW.H + narrowGap, clipId: 'cards-narrow-code' },
-    ],
-  }, theme);
-
+  const variants = [{ suffix: '', C: theme.C, palette: theme.palette }];
+  if (theme.light) {
+    variants.push({ suffix: '-light', C: theme.light.C, palette: theme.light.palette });
+  }
   await mkdir(theme.dir, { recursive: true });
-  await writeFile(path.join(theme.dir, 'repos-by-language.svg'), reposSvg);
-  await writeFile(path.join(theme.dir, 'code-by-language.svg'), codeSvg);
-  await writeFile(path.join(theme.dir, 'language-cards-wide.svg'), wideSvg);
-  await writeFile(path.join(theme.dir, 'language-cards-mid.svg'), midSvg);
-  await writeFile(path.join(theme.dir, 'language-cards-narrow.svg'), narrowSvg);
+  let summary;
+  for (const variant of variants) {
+    const vtheme = { ...theme, C: variant.C };
+    const repoCard = buildRows(repoEntries, 5, variant.palette);
+    const codeCard = buildRows(codeEntries, 4, variant.palette);
+    const repoCount = repoCard.rows.reduce((sum, r) => sum + r.value, 0);
+    const reposInfo = {
+      title: 'REPOSITORIES BY LANGUAGE',
+      meta: `${repoCount} REPOS`,
+      aria: 'Repositories by primary language',
+      rows: repoCard.rows,
+    };
+    const codeInfo = {
+      title: 'TOP LANGUAGES BY CODE',
+      meta: formatBytes(codeCard.total),
+      aria: 'Top languages by code size',
+      rows: codeCard.rows,
+    };
+    const reposSvg = renderCard(reposInfo, vtheme);
+    const codeSvg = renderCard(codeInfo, vtheme);
 
-  console.log(`[${theme.name}] Repositories:`, repoCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
-  console.log(`[${theme.name}] Code:`, codeCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
-  console.log(`[${theme.name}] Wrote cards to`, path.relative(ROOT, theme.dir) || theme.dir);
+    // Side-by-side pair for wide screens.
+    const wideGap = 20;
+    const wideW = WIDE.W * 2 + wideGap;
+    const wideSvg = renderCombined({
+      W: wideW,
+      H: WIDE.H,
+      aria: 'Language stats: repositories by language and top languages by code',
+      cards: [
+        { ...reposInfo, layout: WIDE, ox: 0, oy: 0, clipId: 'cards-wide-repos' },
+        { ...codeInfo, layout: WIDE, ox: WIDE.W + wideGap, oy: 0, clipId: 'cards-wide-code' },
+      ],
+    }, vtheme);
+
+    // Stacked pair for tablets (two 500px cards).
+    const midGap = 14;
+    const midSvg = renderCombined({
+      W: MID.W,
+      H: MID.H * 2 + midGap,
+      aria: 'Language stats: repositories by language and top languages by code',
+      cards: [
+        { ...reposInfo, layout: MID, ox: 0, oy: 0, clipId: 'cards-mid-repos' },
+        { ...codeInfo, layout: MID, ox: 0, oy: MID.H + midGap, clipId: 'cards-mid-code' },
+      ],
+    }, vtheme);
+
+    // Stacked pair for phones (two 300px cards).
+    const narrowGap = 10;
+    const narrowSvg = renderCombined({
+      W: NARROW.W,
+      H: NARROW.H * 2 + narrowGap,
+      aria: 'Language stats: repositories by language and top languages by code',
+      cards: [
+        { ...reposInfo, layout: NARROW, ox: 0, oy: 0, clipId: 'cards-narrow-repos' },
+        { ...codeInfo, layout: NARROW, ox: 0, oy: NARROW.H + narrowGap, clipId: 'cards-narrow-code' },
+      ],
+    }, vtheme);
+
+    await writeFile(path.join(theme.dir, `repos-by-language${variant.suffix}.svg`), reposSvg);
+    await writeFile(path.join(theme.dir, `code-by-language${variant.suffix}.svg`), codeSvg);
+    await writeFile(path.join(theme.dir, `language-cards-wide${variant.suffix}.svg`), wideSvg);
+    await writeFile(path.join(theme.dir, `language-cards-mid${variant.suffix}.svg`), midSvg);
+    await writeFile(path.join(theme.dir, `language-cards-narrow${variant.suffix}.svg`), narrowSvg);
+
+    if (!variant.suffix) {
+      summary = {
+        repos: repoCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '),
+        code: codeCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '),
+      };
+    }
+  }
+
+  console.log(`[${theme.name}] Repositories:`, summary.repos);
+  console.log(`[${theme.name}] Code:`, summary.code);
+  console.log(
+    `[${theme.name}] Wrote ${variants.length * 5} cards to`,
+    path.relative(ROOT, theme.dir) || theme.dir
+  );
 }
 
 async function main() {
