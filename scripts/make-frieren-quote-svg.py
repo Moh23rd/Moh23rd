@@ -143,8 +143,10 @@ def build(V, theme, qfont, afont):
         for k in range(1, len(kt)):
             if kt[k] <= kt[k - 1]:
                 kt[k] = min(1.0, kt[k - 1] + 0.0001)
+        # The first quote is visible by default, so it still shows where SVG
+        # animation does not run; the animation fades it and cycles the rest.
         parts = [
-            '    <g opacity="0">',
+            f'    <g opacity="{1 if qi == 0 else 0}">',
             f'      <animate attributeName="opacity" values="0;0;1;1;0;0" '
             f'keyTimes="{";".join(f"{k:.5f}" for k in kt)}" dur="{TOTAL_CYCLE:g}s" '
             f'begin="0s" repeatCount="indefinite" calcMode="linear" />',
@@ -162,7 +164,7 @@ def build(V, theme, qfont, afont):
             type_end = cursor_t + line_dur
             defs.append(
                 f'      <clipPath id="q{qi}-{li}">\n'
-                f'        <rect x="{clip_x:.2f}" y="{baseline - (qmax + 0.10) * fs:.2f}" width="0" '
+                f'        <rect x="{clip_x:.2f}" y="{baseline - (qmax + 0.10) * fs:.2f}" width="{clip_w:.2f}" '
                 f'height="{(qmax - qmin + 0.26) * fs:.2f}">\n'
                 + clip_anim(clip_w, [(0, '0'), (cursor_t / TOTAL_CYCLE, '0'),
                                      (type_end / TOTAL_CYCLE, f'{clip_w:.2f}'),
@@ -188,7 +190,7 @@ def build(V, theme, qfont, afont):
         defs.append(
             f'      <clipPath id="q{qi}-a">\n'
             f'        <rect x="{attr_clip_x:.2f}" y="{attr_base - (afont["cap"] + 0.16) * afs:.2f}" '
-            f'width="0" height="{(afont["cap"] + 0.32) * afs:.2f}">\n'
+            f'width="{attr_clip_w:.2f}" height="{(afont["cap"] + 0.32) * afs:.2f}">\n'
             + clip_anim(attr_clip_w, [(0, '0'), (attr_start / TOTAL_CYCLE, '0'),
                                       ((attr_start + attr_dur) / TOTAL_CYCLE, f'{attr_clip_w:.2f}'),
                                       (end / TOTAL_CYCLE, f'{attr_clip_w:.2f}'), (1, '0')])
@@ -208,6 +210,7 @@ def build(V, theme, qfont, afont):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" aria-label="Quotes from Frieren: Beyond Journey\'s End">\n'
+        '  <title>Quotes from Frieren: Beyond Journey\'s End</title>\n'
         f'  <style>\n    {font_face_css(qfont)}\n    {font_face_css(afont)}\n  </style>\n'
         f'  <defs>\n' + '\n'.join(defs) + '\n  </defs>\n'
         + '\n'.join(groups) + '\n</svg>\n'
