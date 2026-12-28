@@ -7,7 +7,11 @@
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/divider.svg" alt="" />
 
 <!-- HEADER -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/moh23rd.svg" alt="MOH23RD" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/moh23rd-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/moh23rd-light.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/moh23rd-dark.svg" alt="MOH23RD" />
+</picture>
 
 <!-- INTRO -->
 <picture>
@@ -38,7 +42,11 @@
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/divider.svg" alt="" />
 
 <!-- GITHUB STATS -->
-<img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/github-stats.svg" alt="GITHUB STATS" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/github-stats-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/github-stats-light.svg" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/headings/github-stats-dark.svg" alt="GITHUB STATS" />
+</picture>
 
 <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/divider.svg" alt="" />
 
@@ -75,7 +83,7 @@
   <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/footer-light-mid.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/footer-dark-wide.svg" />
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/footer-light-wide.svg" />
-  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/footer-dark-wide.svg" alt="MOH23RD in a silver and gold wordmark over a golden magic circle, with glowing blue moon weed blossoms in the corners, a gold crescent moon and twinkling stars" />
+  <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/footer-dark-wide.svg" alt="MOH23RD in a solid gold wordmark over a colourful magic circle, with blue moonweed blossoms from the anime in the corners, a gold crescent moon and colourful twinkling stars" />
 </picture>
 
 <!-- PROFILE VIEWS -->
