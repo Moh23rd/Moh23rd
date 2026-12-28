@@ -107,22 +107,33 @@ def build(V, theme, font):
                   + (-ymin + BOTTOM_PAD) * fs))
     clip_pad = 4.0
 
+    # Lay out every line first so the reveal can be one timed animation whose
+    # clips are fully open by default. Where SVG animation does not run, the
+    # whole intro simply stays visible; the animation only closes it to type.
+    plans = []
+    t = START
+    for words in LINES:
+        width, items = layout_line(words, V, fs, font)
+        dur = max(MIN_DUR, round(width / V['speed'], 2))
+        plans.append((words, width, items, t, dur))
+        t += dur + PAUSE
+    end = t
+    total = round(end + 0.4, 2)
     defs = []
     groups = []
-    t = START
     sep_i = 0
-    for i, words in enumerate(LINES):
-        width, items = layout_line(words, V, fs, font)
+    for i, (words, width, items, start, dur) in enumerate(plans):
         baseline = first_base + i * line_h
-        dur = max(MIN_DUR, round(width / V['speed'], 2))
         left = (W - width) / 2
         clip_y = baseline - ymax * fs - clip_pad
         clip_h = (ymax - ymin) * fs + 2 * clip_pad
+        full = width + clip_pad
         defs.append(
             f'    <clipPath id="c{i}">\n'
-            f'      <rect x="{left - clip_pad / 2:.2f}" y="{clip_y:.2f}" width="0" height="{clip_h:.2f}">\n'
-            f'        <animate attributeName="width" from="0" to="{width + clip_pad:.2f}" '
-            f'begin="{t:.2f}s" dur="{dur:.2f}s" fill="freeze" calcMode="linear" />\n'
+            f'      <rect x="{left - clip_pad / 2:.2f}" y="{clip_y:.2f}" width="{full:.2f}" height="{clip_h:.2f}">\n'
+            f'        <animate attributeName="width" values="0;0;{full:.2f};{full:.2f}" '
+            f'keyTimes="0;{start / total:.5f};{(start + dur) / total:.5f};1" '
+            f'dur="{total:.2f}s" begin="0s" fill="freeze" calcMode="linear" />\n'
             f'      </rect>\n'
             f'    </clipPath>'
         )
@@ -149,17 +160,17 @@ def build(V, theme, font):
                     f'lengthAdjust="spacing">{word}</text>')
         parts.append('  </g>')
         groups.append('\n'.join(parts))
-        t += dur + PAUSE
 
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="img" '
         'aria-label="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; '
         'anime, games and soccer; books, music and podcasts; photography">\n'
+        '  <title>About Moh23rd</title>\n'
         f'  <style>\n    {font_face_css(font)}\n  </style>\n'
         f'  <defs>\n' + '\n'.join(defs) + '\n  </defs>\n'
         + '\n'.join(groups) + '\n</svg>\n'
-    ), t, H, fs
+    ), end, H, fs
 
 
 def main():
