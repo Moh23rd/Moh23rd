@@ -10,9 +10,14 @@
 //   - Node.js 20+
 //   - Google Chrome or Chromium (set CHROME_PATH if it is not found)
 //   - ffmpeg on PATH (or set FFMPEG=/path/to/ffmpeg)
+//   - gifsicle on PATH (optional, set GIFSICLE=/path/to/gifsicle). When it is
+//     present the GIF gets a small lossy pass that trims the file size.
 //
 // The settings are fixed so a rebuild matches the committed files:
-// 2x resolution (680x252), 16 second loop, 10 fps and a 256-colour palette.
+// 1.5x resolution (510x189), 12 second loop, 8 fps and a 128-colour palette.
+// The narrow GIF is the lightweight mobile fallback, so it uses fewer frames
+// and a smaller canvas than the desktop SVGs while keeping the daisies and
+// wordmark clear on a phone screen.
 // Every SMIL duration is set to the loop length, so the GIF loops cleanly.
 //
 // Frames are drawn on the theme background, then that exact background colour
@@ -33,10 +38,11 @@ const ASSETS = path.join(ROOT, 'assets');
 
 const WIDTH = 340;
 const HEIGHT = 126;
-const SCALE = 2;
-const LOOP_SECONDS = 16;
-const FPS = 10;
-const PALETTE_COLORS = 256;
+const SCALE = 1.5;
+const LOOP_SECONDS = 12;
+const FPS = 8;
+const PALETTE_COLORS = 128;
+const LOSSY = 24;
 const THEMES = [
   { name: 'dark', background: '#0d1117' },
   { name: 'light', background: '#ffffff' },
@@ -57,6 +63,14 @@ function runFfmpeg(ffmpeg, args) {
   }
 }
 
+function findGifsicle() {
+  for (const candidate of [process.env.GIFSICLE, 'gifsicle'].filter(Boolean)) {
+    const result = spawnSync(candidate, ['--version'], { stdio: 'ignore' });
+    if (!result.error && result.status === 0) return candidate;
+  }
+  return null;
+}
+
 async function main() {
   let chromium;
   try {
@@ -65,6 +79,8 @@ async function main() {
     throw new Error('playwright-core is not installed. Run: npm install --no-save --no-package-lock playwright-core');
   }
   const ffmpeg = findFfmpeg();
+  const gifsicle = findGifsicle();
+  if (!gifsicle) console.log('gifsicle not found; keeping the ffmpeg GIF as is');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'moh-footer-gif-'));
   let browser;
   try {
@@ -147,6 +163,16 @@ async function main() {
         '0',
         output,
       ]);
+
+      if (gifsicle) {
+        const optimized = path.join(tmp, `footer-${theme.name}-narrow-opt.gif`);
+        const result = spawnSync(gifsicle, ['-O3', `--lossy=${LOSSY}`, output, '-o', optimized], { encoding: 'utf8' });
+        if (result.status === 0 && fs.existsSync(optimized)) {
+          fs.copyFileSync(optimized, output);
+        } else {
+          console.log(`gifsicle pass skipped for ${theme.name}: ${(result.stderr || '').trim()}`);
+        }
+      }
 
       const header = fs.readFileSync(output).subarray(0, 10);
       if (!['GIF87a', 'GIF89a'].includes(header.subarray(0, 6).toString('ascii'))) {
