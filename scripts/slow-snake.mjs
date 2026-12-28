@@ -1,9 +1,19 @@
 // Slows the animated contribution snake so a full loop is easy to follow.
-// Usage: node scripts/slow-snake.mjs  (reads dist/snake-{dark,light}.svg)
-import { readFile, writeFile } from 'node:fs/promises';
+// Usage: node scripts/slow-snake.mjs
+// Reads dist/snake-{dark,light}.svg (Chainsaw Man colours) and, when present,
+// dist/snake-frieren-{dark,light}.svg (Frieren colours).
+import { access, readFile, writeFile } from 'node:fs/promises';
 
 const FACTOR = 2;
 const files = ['dist/snake-dark.svg', 'dist/snake-light.svg'];
+for (const extra of ['dist/snake-frieren-dark.svg', 'dist/snake-frieren-light.svg']) {
+  try {
+    await access(extra);
+    files.push(extra);
+  } catch {
+    // The Frieren snake files are optional for local runs.
+  }
+}
 let total = 0;
 
 for (const file of files) {

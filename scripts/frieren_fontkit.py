@@ -8,6 +8,7 @@ system temp folder, so a rebuild in CI makes the same bytes every time.
 """
 import base64
 import hashlib
+import io
 import tempfile
 import urllib.request
 from pathlib import Path
