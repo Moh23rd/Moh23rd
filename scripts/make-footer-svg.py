@@ -383,7 +383,7 @@ def flower_markup(kind, cx, cy, R, theme, *, seed, petals=15, missing=2, droop=0
         fvein = vein_path(0.0, fl, fb)
         fang = frng.uniform(0, 360)
         sx = frng.uniform(-0.15, 0.15) * R
-        sy = R * 0.60
+        sy = R * 0.35
         falling = f'''
   <g transform="translate({sx:.2f} {sy:.2f})">
     <g>
