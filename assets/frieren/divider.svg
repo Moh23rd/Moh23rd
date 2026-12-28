@@ -1,22 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="854" height="18" viewBox="0 0 854 18" role="presentation">
-  <defs>
-    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="854" y2="0">
-      <stop offset="0" stop-color="#5E96F0" stop-opacity="0" />
-      <stop offset="0.18" stop-color="#5E96F0" stop-opacity="0.7" />
-      <stop offset="0.42" stop-color="#D6A84F" stop-opacity="1" />
-      <stop offset="0.5" stop-color="#F0D9A0" stop-opacity="1" />
-      <stop offset="0.58" stop-color="#D6A84F" stop-opacity="1" />
-      <stop offset="0.82" stop-color="#5E96F0" stop-opacity="0.7" />
-      <stop offset="1" stop-color="#5E96F0" stop-opacity="0" />
-    </linearGradient>
-  </defs>
   <g opacity="0">
     <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.35;1" dur="1.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0.25 0.1 0.25 1;0 0 1 1" />
-    <rect x="0" y="8.3" width="854" height="1.4" fill="url(#line)" />
-    <path d="M427.00,3.20 Q428.16,7.84 432.80,9.00 Q428.16,10.16 427.00,14.80 Q425.84,10.16 421.20,9.00 Q425.84,7.84 427.00,3.20 Z" fill="#D6A84F"><animate attributeName="opacity" values="0.6;1.0;0.6" dur="4.2s" begin="-0.8s" repeatCount="indefinite" /></path>
-    <path d="M404.00,6.50 Q404.50,8.50 406.50,9.00 Q404.50,9.50 404.00,11.50 Q403.50,9.50 401.50,9.00 Q403.50,8.50 404.00,6.50 Z" fill="#5E96F0"><animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.2s" begin="-2.4s" repeatCount="indefinite" /></path>
-    <path d="M450.00,6.50 Q450.50,8.50 452.50,9.00 Q450.50,9.50 450.00,11.50 Q449.50,9.50 447.50,9.00 Q449.50,8.50 450.00,6.50 Z" fill="#5E96F0"><animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.2s" begin="-2.4s" repeatCount="indefinite" /></path>
-    <path d="M388.00,7.50 Q388.30,8.70 389.50,9.00 Q388.30,9.30 388.00,10.50 Q387.70,9.30 386.50,9.00 Q387.70,8.70 388.00,7.50 Z" fill="#D6A84F"><animate attributeName="opacity" values="0.25;0.8;0.25" dur="4.2s" begin="-3.3s" repeatCount="indefinite" /></path>
-    <path d="M466.00,7.50 Q466.30,8.70 467.50,9.00 Q466.30,9.30 466.00,10.50 Q465.70,9.30 464.50,9.00 Q465.70,8.70 466.00,7.50 Z" fill="#D6A84F"><animate attributeName="opacity" values="0.25;0.8;0.25" dur="4.2s" begin="-3.3s" repeatCount="indefinite" /></path>
+    <rect x="66" y="8.25" width="303" height="1.5" rx="0.75" fill="#4C7FE0" />
+    <rect x="485" y="8.25" width="303" height="1.5" rx="0.75" fill="#4C7FE0" />
+    <path d="M427.00,2.80 Q428.24,7.76 433.20,9.00 Q428.24,10.24 427.00,15.20 Q425.76,10.24 420.80,9.00 Q425.76,7.76 427.00,2.80 Z" fill="#C9963E"><animate attributeName="opacity" values="0.6;1.0;0.6" dur="4.2s" begin="-0.8s" repeatCount="indefinite" /></path>
+    <path d="M401.00,6.20 Q401.56,8.44 403.80,9.00 Q401.56,9.56 401.00,11.80 Q400.44,9.56 398.20,9.00 Q400.44,8.44 401.00,6.20 Z" fill="#D05C90"><animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.2s" begin="-2.4s" repeatCount="indefinite" /></path>
+    <path d="M453.00,6.20 Q453.56,8.44 455.80,9.00 Q453.56,9.56 453.00,11.80 Q452.44,9.56 450.20,9.00 Q452.44,8.44 453.00,6.20 Z" fill="#279E8B"><animate attributeName="opacity" values="0.35;0.95;0.35" dur="4.2s" begin="-2.4s" repeatCount="indefinite" /></path>
+    <path d="M385.00,7.30 Q385.34,8.66 386.70,9.00 Q385.34,9.34 385.00,10.70 Q384.66,9.34 383.30,9.00 Q384.66,8.66 385.00,7.30 Z" fill="#7A63D9"><animate attributeName="opacity" values="0.25;0.8;0.25" dur="4.2s" begin="-3.3s" repeatCount="indefinite" /></path>
+    <path d="M469.00,7.30 Q469.34,8.66 470.70,9.00 Q469.34,9.34 469.00,10.70 Q468.66,9.34 467.30,9.00 Q468.66,8.66 469.00,7.30 Z" fill="#CC7A2E"><animate attributeName="opacity" values="0.25;0.8;0.25" dur="4.2s" begin="-3.3s" repeatCount="indefinite" /></path>
   </g>
 </svg>
