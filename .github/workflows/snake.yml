@@ -25,6 +25,8 @@ jobs:
           outputs: |
             dist/snake-dark.svg?palette=github-dark&color_snake=#ff3b30&color_dots=#242021,#3d0b0e,#6e1016,#a3161f,#e11d2e
             dist/snake-light.svg?palette=github&color_snake=#c1121f&color_dots=#ece3e3,#d8a7aa,#b85c64,#9b1c26,#c1121f
+            dist/snake-frieren-dark.svg?palette=github-dark&color_snake=#e7c57a&color_dots=#131e38,#1f3a6e,#2f5fae,#4f88e0,#7fb4ff
+            dist/snake-frieren-light.svg?palette=github&color_snake=#b4852e&color_dots=#eef3fb,#d7e3f7,#a9c4ef,#6f9be6,#3d73d0
       - name: Slow down the snake animation
         run: node scripts/slow-snake.mjs
       - name: Publish to output branch
