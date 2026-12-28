@@ -15,9 +15,9 @@
 //
 // The settings are fixed so a rebuild matches the committed files:
 // 2x resolution (680x260), 16 second loop, 10 fps and a 96-colour palette.
-// The palette is kept small because the narrow footer has soft gradients and
-// the GIF is stored as full frames; 96 colours look smooth and keep the file
-// close to the size of the Chainsaw Man footer GIF.
+// The narrow footer uses flat solid colours, and the palette is kept small
+// because the GIF is stored as full frames; 96 colours keep the file close to
+// the size of the Chainsaw Man footer GIF.
 // Every SMIL duration is set to the loop length, so the GIF loops cleanly.
 // Frames are drawn on the theme background, then that exact background colour
 // is made transparent, so the footer blends with the page in dark and light

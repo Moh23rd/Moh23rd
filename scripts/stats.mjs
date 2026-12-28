@@ -1,6 +1,6 @@
 // Builds the language stat cards for the profile README.
 // Two themes share one layout:
-//   frieren      -> navy, silver, gold and azure (used by the active README)
+//   frieren      -> navy, silver, gold and a wide colourful palette (used by the active README)
 //   chainsaw-man -> red, black and cream (kept for themes/chainsaw-man)
 //
 // Usage: node scripts/stats.mjs                        (both themes)
@@ -39,8 +39,8 @@ const THEMES = {
       muted: '#9DB0D4',
       track: '#131E38',
     },
-    // Azure, gold, pale blue, deep gold, royal blue.
-    palette: ['#6FA8FF', '#E6C477', '#A7C4F2', '#B58A3A', '#3B63B8'],
+    // Azure, gold, mint, rose, violet, amber, pale blue. Never one flat blue.
+    palette: ['#6FA8FF', '#F1CE7C', '#6FE0C2', '#F59BBF', '#B9A6FF', '#F5AE6E', '#8FC4FF'],
   },
 };
 const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
