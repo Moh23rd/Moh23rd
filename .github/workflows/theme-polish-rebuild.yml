@@ -1,0 +1,75 @@
+name: Rebuild theme polish assets (temp)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: theme-polish-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python packages
+        run: pip install fonttools brotli pillow
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Install ffmpeg and gifsicle
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg gifsicle
+
+      - name: Install playwright-core
+        run: npm install --no-save --no-package-lock playwright-core
+
+      - name: Rebuild Frieren SVGs
+        run: |
+          python3 scripts/make-frieren-headings-svg.py
+          python3 scripts/make-frieren-intro-svg.py
+          python3 scripts/make-frieren-quote-svg.py
+          python3 scripts/make-frieren-footer-svg.py
+
+      - name: Rebuild Chainsaw Man SVGs and headings
+        run: |
+          python3 scripts/make-intro-svg.py
+          python3 scripts/make-quote-svg.py
+          python3 scripts/make-footer-svg.py
+          python3 scripts/fix-typing-headings.py
+
+      - name: Rebuild language cards
+        run: node scripts/stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Rebuild narrow footer GIFs
+        run: |
+          node scripts/make-footer-gif.mjs
+          node scripts/make-frieren-footer-gif.mjs
+
+      - name: Commit rebuilt assets
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then echo "No asset changes"; exit 0; fi
+          git commit -m "Rebuild theme graphics, footer GIFs and language cards"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main
