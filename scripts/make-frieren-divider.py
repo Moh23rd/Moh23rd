@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the Frieren divider: a thin azure-to-gold line with a four-point star.
+"""Builds the Frieren divider: two solid lines with colourful four-point stars.
 
-The line fades to transparent at both ends so it blends into the page on both
-light and dark themes. The centre star and its two small companions twinkle
-slowly. No emojis, no slashes.
+No gradients: the line is one flat azure colour, and the centre star and its
+colourful companions twinkle slowly. The palette reads well on both light and
+dark GitHub backgrounds. No emojis, no slashes.
 """
 from pathlib import Path
 
@@ -11,8 +11,16 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'assets' / 'frieren' / 'divider.svg'
 
 W, H = 854, 18
-GOLD = '#D6A84F'
-AZURE = '#5E96F0'
+LINE = '#4C7FE0'
+
+# (x, y, r, colour, dur, begin, low, high)
+STARS = [
+    (427, 9, 6.2, '#C9963E', 4.2, -0.8, 0.60, 1.0),
+    (401, 9, 2.8, '#D05C90', 4.2, -2.4, 0.35, 0.95),
+    (453, 9, 2.8, '#279E8B', 4.2, -2.4, 0.35, 0.95),
+    (385, 9, 1.7, '#7A63D9', 4.2, -3.3, 0.25, 0.80),
+    (469, 9, 1.7, '#CC7A2E', 4.2, -3.3, 0.25, 0.80),
+]
 
 
 def star(cx, cy, r, pinch=0.20):
@@ -34,30 +42,21 @@ def twinkle(dur, begin, lo, hi):
 
 
 def build():
-    cx = W / 2
+    left_w = 427 - 58 - 66
+    right_x = 427 + 58
+    star_svg = '\n'.join(
+        f'    <path d="{star(x, y, r)}" fill="{col}">{twinkle(dur, begin, lo, hi)}</path>'
+        for x, y, r, col, dur, begin, lo, hi in STARS)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
         f'viewBox="0 0 {W} {H}" role="presentation">\n'
-        f'  <defs>\n'
-        f'    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0">\n'
-        f'      <stop offset="0" stop-color="{AZURE}" stop-opacity="0" />\n'
-        f'      <stop offset="0.18" stop-color="{AZURE}" stop-opacity="0.7" />\n'
-        f'      <stop offset="0.42" stop-color="{GOLD}" stop-opacity="1" />\n'
-        f'      <stop offset="0.5" stop-color="#F0D9A0" stop-opacity="1" />\n'
-        f'      <stop offset="0.58" stop-color="{GOLD}" stop-opacity="1" />\n'
-        f'      <stop offset="0.82" stop-color="{AZURE}" stop-opacity="0.7" />\n'
-        f'      <stop offset="1" stop-color="{AZURE}" stop-opacity="0" />\n'
-        f'    </linearGradient>\n'
-        f'  </defs>\n'
         f'  <g opacity="0">\n'
         f'    <animate attributeName="opacity" values="0;1;1" keyTimes="0;0.35;1" '
-        f'dur="1.6s" begin="0s" fill="freeze" calcMode="spline" keySplines="0.25 0.1 0.25 1;0 0 1 1" />\n'
-        f'    <rect x="0" y="8.3" width="{W}" height="1.4" fill="url(#line)" />\n'
-        f'    <path d="{star(cx, 9, 5.8)}" fill="{GOLD}">{twinkle(4.2, -0.8, 0.6, 1.0)}</path>\n'
-        f'    <path d="{star(cx - 23, 9, 2.5)}" fill="{AZURE}">{twinkle(4.2, -2.4, 0.35, 0.95)}</path>\n'
-        f'    <path d="{star(cx + 23, 9, 2.5)}" fill="{AZURE}">{twinkle(4.2, -2.4, 0.35, 0.95)}</path>\n'
-        f'    <path d="{star(cx - 39, 9, 1.5)}" fill="{GOLD}">{twinkle(4.2, -3.3, 0.25, 0.8)}</path>\n'
-        f'    <path d="{star(cx + 39, 9, 1.5)}" fill="{GOLD}">{twinkle(4.2, -3.3, 0.25, 0.8)}</path>\n'
+        f'dur="1.6s" begin="0s" fill="freeze" calcMode="spline" '
+        f'keySplines="0.25 0.1 0.25 1;0 0 1 1" />\n'
+        f'    <rect x="66" y="8.25" width="{left_w}" height="1.5" rx="0.75" fill="{LINE}" />\n'
+        f'    <rect x="{right_x}" y="8.25" width="{left_w}" height="1.5" rx="0.75" fill="{LINE}" />\n'
+        f'{star_svg}\n'
         f'  </g>\n'
         f'</svg>\n'
     )
