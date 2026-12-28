@@ -11,7 +11,7 @@ scripts/make-frieren-flowers.py and embedded below). A gold crescent moon
 and four-point stars in gold, azure, rose, mint, violet and amber twinkle
 above, and small motes of light drift upward. Three widths (wide, mid, narrow)
 and two themes (dark, light). Every animation is a smooth loop so the narrow
-footer also converts cleanly to a 16 second GIF.
+footer also converts cleanly to a 12 second GIF.
 """
 import base64
 import math
@@ -70,7 +70,7 @@ STARS = [
     (620, 198, 1.6, 'gold', 4.8, -2.2, 0.30, 0.9),
 ]
 
-# The narrow SVG becomes a 16 second GIF, so it carries fewer moving parts
+# The narrow SVG becomes a 12 second GIF, so it carries fewer moving parts
 # (a smaller set of stars and motes) to keep the GIF light.
 SOFT_STARS = [
     (34, 30, 2.6, 'gold', 4.6, -1.2, 0.35, 1.0),
@@ -354,7 +354,7 @@ def build(V, theme, font, blossom_uri):
         f'      <circle cx="{moon_x + moon_r * 0.44:.2f}" cy="{moon_y - moon_r * 0.26:.2f}" '
         f'r="{moon_r * 0.84:.2f}" fill="black" />\n'
         f'    </mask>\n'
-        f'    <image id="blossom" x="{-fw / 2:.2f}" y="{(-fh):.2f}" width="{fw:.2f}" height="{fh:.2f}" '
+        f'    <image id="blossom" x="{-fw / 2:.2f}" y="{-fh:.2f}" width="{fw:.2f}" height="{fh:.2f}" '
         f'preserveAspectRatio="none" href="{blossom_uri}" />'
     )
 
@@ -362,7 +362,8 @@ def build(V, theme, font, blossom_uri):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
         'role="img" aria-label="MOH23RD in a solid gold Cinzel wordmark over a colourful magical circle, '
         'with real blue moonweed blossoms from the anime in the bottom corners, a gold crescent moon and twinkling stars">\n'
-        '  <style>\n    ' + font_face_css(font) + '\n  </style>\n'
+        '  <title>MOH23RD</title>\n'
+        f'  <style>\n    ' + font_face_css(font) + '\n  </style>\n'
         '  <defs>\n' + defs + '\n  </defs>\n'
         + magic_circle(cx, wc, Rc, pal, animate=not soft) + '\n'
         + '\n'.join(stars_svg) + '\n'
