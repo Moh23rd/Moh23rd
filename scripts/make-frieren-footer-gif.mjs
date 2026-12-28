@@ -11,13 +11,13 @@
 //   - Google Chrome or Chromium (set CHROME_PATH if it is not found)
 //   - ffmpeg on PATH (or set FFMPEG=/path/to/ffmpeg)
 //   - gifsicle on PATH (optional, set GIFSICLE=/path/to/gifsicle). When it is
-//     present the GIF gets a small lossy pass that trims about 10% of bytes.
+//     present the GIF gets a small lossy pass that trims the file size.
 //
 // The settings are fixed so a rebuild matches the committed files:
-// 2x resolution (680x260), 16 second loop, 10 fps and a 96-colour palette.
-// The narrow footer uses flat solid colours, and the palette is kept small
-// because the GIF is stored as full frames; 96 colours keep the file close to
-// the size of the Chainsaw Man footer GIF.
+// 1.5x resolution (510x195), 12 second loop, 8 fps and an 80-colour palette.
+// The narrow GIF is the lightweight mobile fallback, so it uses fewer frames
+// and a smaller canvas than the desktop SVGs while keeping the wordmark and
+// moonweed clear on a phone screen.
 // Every SMIL duration is set to the loop length, so the GIF loops cleanly.
 // Frames are drawn on the theme background, then that exact background colour
 // is made transparent, so the footer blends with the page in dark and light
@@ -36,11 +36,11 @@ const ASSETS = path.join(ROOT, 'assets', 'frieren');
 
 const WIDTH = 340;
 const HEIGHT = 130;
-const SCALE = 2;
-const LOOP_SECONDS = 16;
-const FPS = 10;
-const PALETTE_COLORS = 96;
-const LOSSY = 20;
+const SCALE = 1.5;
+const LOOP_SECONDS = 12;
+const FPS = 8;
+const PALETTE_COLORS = 80;
+const LOSSY = 24;
 const THEMES = [
   { name: 'dark', background: '#0d1117' },
   { name: 'light', background: '#ffffff' },
