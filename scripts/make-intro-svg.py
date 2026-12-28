@@ -4,7 +4,9 @@
 Five lines in three widths (wide, mid, narrow) and two themes (dark, light).
 Each line types in from left to right. Word gaps use a small red blood-drop
 shape between the words, plus one at the start of each line (no emojis, no
-slashes). Share Tech Mono (SIL OFL) is embedded as base64 WOFF2.
+slashes). Share Tech Mono (SIL OFL) is embedded as base64 WOFF2. The clips are
+fully open by default, so the intro stays visible where SVG animation does not
+run (such as the GitHub mobile app) and the animation only closes it to type.
 """
 import base64
 from pathlib import Path
@@ -133,17 +135,24 @@ def build(V, text_color, icon_color):
 
     lines_svg = []
     defs = []
+    plans = []
     t = START
-    for i, words in enumerate(LINES):
+    for words in LINES:
         width, items = layout_line(words, V)
-        baseline = base_y + i * line_h
         dur = max(MIN_DUR, round(width / V['speed'], 2))
+        plans.append((width, items, t, dur))
+        t += dur + PAUSE
+    end = t
+    total = round(end + 0.4, 2)
+    for i, (width, items, start, dur) in enumerate(plans):
+        baseline = base_y + i * line_h
         clip_y = baseline - clip_y_pad
         defs.append(
             f'    <clipPath id="c{i}">\n'
-            f'      <rect x="{(W - width) / 2:.2f}" y="{clip_y:.2f}" width="0" height="{clip_h:.2f}">\n'
-            f'        <animate attributeName="width" from="0" to="{width:.2f}" '
-            f'begin="{t:.2f}s" dur="{dur:.2f}s" fill="freeze" calcMode="linear" />\n'
+            f'      <rect x="{(W - width) / 2:.2f}" y="{clip_y:.2f}" width="{width:.2f}" height="{clip_h:.2f}">\n'
+            f'        <animate attributeName="width" values="0;0;{width:.2f};{width:.2f}" '
+            f'keyTimes="0;{start / total:.5f};{(start + dur) / total:.5f};1" '
+            f'dur="{total:.2f}s" begin="0s" fill="freeze" calcMode="linear" />\n'
             f'      </rect>\n'
             f'    </clipPath>'
         )
@@ -162,11 +171,11 @@ def build(V, text_color, icon_color):
                 )
         parts.append('  </g>')
         lines_svg.append('\n'.join(parts))
-        t += dur + PAUSE
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         'aria-label="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; '
         'anime, games and soccer; books, music and podcasts; photography">\n'
+        '  <title>About Moh23rd</title>\n'
         '  <style>\n'
         '    @font-face {\n'
         '      font-family: \'Share Tech Mono\';\n'
@@ -176,7 +185,7 @@ def build(V, text_color, icon_color):
         '    }\n'
         '  </style>\n'
         '  <defs>\n' + '\n'.join(defs) + '\n  </defs>\n' + '\n'.join(lines_svg) + '\n</svg>\n'
-    ), t, H
+    ), end, H
 
 
 def main():
