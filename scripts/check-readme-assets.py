@@ -13,6 +13,7 @@ not fail the run.
 """
 import concurrent.futures
 import os
+import random
 import re
 import sys
 import struct
@@ -30,7 +31,8 @@ THEMES = [
 ]
 SLOW_MS = 8000
 TIMEOUT = 25
-TRIES = 3
+TRIES = 5
+MAX_WORKERS = 3
 MAX_BYTES = 8 * 1024 * 1024
 LINK_READ_BYTES = 64 * 1024
 BLOCKED_CODES = (401, 403, 405, 406, 429)
@@ -120,6 +122,17 @@ def image_kind(data):
     return None, 'response is not an image'
 
 
+def sleep_before_retry(attempt, error=None):
+    """Back off further on each retry, and honour Retry-After when given."""
+    delay = min(30, 2 ** (attempt + 1))
+    if isinstance(error, urllib.error.HTTPError):
+        try:
+            delay = max(delay, min(30, float(error.headers.get('Retry-After', ''))))
+        except (TypeError, ValueError):
+            pass
+    time.sleep(delay + random.uniform(0, 0.5))
+
+
 def check_one(url):
     started = time.monotonic()
     last_error = 'request failed'
@@ -156,10 +169,12 @@ def check_one(url):
             last_error = f'HTTP {error.code}'
             if error.code not in (429, 500, 502, 503, 504):
                 break
+            if attempt + 1 < TRIES:
+                sleep_before_retry(attempt, error)
         except Exception as error:  # network errors, timeouts and bad URLs
             last_error = f'{type(error).__name__}: {error}'
-        if attempt + 1 < TRIES:
-            time.sleep(2 * (attempt + 1))
+            if attempt + 1 < TRIES:
+                sleep_before_retry(attempt)
     ms = int((time.monotonic() - started) * 1000)
     return {
         'url': url,
@@ -213,10 +228,12 @@ def check_link(url):
             last_error = f'HTTP {error.code}'
             if error.code not in (408, 500, 502, 503, 504):
                 break
+            if attempt + 1 < TRIES:
+                sleep_before_retry(attempt, error)
         except Exception as error:  # network errors, timeouts and bad URLs
             last_error = f'{type(error).__name__}: {error}'
-        if attempt + 1 < TRIES:
-            time.sleep(2 * (attempt + 1))
+            if attempt + 1 < TRIES:
+                sleep_before_retry(attempt)
     ms = int((time.monotonic() - started) * 1000)
     return {
         'url': url,
@@ -271,7 +288,7 @@ def main():
     )
     print(f'Themes: {summary}', flush=True)
     print(f'Checking {len(image_urls)} unique README images across {len(themes)} themes...', flush=True)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         image_results = list(pool.map(check_one, image_urls))
     passed_images = [r for r in image_results if r['ok']]
     failed_images = [r for r in image_results if not r['ok']]
@@ -286,7 +303,7 @@ def main():
     link_results = []
     if link_urls:
         print(f'\nChecking {len(link_urls)} unique README and CREDITS links across themes...', flush=True)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
             link_results = list(pool.map(check_link, link_urls))
     passed_links = [r for r in link_results if r['ok'] and not r['blocked']]
     blocked_links = [r for r in link_results if r['ok'] and r['blocked']]
