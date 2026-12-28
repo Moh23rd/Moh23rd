@@ -144,7 +144,7 @@ def build(V, theme, qfont, afont):
             if kt[k] <= kt[k - 1]:
                 kt[k] = min(1.0, kt[k - 1] + 0.0001)
         parts = [
-            '<g opacity="0">',
+            '    <g opacity="0">',
             f'      <animate attributeName="opacity" values="0;0;1;1;0;0" '
             f'keyTimes="{";".join(f"{k:.5f}" for k in kt)}" dur="{TOTAL_CYCLE:g}s" '
             f'begin="0s" repeatCount="indefinite" calcMode="linear" />',
