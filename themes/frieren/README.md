@@ -53,8 +53,12 @@
 <a href="https://github.com/Moh23rd"><img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/cards/profile-summary.svg" width="100%" alt="Moh23rd GitHub profile summary" /></a>
 
 <picture>
-  <source media="(max-width: 480px)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-narrow.svg" />
-  <source media="(max-width: 1100px)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-mid.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-narrow.svg" />
+  <source media="(max-width: 480px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-narrow-light.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-mid.svg" />
+  <source media="(max-width: 1100px) and (prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-mid-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-wide.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-wide-light.svg" />
   <img src="https://raw.githubusercontent.com/Moh23rd/Moh23rd/main/assets/frieren/stats/language-cards-wide.svg" alt="Language stats: repositories by language and top languages by code" />
 </picture>
 
