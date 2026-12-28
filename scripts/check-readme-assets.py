@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Checks every image and link in the profile README.
+"""Checks every image and link in the profile README files.
 
-The README loads images saved in this repository, the snake on the output
-branch, and the profile views badge from hits.sh. This script requests each
-image and checks that it is a real image. It also requests every plain link in
-README.md and CREDITS.md. A broken or missing image or link fails the run; a
-slow response is marked SLOW in the report, and a site that blocks automated
-checks (HTTP 401, 403, 405, 406 or 429) is marked BLOCKED and does not fail the
-run.
+Checks the active root README.md and CREDITS.md and both saved theme copies in
+themes/frieren/ and themes/chainsaw-man/. The READMEs load images saved in this
+repository, the snake on the output branch, and the profile views badge from
+hits.sh. This script requests each unique image and checks that it is a real
+image. It also requests every unique plain link in the README and CREDITS
+files. A broken or missing image or link, or a missing theme file, fails the
+run; a slow response is marked SLOW in the report, and a site that blocks
+automated checks (HTTP 401, 403, 405, 406 or 429) is marked BLOCKED and does
+not fail the run.
 """
 import concurrent.futures
 import os
@@ -21,8 +23,11 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-README = ROOT / 'README.md'
-CREDITS = ROOT / 'CREDITS.md'
+THEMES = [
+    ('active', ROOT / 'README.md', ROOT / 'CREDITS.md'),
+    ('frieren', ROOT / 'themes' / 'frieren' / 'README.md', ROOT / 'themes' / 'frieren' / 'CREDITS.md'),
+    ('chainsaw-man', ROOT / 'themes' / 'chainsaw-man' / 'README.md', ROOT / 'themes' / 'chainsaw-man' / 'CREDITS.md'),
+]
 SLOW_MS = 8000
 TIMEOUT = 25
 TRIES = 3
@@ -230,15 +235,42 @@ def short_url(url):
 
 
 def main():
-    if not README.exists():
-        print(f'README.md not found at {README}', file=sys.stderr)
+    problems = []
+    themes = []
+    image_urls = []
+    for name, readme, credits in THEMES:
+        label = readme.relative_to(ROOT).as_posix()
+        if not readme.exists():
+            problems.append(f'{label} not found')
+            continue
+        urls = read_image_urls(readme)
+        if not urls:
+            problems.append(f'No image URLs found in {label}')
+            continue
+        themes.append((name, readme, credits, urls))
+        for url in urls:
+            if url not in image_urls:
+                image_urls.append(url)
+    if problems:
+        for problem in problems:
+            print(problem, file=sys.stderr)
         return 1
-    image_urls = read_image_urls(README)
-    if not image_urls:
-        print('No image URLs found in README.md', file=sys.stderr)
-        return 1
-    link_urls = read_link_urls([README, CREDITS], set(image_urls))
-    print(f'Checking {len(image_urls)} README images...', flush=True)
+
+    image_set = set(image_urls)
+    link_urls = []
+    theme_links = {}
+    for name, readme, credits, _ in themes:
+        links = read_link_urls([readme, credits], image_set)
+        theme_links[name] = links
+        for url in links:
+            if url not in link_urls:
+                link_urls.append(url)
+    summary = '; '.join(
+        f'{name} {len(urls)} images / {len(theme_links[name])} links'
+        for name, _, _, urls in themes
+    )
+    print(f'Themes: {summary}', flush=True)
+    print(f'Checking {len(image_urls)} unique README images across {len(themes)} themes...', flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         image_results = list(pool.map(check_one, image_urls))
     passed_images = [r for r in image_results if r['ok']]
@@ -253,7 +285,7 @@ def main():
 
     link_results = []
     if link_urls:
-        print(f'\nChecking {len(link_urls)} README and CREDITS links...', flush=True)
+        print(f'\nChecking {len(link_urls)} unique README and CREDITS links across themes...', flush=True)
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             link_results = list(pool.map(check_link, link_urls))
     passed_links = [r for r in link_results if r['ok'] and not r['blocked']]
@@ -273,7 +305,16 @@ def main():
     lines = [
         '# README image and link check',
         '',
-        f"Checked {len(image_results)} images: {len(passed_images)} passed, {len(failed_images)} failed, {len(slow_images)} slow (over {SLOW_MS // 1000} s).",
+        f'Checked {len(themes)} theme file sets (active root files, themes/frieren, themes/chainsaw-man).',
+        '',
+        '| Theme | Images | Links |',
+        '| --- | --- | --- |',
+    ]
+    for name, _, _, urls in themes:
+        lines.append(f'| {name} | {len(urls)} | {len(theme_links[name])} |')
+    lines += [
+        '',
+        f"Checked {len(image_results)} unique images: {len(passed_images)} passed, {len(failed_images)} failed, {len(slow_images)} slow (over {SLOW_MS // 1000} s).",
         '',
         '| Result | Time | Size | Type | URL |',
         '| --- | --- | --- | --- | --- |',
@@ -286,7 +327,7 @@ def main():
         )
     lines += [
         '',
-        f"Checked {len(link_results)} links: {len(passed_links)} passed, {len(blocked_links)} blocked, {len(failed_links)} failed, {len(slow_links)} slow (over {SLOW_MS // 1000} s).",
+        f"Checked {len(link_results)} unique links: {len(passed_links)} passed, {len(blocked_links)} blocked, {len(failed_links)} failed, {len(slow_links)} slow (over {SLOW_MS // 1000} s).",
         '',
         '| Result | Time | HTTP | Detail | URL |',
         '| --- | --- | --- | --- | --- |',
