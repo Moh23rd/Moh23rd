@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Builds the animated Frieren intro SVGs.
+
+Five lines in three widths (wide, mid, narrow) and two themes (dark, light).
+Each line types in from left to right. A gold four-point star opens every line
+and small azure four-point stars separate the words (no emojis, no slashes).
+EB Garamond SemiBold (SIL OFL) is embedded as a small base64 WOFF2 subset.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from frieren_fontkit import load_font, font_face_css, text_width  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'assets' / 'frieren'
+
+LINES = [
+    ['CSS', 'Flutter', 'JavaScript', 'Kotlin'],
+    ['clean UI', 'smooth UX'],
+    ['anime', 'games', 'soccer'],
+    ['books', 'music', 'podcasts'],
+    ['photography'],
+]
+
+WEIGHT = 600
+VARIANTS = {
+    '': {'W': 680, 'fs': 33.0, 'lead': 0.34, 'sep': 0.24, 'gap': 0.32,
+         'lh': 1.42, 'pad': 56, 'speed': 310.0},
+    'mid': {'W': 580, 'fs': 30.0, 'lead': 0.33, 'sep': 0.235, 'gap': 0.31,
+            'lh': 1.42, 'pad': 42, 'speed': 290.0},
+    'narrow': {'W': 390, 'fs': 24.5, 'lead': 0.30, 'sep': 0.21, 'gap': 0.27,
+               'lh': 1.42, 'pad': 22, 'speed': 245.0},
+}
+TOP_PAD = 0.38
+BOTTOM_PAD = 0.36
+START = 0.25
+MIN_DUR = 0.55
+PAUSE = 0.30
+
+THEMES = {
+    'dark': {'text': '#E9F0FB', 'lead': '#E8C77B', 'sep': '#8CBBFF'},
+    'light': {'text': '#1E2E52', 'lead': '#A5762A', 'sep': '#3568C9'},
+}
+
+FONT_CHARS = ''.join(sorted({ch for line in LINES for word in line for ch in word}))
+
+
+def star(cx, cy, r, pinch=0.20):
+    k = r * pinch
+    return (
+        f'M{cx:.2f},{cy - r:.2f} '
+        f'Q{cx + k:.2f},{cy - k:.2f} {cx + r:.2f},{cy:.2f} '
+        f'Q{cx + k:.2f},{cy + k:.2f} {cx:.2f},{cy + r:.2f} '
+        f'Q{cx - k:.2f},{cy + k:.2f} {cx - r:.2f},{cy:.2f} '
+        f'Q{cx - k:.2f},{cy - k:.2f} {cx:.2f},{cy - r:.2f} Z'
+    )
+
+
+def fit_fs(V, font):
+    """Shrink the font size a little if the longest line would not fit."""
+    fs = V['fs']
+    for _ in range(8):
+        widest = max(layout_line(words, V, fs, font)[0] for words in LINES)
+        limit = V['W'] - 2 * V['pad']
+        if widest <= limit:
+            return fs
+        fs *= limit / widest
+    return fs
+
+
+def layout_line(words, V, fs, font):
+    W = V['W']
+    lead_r = V['lead'] * fs
+    sep_r = V['sep'] * fs
+    gap = V['gap'] * fs
+    word_ws = [text_width(w, fs, font) for w in words]
+    width = (2 * lead_r + gap + sum(word_ws)
+             + (len(words) - 1) * (2 * gap + 2 * sep_r))
+    items = []
+    x = (W - width) / 2
+    items.append(('star', x + lead_r, lead_r, 'lead'))
+    x += 2 * lead_r + gap
+    for i, word in enumerate(words):
+        items.append(('word', x, word, word_ws[i]))
+        x += word_ws[i]
+        if i < len(words) - 1:
+            x += gap
+            items.append(('star', x + sep_r, sep_r, 'sep'))
+            x += 2 * sep_r + gap
+    return width, items
+
+
+def build(V, theme, font):
+    colors = THEMES[theme]
+    W = V['W']
+    fs = fit_fs(V, font)
+    ymax = max(font['glyph_y'][ch][1] for ch in FONT_CHARS if ch.strip())
+    ymin = min(font['glyph_y'][ch][0] for ch in FONT_CHARS if ch.strip())
+    line_h = V['lh'] * fs
+    first_base = (TOP_PAD + ymax) * fs
+    H = int(round(first_base + (len(LINES) - 1) * line_h
+                  + (-ymin + BOTTOM_PAD) * fs))
+    clip_pad = 4.0
+
+    defs = []
+    groups = []
+    t = START
+    for i, words in enumerate(LINES):
+        width, items = layout_line(words, V, fs, font)
+        baseline = first_base + i * line_h
+        dur = max(MIN_DUR, round(width / V['speed'], 2))
+        left = (W - width) / 2
+        clip_y = baseline - ymax * fs - clip_pad
+        clip_h = (ymax - ymin) * fs + 2 * clip_pad
+        defs.append(
+            f'    <clipPath id="c{i}">\n'
+            f'      <rect x="{left - clip_pad / 2:.2f}" y="{clip_y:.2f}" width="0" height="{clip_h:.2f}">\n'
+            f'        <animate attributeName="width" from="0" to="{width + clip_pad:.2f}" '
+            f'begin="{t:.2f}s" dur="{dur:.2f}s" fill="freeze" calcMode="linear" />\n'
+            f'      </rect>\n'
+            f'    </clipPath>'
+        )
+        parts = [f'  <g clip-path="url(#c{i})">']
+        for kind, x, *rest in items:
+            if kind == 'star':
+                r, role = rest
+                cx = x
+                cy = baseline - 0.30 * fs
+                parts.append(
+                    f'    <path d="{star(cx, cy, r)}" fill="{colors[role]}" />')
+            else:
+                word, wwidth = rest
+                parts.append(
+                    f'    <text x="{x:.2f}" y="{baseline:.2f}" '
+                    f'font-family="\'EB Garamond\', Georgia, \'Times New Roman\', serif" '
+                    f'font-weight="{WEIGHT}" font-size="{fs:.2f}" fill="{colors["text"]}" '
+                    f'xml:space="preserve" textLength="{wwidth:.2f}" '
+                    f'lengthAdjust="spacing">{word}</text>')
+        parts.append('  </g>')
+        groups.append('\n'.join(parts))
+        t += dur + PAUSE
+
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+        f'viewBox="0 0 {W} {H}" role="img" '
+        'aria-label="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; '
+        'anime, games and soccer; books, music and podcasts; photography">\n'
+        f'  <style>\n    {font_face_css(font)}\n  </style>\n'
+        f'  <defs>\n' + '\n'.join(defs) + '\n  </defs>\n'
+        + '\n'.join(groups) + '\n</svg>\n'
+    ), t, H, fs
+
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    font = load_font('ebgaramond', WEIGHT, FONT_CHARS)
+    for key, V in VARIANTS.items():
+        suffix = f'-{key or "wide"}'
+        end = 0.0
+        for theme in ('dark', 'light'):
+            svg, end, H, fs = build(V, theme, font)
+            (OUT / f'intro-{theme}{suffix}.svg').write_text(svg)
+        print(f'intro{suffix}: {V["W"]}x{H}, fs {fs:.2f}, ends {end:.2f}s, {len(svg.encode())} bytes')
+
+
+if __name__ == '__main__':
+    main()
