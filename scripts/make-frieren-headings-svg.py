@@ -4,7 +4,9 @@
 Two headings (the MOH23RD wordmark and the GITHUB STATS label) for the dark and
 light themes: Cinzel Bold (SIL OFL) in one solid colour per heading, with no
 gradients, and colourful four-point stars that twinkle beside the words. Each
-heading fades in from the left with a clip reveal, then stays in place.
+heading fades in from the left with a clip reveal, then stays in place. The
+clip starts fully open, so the word stays visible where SVG animation does not
+run (such as the GitHub mobile app) and the animation only closes it briefly.
 """
 import sys
 from pathlib import Path
@@ -86,13 +88,14 @@ def build(key, V, font, theme):
         for x, y, r, col, dur, begin, lo, hi in stars)
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
-        f'viewBox="0 0 {W} {H}" role="img" aria-label="{text.title()}">\n'
+        f'viewBox="0 0 {W} {H}" role="img" aria-label="{text}">\n'
+        f'  <title>{text}</title>\n'
         f'  <style>\n    {font_face_css(font)}\n  </style>\n'
         f'  <defs>\n'
         f'    <clipPath id="reveal">\n'
-        f'      <rect x="{left - 13:.2f}" y="0" width="0" height="{H}">\n'
+        f'      <rect x="{left - 13:.2f}" y="0" width="{reveal_w:.2f}" height="{H}">\n'
         f'        <animate attributeName="width" values="0;{reveal_w:.2f}" '
-        f'keyTimes="0;1" dur="{V["dur"]:.2f}s" begin="0.15s" fill="freeze" '
+        f'keyTimes="0;1" dur="{V["dur"]:.2f}s" begin="0s" fill="freeze" '
         f'calcMode="spline" keySplines="0.25 0.1 0.25 1" />\n'
         f'      </rect>\n'
         f'    </clipPath>\n'
