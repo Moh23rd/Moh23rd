@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="170" viewBox="0 0 390 170" role="img" aria-label="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; anime, games and soccer; books, music and podcasts; photography">
+  <style>
+    @font-face {
+      font-family: 'EB Garamond';
+      font-style: normal;
+      font-weight: 600;
+      src: url(data:font/woff2;base64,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) format('woff2');
+    }
+  </style>
+  <defs>
+    <clipPath id="c0">
+      <rect x="20.00" y="4.70" width="0" height="30.76">
+        <animate attributeName="width" from="0" to="350.00" begin="0.25s" dur="1.41s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+    <clipPath id="c1">
+      <rect x="78.87" y="37.22" width="0" height="30.76">
+        <animate attributeName="width" from="0" to="232.26" begin="1.96s" dur="0.93s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+    <clipPath id="c2">
+      <rect x="76.52" y="69.74" width="0" height="30.76">
+        <animate attributeName="width" from="0" to="236.96" begin="3.19s" dur="0.95s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+    <clipPath id="c3">
+      <rect x="66.67" y="102.26" width="0" height="30.76">
+        <animate attributeName="width" from="0" to="256.65" begin="4.44s" dur="1.03s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+    <clipPath id="c4">
+      <rect x="122.54" y="134.78" width="0" height="30.76">
+        <animate attributeName="width" from="0" to="144.91" begin="5.77s" dur="0.58s" fill="freeze" calcMode="linear" />
+      </rect>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#c0)">
+    <path d="M28.87,11.11 Q30.24,16.60 35.74,17.98 Q30.24,19.35 28.87,24.85 Q27.50,19.35 22.00,17.98 Q27.50,16.60 28.87,11.11 Z" fill="#E8C77B" />
+    <text x="41.92" y="24.85" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="38.41" lengthAdjust="spacing">CSS</text>
+    <path d="M91.32,13.17 Q92.29,17.02 96.13,17.98 Q92.29,18.94 91.32,22.79 Q90.36,18.94 86.51,17.98 Q90.36,17.02 91.32,13.17 Z" fill="#8CBBFF" />
+    <text x="102.32" y="24.85" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="65.36" lengthAdjust="spacing">Flutter</text>
+    <path d="M178.67,13.17 Q179.63,17.02 183.48,17.98 Q179.63,18.94 178.67,22.79 Q177.71,18.94 173.86,17.98 Q177.71,17.02 178.67,13.17 Z" fill="#8CBBFF" />
+    <text x="189.66" y="24.85" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="94.68" lengthAdjust="spacing">JavaScript</text>
+    <path d="M295.33,13.17 Q296.29,17.02 300.14,17.98 Q296.29,18.94 295.33,22.79 Q294.37,18.94 290.52,17.98 Q294.37,17.02 295.33,13.17 Z" fill="#8CBBFF" />
+    <text x="306.33" y="24.85" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="61.67" lengthAdjust="spacing">Kotlin</text>
+  </g>
+  <g clip-path="url(#c1)">
+    <path d="M87.74,43.63 Q89.11,49.12 94.61,50.50 Q89.11,51.87 87.74,57.37 Q86.37,51.87 80.87,50.50 Q86.37,49.12 87.74,43.63 Z" fill="#E8C77B" />
+    <text x="100.79" y="57.37" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="77.61" lengthAdjust="spacing">clean UI</text>
+    <path d="M189.40,45.69 Q190.36,49.54 194.21,50.50 Q190.36,51.46 189.40,55.31 Q188.44,51.46 184.59,50.50 Q188.44,49.54 189.40,45.69 Z" fill="#8CBBFF" />
+    <text x="200.39" y="57.37" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="108.74" lengthAdjust="spacing">smooth UX</text>
+  </g>
+  <g clip-path="url(#c2)">
+    <path d="M85.39,76.15 Q86.77,81.64 92.26,83.02 Q86.77,84.39 85.39,89.89 Q84.02,84.39 78.52,83.02 Q84.02,81.64 85.39,76.15 Z" fill="#E8C77B" />
+    <text x="98.45" y="89.89" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="56.38" lengthAdjust="spacing">anime</text>
+    <path d="M165.82,78.21 Q166.79,82.06 170.63,83.02 Q166.79,83.98 165.82,87.83 Q164.86,83.98 161.01,83.02 Q164.86,82.06 165.82,78.21 Z" fill="#8CBBFF" />
+    <text x="176.82" y="89.89" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="56.25" lengthAdjust="spacing">games</text>
+    <path d="M244.06,78.21 Q245.02,82.06 248.86,83.02 Q245.02,83.98 244.06,87.83 Q243.09,83.98 239.25,83.02 Q243.09,82.06 244.06,78.21 Z" fill="#8CBBFF" />
+    <text x="255.05" y="89.89" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="56.43" lengthAdjust="spacing">soccer</text>
+  </g>
+  <g clip-path="url(#c3)">
+    <path d="M75.54,108.67 Q76.92,114.17 82.41,115.54 Q76.92,116.91 75.54,122.41 Q74.17,116.91 68.67,115.54 Q74.17,114.17 75.54,108.67 Z" fill="#E8C77B" />
+    <text x="88.60" y="122.41" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="55.01" lengthAdjust="spacing">books</text>
+    <path d="M154.60,110.73 Q155.56,114.58 159.41,115.54 Q155.56,116.50 154.60,120.35 Q153.64,116.50 149.79,115.54 Q153.64,114.58 154.60,110.73 Z" fill="#8CBBFF" />
+    <text x="165.59" y="122.41" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="54.44" lengthAdjust="spacing">music</text>
+    <path d="M231.02,110.73 Q231.99,114.58 235.83,115.54 Q231.99,116.50 231.02,120.35 Q230.06,116.50 226.22,115.54 Q230.06,114.58 231.02,110.73 Z" fill="#8CBBFF" />
+    <text x="242.02" y="122.41" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="79.31" lengthAdjust="spacing">podcasts</text>
+  </g>
+  <g clip-path="url(#c4)">
+    <path d="M131.41,141.19 Q132.79,146.69 138.28,148.06 Q132.79,149.43 131.41,154.93 Q130.04,149.43 124.54,148.06 Q130.04,146.69 131.41,141.19 Z" fill="#E8C77B" />
+    <text x="144.47" y="154.93" font-family="'EB Garamond', Georgia, 'Times New Roman', serif" font-weight="600" font-size="22.90" fill="#E9F0FB" xml:space="preserve" textLength="120.99" lengthAdjust="spacing">photography</text>
+  </g>
+</svg>
