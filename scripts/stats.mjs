@@ -1,25 +1,48 @@
 // Builds the language stat cards for the profile README.
-// All colours stay in the red, black and cream palette.
-// Usage: node scripts/stats.mjs            (writes ../assets/stats/)
-//        node scripts/stats.mjs <outDir>   (writes to another folder)
+// Two themes share one layout:
+//   frieren      -> navy, silver, gold and azure (used by the active README)
+//   chainsaw-man -> red, black and cream (kept for themes/chainsaw-man)
+//
+// Usage: node scripts/stats.mjs                        (both themes)
+//        node scripts/stats.mjs --theme frieren        (one theme)
+//        node scripts/stats.mjs <outDir>               (Chainsaw Man theme into <outDir>)
+//        node scripts/stats.mjs --theme frieren <outDir>
 
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const USER = 'Moh23rd';
-const OUT_DIR = process.argv[2] || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'stats');
 
-const C = {
-  bg: '#0D0D0D',
-  border: '#4A0A0F',
-  red: '#FF3B30',
-  cream: '#F2E9E4',
-  muted: '#A89690',
-  track: '#1C1415',
+const THEMES = {
+  'chainsaw-man': {
+    dir: path.join(ROOT, 'assets', 'stats'),
+    C: {
+      bg: '#0D0D0D',
+      border: '#4A0A0F',
+      accent: '#FF3B30',
+      text: '#F2E9E4',
+      muted: '#A89690',
+      track: '#1C1415',
+    },
+    // Red, cream, deep red, light red, maroon. Never green, yellow or teal.
+    palette: ['#E11D2E', '#F2E9E4', '#9B1C26', '#FF6B5C', '#5A0D15'],
+  },
+  frieren: {
+    dir: path.join(ROOT, 'assets', 'frieren', 'stats'),
+    C: {
+      bg: '#0B1326',
+      border: '#223763',
+      accent: '#E7C57A',
+      text: '#E9F0FB',
+      muted: '#9DB0D4',
+      track: '#131E38',
+    },
+    // Azure, gold, pale blue, deep gold, royal blue.
+    palette: ['#6FA8FF', '#E6C477', '#A7C4F2', '#B58A3A', '#3B63B8'],
+  },
 };
-// Red, cream, deep red, light red, maroon. Never green, yellow or teal.
-const PALETTE = ['#E11D2E', '#F2E9E4', '#9B1C26', '#FF6B5C', '#5A0D15'];
 const SANS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif";
 const MONO = "Consolas, 'DejaVu Sans Mono', 'Courier New', monospace";
 
@@ -144,7 +167,8 @@ const NARROW = {
 
 // One card drawn at (ox, oy) inside a parent SVG. Layouts:
 // wide -> 520x200 card, compact -> the MID or NARROW card.
-function cardMarkup({ title, meta, rows, layout: L, ox = 0, oy = 0, clipId = 'bar', wide = true }) {
+function cardMarkup({ title, meta, rows, layout: L, ox = 0, oy = 0, clipId = 'bar', wide = true, theme }) {
+  const C = theme.C;
   const W = L.W;
   const H = L.H;
   const barX = L.pad;
@@ -172,7 +196,7 @@ function cardMarkup({ title, meta, rows, layout: L, ox = 0, oy = 0, clipId = 'ba
       const right = x + colW;
       return [
         `<rect x="${ox + x}" y="${oy + y - L.rowTop}" width="${L.square}" height="${L.square}" rx="2" fill="${row.color}"/>`,
-        `<text x="${ox + x + L.square + 7}" y="${oy + y}" font-family="${SANS}" font-size="${L.nameFs}" fill="${C.cream}">${escapeXml(row.name)}</text>`,
+        `<text x="${ox + x + L.square + 7}" y="${oy + y}" font-family="${SANS}" font-size="${L.nameFs}" fill="${C.text}">${escapeXml(row.name)}</text>`,
         `<text x="${ox + right}" y="${oy + y}" text-anchor="end" font-family="${MONO}" font-size="${L.pctFs}" fill="${C.muted}">${row.percent}%</text>`,
       ].join('');
     })
@@ -181,8 +205,8 @@ function cardMarkup({ title, meta, rows, layout: L, ox = 0, oy = 0, clipId = 'ba
   const radius = wide ? 14 : 12;
   return [
     `<rect x="${ox + 0.5}" y="${oy + 0.5}" width="${W - 1}" height="${H - 1}" rx="${radius}" fill="${C.bg}" stroke="${C.border}"/>`,
-    `<rect x="${ox + L.pad}" y="${oy + L.accentY}" width="${L.accentW}" height="${L.accentH}" fill="${C.red}"/>`,
-    `<text x="${ox + L.titleX}" y="${oy + L.titleY}" font-family="${SANS}" font-size="${L.titleFs}" font-weight="700" letter-spacing="${L.titleLs}" fill="${C.red}">${escapeXml(title)}</text>`,
+    `<rect x="${ox + L.pad}" y="${oy + L.accentY}" width="${L.accentW}" height="${L.accentH}" fill="${C.accent}"/>`,
+    `<text x="${ox + L.titleX}" y="${oy + L.titleY}" font-family="${SANS}" font-size="${L.titleFs}" font-weight="700" letter-spacing="${L.titleLs}" fill="${C.accent}">${escapeXml(title)}</text>`,
     `<text x="${ox + W - L.pad}" y="${oy + L.metaY}" text-anchor="end" font-family="${MONO}" font-size="${L.metaFs}" letter-spacing="${L.metaLs}" fill="${C.muted}">${escapeXml(meta)}</text>`,
     `<line x1="${ox + L.pad}" y1="${oy + L.lineY}" x2="${ox + W - L.pad}" y2="${oy + L.lineY}" stroke="${C.border}"/>`,
     `<rect x="${ox + barX}" y="${oy + barY}" width="${barW}" height="${L.barH}" rx="${L.barRx}" fill="${C.track}"/>`,
@@ -197,9 +221,9 @@ function clipMarkup({ layout: L, ox = 0, oy = 0, clipId = 'bar' }) {
   return `<clipPath id="${clipId}"><rect x="${ox + barX}" y="${oy + L.barY}" width="${barW}" height="${L.barH}" rx="${L.barRx}"/></clipPath>`;
 }
 
-function renderCard(params) {
-  const { title, meta, aria, rows } = params;
-  const body = cardMarkup({ ...params, layout: WIDE });
+function renderCard(params, theme) {
+  const { aria } = params;
+  const body = cardMarkup({ ...params, layout: WIDE, theme });
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDE.W}" height="${WIDE.H}" viewBox="0 0 ${WIDE.W} ${WIDE.H}" role="img" aria-label="${escapeXml(aria)}">
   <defs>
     ${clipMarkup({ layout: WIDE, clipId: 'bar' })}
@@ -209,7 +233,7 @@ function renderCard(params) {
 `;
 }
 
-function renderCombined({ W, H, aria, cards }) {
+function renderCombined({ W, H, aria, cards }, theme) {
   const defs = cards.map((card) => clipMarkup({ layout: card.layout, ox: card.ox, oy: card.oy, clipId: card.clipId })).join('\n    ');
   const groups = cards
     .map(
@@ -223,6 +247,7 @@ function renderCombined({ W, H, aria, cards }) {
           oy: card.oy,
           clipId: card.clipId,
           wide: card.layout === WIDE,
+          theme,
         })}</g>`
     )
     .join('\n  ');
@@ -235,7 +260,7 @@ function renderCombined({ W, H, aria, cards }) {
 `;
 }
 
-function buildRows(entries, maxRows) {
+function buildRows(entries, maxRows, palette) {
   const sorted = [...entries].sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
   const top = sorted.slice(0, maxRows);
   const rest = sorted.slice(maxRows);
@@ -245,11 +270,94 @@ function buildRows(entries, maxRows) {
   const { total, percents } = toPercentages(top.map((r) => r.value));
   return {
     total,
-    rows: top.map((row, i) => ({ ...row, color: PALETTE[i % PALETTE.length], percent: percents[i] })),
+    rows: top.map((row, i) => ({ ...row, color: palette[i % palette.length], percent: percents[i] })),
   };
 }
 
+function parseSelection(args) {
+  if (args[0] === '--theme') {
+    const name = args[1];
+    if (!THEMES[name]) throw new Error(`Unknown theme "${name}". Use frieren or chainsaw-man.`);
+    const theme = { name, ...THEMES[name] };
+    if (args[2]) theme.dir = path.resolve(args[2]);
+    return [theme];
+  }
+  if (args[0]) {
+    return [{ name: 'chainsaw-man', ...THEMES['chainsaw-man'], dir: path.resolve(args[0]) }];
+  }
+  return Object.entries(THEMES).map(([name, theme]) => ({ name, ...theme }));
+}
+
+async function writeTheme(theme, repoEntries, codeEntries) {
+  const repoCard = buildRows(repoEntries, 5, theme.palette);
+  const codeCard = buildRows(codeEntries, 4, theme.palette);
+  const repoCount = repoCard.rows.reduce((sum, r) => sum + r.value, 0);
+  const reposInfo = {
+    title: 'REPOSITORIES BY LANGUAGE',
+    meta: `${repoCount} REPOS`,
+    aria: 'Repositories by primary language',
+    rows: repoCard.rows,
+  };
+  const codeInfo = {
+    title: 'TOP LANGUAGES BY CODE',
+    meta: formatBytes(codeCard.total),
+    aria: 'Top languages by code size',
+    rows: codeCard.rows,
+  };
+  const reposSvg = renderCard(reposInfo, theme);
+  const codeSvg = renderCard(codeInfo, theme);
+
+  // Side-by-side pair for wide screens.
+  const wideGap = 20;
+  const wideW = WIDE.W * 2 + wideGap;
+  const wideSvg = renderCombined({
+    W: wideW,
+    H: WIDE.H,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: WIDE, ox: 0, oy: 0, clipId: 'cards-wide-repos' },
+      { ...codeInfo, layout: WIDE, ox: WIDE.W + wideGap, oy: 0, clipId: 'cards-wide-code' },
+    ],
+  }, theme);
+
+  // Stacked pair for tablets (two 500px cards).
+  const midGap = 14;
+  const midSvg = renderCombined({
+    W: MID.W,
+    H: MID.H * 2 + midGap,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: MID, ox: 0, oy: 0, clipId: 'cards-mid-repos' },
+      { ...codeInfo, layout: MID, ox: 0, oy: MID.H + midGap, clipId: 'cards-mid-code' },
+    ],
+  }, theme);
+
+  // Stacked pair for phones (two 300px cards).
+  const narrowGap = 10;
+  const narrowSvg = renderCombined({
+    W: NARROW.W,
+    H: NARROW.H * 2 + narrowGap,
+    aria: 'Language stats: repositories by language and top languages by code',
+    cards: [
+      { ...reposInfo, layout: NARROW, ox: 0, oy: 0, clipId: 'cards-narrow-repos' },
+      { ...codeInfo, layout: NARROW, ox: 0, oy: NARROW.H + narrowGap, clipId: 'cards-narrow-code' },
+    ],
+  }, theme);
+
+  await mkdir(theme.dir, { recursive: true });
+  await writeFile(path.join(theme.dir, 'repos-by-language.svg'), reposSvg);
+  await writeFile(path.join(theme.dir, 'code-by-language.svg'), codeSvg);
+  await writeFile(path.join(theme.dir, 'language-cards-wide.svg'), wideSvg);
+  await writeFile(path.join(theme.dir, 'language-cards-mid.svg'), midSvg);
+  await writeFile(path.join(theme.dir, 'language-cards-narrow.svg'), narrowSvg);
+
+  console.log(`[${theme.name}] Repositories:`, repoCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
+  console.log(`[${theme.name}] Code:`, codeCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
+  console.log(`[${theme.name}] Wrote cards to`, path.relative(ROOT, theme.dir) || theme.dir);
+}
+
 async function main() {
+  const selection = parseSelection(process.argv.slice(2));
   const repos = await getJson(`https://api.github.com/users/${USER}/repos?per_page=100&type=owner`);
   const owned = repos.filter((repo) => !repo.fork && !repo.archived);
 
@@ -269,78 +377,11 @@ async function main() {
     }
   }
 
-  const repoCard = buildRows(
-    [...repoCounts].map(([name, value]) => ({ name, value })),
-    5,
-  );
-  const codeCard = buildRows(
-    [...byteCounts].map(([name, value]) => ({ name, value })),
-    4,
-  );
-
-  const repoCount = repoCard.rows.reduce((sum, r) => sum + r.value, 0);
-  const reposInfo = {
-    title: 'REPOSITORIES BY LANGUAGE',
-    meta: `${repoCount} REPOS`,
-    aria: 'Repositories by primary language',
-    rows: repoCard.rows,
-  };
-  const codeInfo = {
-    title: 'TOP LANGUAGES BY CODE',
-    meta: formatBytes(codeCard.total),
-    aria: 'Top languages by code size',
-    rows: codeCard.rows,
-  };
-  const reposSvg = renderCard(reposInfo);
-  const codeSvg = renderCard(codeInfo);
-
-  // Side-by-side pair for wide screens.
-  const wideGap = 20;
-  const wideW = WIDE.W * 2 + wideGap;
-  const wideSvg = renderCombined({
-    W: wideW,
-    H: WIDE.H,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: WIDE, ox: 0, oy: 0, clipId: 'cards-wide-repos' },
-      { ...codeInfo, layout: WIDE, ox: WIDE.W + wideGap, oy: 0, clipId: 'cards-wide-code' },
-    ],
-  });
-
-  // Stacked pair for tablets (two 500px cards).
-  const midGap = 14;
-  const midSvg = renderCombined({
-    W: MID.W,
-    H: MID.H * 2 + midGap,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: MID, ox: 0, oy: 0, clipId: 'cards-mid-repos' },
-      { ...codeInfo, layout: MID, ox: 0, oy: MID.H + midGap, clipId: 'cards-mid-code' },
-    ],
-  });
-
-  // Stacked pair for phones (two 300px cards).
-  const narrowGap = 10;
-  const narrowSvg = renderCombined({
-    W: NARROW.W,
-    H: NARROW.H * 2 + narrowGap,
-    aria: 'Language stats: repositories by language and top languages by code',
-    cards: [
-      { ...reposInfo, layout: NARROW, ox: 0, oy: 0, clipId: 'cards-narrow-repos' },
-      { ...codeInfo, layout: NARROW, ox: 0, oy: NARROW.H + narrowGap, clipId: 'cards-narrow-code' },
-    ],
-  });
-
-  await mkdir(OUT_DIR, { recursive: true });
-  await writeFile(path.join(OUT_DIR, 'repos-by-language.svg'), reposSvg);
-  await writeFile(path.join(OUT_DIR, 'code-by-language.svg'), codeSvg);
-  await writeFile(path.join(OUT_DIR, 'language-cards-wide.svg'), wideSvg);
-  await writeFile(path.join(OUT_DIR, 'language-cards-mid.svg'), midSvg);
-  await writeFile(path.join(OUT_DIR, 'language-cards-narrow.svg'), narrowSvg);
-
-  console.log('Repositories:', repoCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
-  console.log('Code:', codeCard.rows.map((r) => `${r.name} ${r.percent}%`).join(', '));
-  console.log('Wrote cards to', OUT_DIR);
+  const repoEntries = [...repoCounts].map(([name, value]) => ({ name, value }));
+  const codeEntries = [...byteCounts].map(([name, value]) => ({ name, value }));
+  for (const theme of selection) {
+    await writeTheme(theme, repoEntries, codeEntries);
+  }
 }
 
 main().catch((err) => {

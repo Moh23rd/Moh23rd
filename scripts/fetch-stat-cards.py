@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Fetches the streak and profile summary cards into assets/cards/.
+"""Fetches the streak and profile summary cards for both profile themes.
+
+Frieren (active README) cards go to assets/frieren/cards/.
+Chainsaw Man (themes/chainsaw-man) cards stay in assets/cards/.
 
 The README loads the saved SVG files from this repository. That avoids the
 long image cache on the card services' own URLs. Run from the repo root:
@@ -8,7 +11,7 @@ long image cache on the card services' own URLs. Run from the repo root:
 
 Each request carries a fresh query value so the services do not return an
 old cached copy. Both responses must be valid SVG cards with the expected
-text. If either request fails, the workflow fails and the old files stay.
+text. If any request fails, the workflow fails and the old files stay.
 
 Both services can show old totals for hours or longer. To keep the cards
 current, the contribution total and public repo count are replaced with live
@@ -24,7 +27,58 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / 'assets' / 'cards'
+CARD_SETS = [
+    {
+        'theme': 'Frieren',
+        'dir': ROOT / 'assets' / 'frieren' / 'cards',
+        'cards': [
+            {
+                'name': 'profile-summary',
+                'url': (
+                    'https://github-profile-summary-cards.vercel.app/api/cards/profile-details'
+                    '?username=Moh23rd&theme=github_dark&bg_color=0B1326&title_color=E7C57A'
+                    '&text_color=E9F0FB&icon_color=7FB4FF&border_color=223763&chart_color=7FB4FF'
+                ),
+                'texts': ('Contributions on GitHub',),
+            },
+            {
+                'name': 'streak',
+                'url': (
+                    'https://streak-stats.demolab.com/?user=Moh23rd&theme=dark&hide_border=true'
+                    '&ring=E7C57A&fire=7FB4FF&currStreakLabel=E7C57A&background=0B1326'
+                    '&stroke=E7C57A20&sideLabels=E9F0FB&dates=9DB0D4&currStreakNum=E9F0FB'
+                    '&sideNums=E9F0FB'
+                ),
+                'texts': ('Total Contributions', 'Current Streak', 'Longest Streak'),
+            },
+        ],
+    },
+    {
+        'theme': 'Chainsaw Man',
+        'dir': ROOT / 'assets' / 'cards',
+        'cards': [
+            {
+                'name': 'profile-summary',
+                'url': (
+                    'https://github-profile-summary-cards.vercel.app/api/cards/profile-details'
+                    '?username=Moh23rd&theme=github_dark&bg_color=0D0D0D&title_color=FF3B30'
+                    '&text_color=F2E9E4&icon_color=FF3B30&border_color=4A0A0F&chart_color=FF3B30'
+                ),
+                'texts': ('Contributions on GitHub',),
+            },
+            {
+                'name': 'streak',
+                'url': (
+                    'https://streak-stats.demolab.com/?user=Moh23rd&theme=dark&hide_border=true'
+                    '&ring=FF3B30&fire=E11D2E&currStreakLabel=FF3B30&background=0D0D0D'
+                    '&stroke=FF3B3020&sideLabels=F2E9E4&dates=F2E9E4&currStreakNum=F2E9E4'
+                    '&sideNums=F2E9E4'
+                ),
+                'texts': ('Total Contributions', 'Current Streak', 'Longest Streak'),
+            },
+        ],
+    },
+]
 TIMEOUT = 30
 TRIES = 3
 MAX_BYTES = 256 * 1024
@@ -34,27 +88,6 @@ HEADERS = {
     'User-Agent': 'Mozilla/5.0 (compatible; moh23rd-profile-card-refresh/1.0)',
     'Accept': 'image/svg+xml,image/*;q=0.8,*/*;q=0.1',
 }
-CARDS = [
-    {
-        'name': 'profile-summary',
-        'url': (
-            'https://github-profile-summary-cards.vercel.app/api/cards/profile-details'
-            '?username=Moh23rd&theme=github_dark&bg_color=0D0D0D&title_color=FF3B30'
-            '&text_color=F2E9E4&icon_color=FF3B30&border_color=4A0A0F&chart_color=FF3B30'
-        ),
-        'texts': ('Contributions on GitHub',),
-    },
-    {
-        'name': 'streak',
-        'url': (
-            'https://streak-stats.demolab.com/?user=Moh23rd&theme=dark&hide_border=true'
-            '&ring=FF3B30&fire=E11D2E&currStreakLabel=FF3B30&background=0D0D0D'
-            '&stroke=FF3B3020&sideLabels=F2E9E4&dates=F2E9E4&currStreakNum=F2E9E4'
-            '&sideNums=F2E9E4'
-        ),
-        'texts': ('Total Contributions', 'Current Streak', 'Longest Streak'),
-    },
-]
 
 
 def fetch(url, headers=None, max_bytes=MAX_BYTES):
@@ -163,24 +196,26 @@ def main():
         print(f'ERROR: live totals: {error}', file=sys.stderr)
         return 1
     print(f"Live totals: {totals['total']:,} contributions, {totals['repos']} public repos")
-    for card in CARDS:
-        print(f"Fetching {card['name']} card")
-        try:
-            text = fetch(card['url'])
-            validate(card, text)
-            if card['name'] == 'profile-summary':
-                text = apply_counts(text, totals['total'], totals['repos'])
+    for card_set in CARD_SETS:
+        for card in card_set['cards']:
+            label = f"{card_set['theme']} {card['name']} card"
+            print(f'Fetching {label}')
+            try:
+                text = fetch(card['url'])
                 validate(card, text)
-            elif card['name'] == 'streak':
-                text = apply_streak_total(text, totals['total'])
-                validate(card, text)
-        except Exception as error:
-            print(f"ERROR: {card['name']}: {error}", file=sys.stderr)
-            return 1
-        results.append((card['name'], text))
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    for name, text in results:
-        destination = OUT_DIR / f'{name}.svg'
+                if card['name'] == 'profile-summary':
+                    text = apply_counts(text, totals['total'], totals['repos'])
+                    validate(card, text)
+                elif card['name'] == 'streak':
+                    text = apply_streak_total(text, totals['total'])
+                    validate(card, text)
+            except Exception as error:
+                print(f'ERROR: {label}: {error}', file=sys.stderr)
+                return 1
+            results.append((card_set['dir'], card['name'], text))
+    for directory, name, text in results:
+        directory.mkdir(parents=True, exist_ok=True)
+        destination = directory / f'{name}.svg'
         destination.write_text(text, encoding='utf-8')
         print(f"Saved {destination.relative_to(ROOT)} ({len(text.encode('utf-8'))} bytes)")
     return 0
