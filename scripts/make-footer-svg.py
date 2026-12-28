@@ -383,7 +383,7 @@ def flower_markup(kind, cx, cy, R, theme, *, seed, petals=15, missing=2, droop=0
         fvein = vein_path(0.0, fl, fb)
         fang = frng.uniform(0, 360)
         sx = frng.uniform(-0.15, 0.15) * R
-        sy = R * 0.35
+        sy = R * 0.60
         falling = f'''
   <g transform="translate({sx:.2f} {sy:.2f})">
     <g>
@@ -545,6 +545,7 @@ def build(V, theme):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         'aria-label="Wilted MOH23RD wordmark with dying white daisies on the left corners and dying red daisies on the right corners">\n'
+        '  <title>MOH23RD</title>\n'
         '  <style>\n'
         '    @font-face {\n'
         '      font-family: \'Orbitron\';\n'
