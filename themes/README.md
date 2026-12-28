@@ -2,28 +2,29 @@
 
 The root `README.md` and `CREDITS.md` hold the active theme. Both themes keep their own copy here, together with their assets, so you can switch at any time.
 
-## Frieren: Beyond Journey's End (active)
+## Chainsaw Man (active)
 
-- Root files: `README.md`, `CREDITS.md` (copies are in `themes/frieren/`).
-- Assets: everything under `assets/frieren/` plus `output/snake-frieren-{dark,light}.svg` on the `output` branch.
+- Root files: `README.md`, `CREDITS.md` (copies are in `themes/chainsaw-man/`).
+- Assets stay at their original paths: `assets/intro-*`, `assets/quote-*`, `assets/footer-*`, `assets/headings/`, `assets/official/`, `assets/cards/`, `assets/stats/`, `assets/divider.svg`, and `output/snake-{dark,light}.svg` on the `output` branch.
+- Palette: red, black, cream and white. Fonts: Share Tech Mono, EB Garamond and Orbitron.
+
+## Frieren: Beyond Journey's End (saved)
+
+- Saved files: `themes/frieren/README.md` and `themes/frieren/CREDITS.md`.
+- Assets stay untouched under `assets/frieren/` plus `output/snake-frieren-{dark,light}.svg` on the `output` branch.
 - Palette: moonlit navy, gold, azure, rose, mint, violet and amber. All generated graphics use flat solid colours, one colour per text, with no gradients. Fonts: Cinzel and EB Garamond.
-
-## Chainsaw Man
-
-- Saved files: `themes/chainsaw-man/README.md` and `themes/chainsaw-man/CREDITS.md`.
-- Assets stay untouched at their original paths: `assets/intro-*`, `assets/quote-*`, `assets/footer-*`, `assets/headings/`, `assets/official/`, `assets/cards/`, `assets/stats/`, `assets/divider.svg`, and `output/snake-{dark,light}.svg` on the `output` branch.
-- To switch back, replace the root files with the saved ones:
-
-```sh
-cp themes/chainsaw-man/README.md README.md
-cp themes/chainsaw-man/CREDITS.md CREDITS.md
-```
-
-To return to Frieren later:
+- To switch to Frieren, replace the root files with the saved ones:
 
 ```sh
 cp themes/frieren/README.md README.md
 cp themes/frieren/CREDITS.md CREDITS.md
+```
+
+To return to Chainsaw Man later:
+
+```sh
+cp themes/chainsaw-man/README.md README.md
+cp themes/chainsaw-man/CREDITS.md CREDITS.md
 ```
 
 ## Scheduled jobs
