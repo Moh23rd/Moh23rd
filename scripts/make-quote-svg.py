@@ -5,7 +5,9 @@ Ten short quotes cycle in place: each quote types in from left to right, holds
 for a few seconds, fades out, and passes to the next. Three widths (wide, mid,
 narrow) and two themes (dark, light). Long quotes wrap into balanced lines so
 nothing gets clipped on a phone. EB Garamond Medium (SIL OFL) is embedded as a
-small base64 WOFF2 subset that holds exactly the glyphs used here.
+small base64 WOFF2 subset that holds exactly the glyphs used here. Clips and
+opacity default to the finished state for the first quote, so a quote stays
+visible where SVG animation does not run (such as the GitHub mobile app).
 """
 import base64
 from pathlib import Path
@@ -197,7 +199,9 @@ def build(V, text_color, accent_color):
         type_total = max(0.95, min(2.35, 0.45 + len(quote) * 0.028))
         weights = [max(1, len(line)) for line in lines]
         total_w = sum(weights)
-        parts = [f'    <g class="q" opacity="0">', opacity_anim]
+        # The first quote is visible by default; later quotes start hidden and
+        # are shown only by the animation.
+        parts = [f'    <g class="q" opacity="{1 if qi == 0 else 0}">', opacity_anim]
         defs.append(f'    <g id="ql{qi}">')
         cursor_t = start + START_TYPE
         for li, line in enumerate(lines):
@@ -210,7 +214,7 @@ def build(V, text_color, accent_color):
             type_end = cursor_t + line_dur
             defs.append(
                 f'      <clipPath id="q{qi}-{li}">\n'
-                f'        <rect x="{x - CLIP_PAD:.2f}" y="{baseline - fs * 1.02:.2f}" width="0" height="{fs * 1.32:.2f}">\n'
+                f'        <rect x="{x - CLIP_PAD:.2f}" y="{baseline - fs * 1.02:.2f}" width="{clip_w:.2f}" height="{fs * 1.32:.2f}">\n'
                 f'          <animate attributeName="width" values="0;0;{clip_w:.2f};{clip_w:.2f};0" '
                 f'keyTimes="0;{cursor_t / TOTAL_CYCLE:.5f};{type_end / TOTAL_CYCLE:.5f};'
                 f'{end / TOTAL_CYCLE:.5f};1" dur="{TOTAL_CYCLE:g}s" begin="0s" '
@@ -237,7 +241,7 @@ def build(V, text_color, accent_color):
         attr_dur = 0.48
         defs.append(
             f'      <clipPath id="q{qi}-a">\n'
-            f'        <rect x="{attr_x - CLIP_PAD:.2f}" y="{attr_y - V["attr_fs"] * 1.02:.2f}" width="0" height="{V["attr_fs"] * 1.36:.2f}">\n'
+            f'        <rect x="{attr_x - CLIP_PAD:.2f}" y="{attr_y - V["attr_fs"] * 1.02:.2f}" width="{attr_clip_w:.2f}" height="{V["attr_fs"] * 1.36:.2f}">\n'
             f'          <animate attributeName="width" values="0;0;{attr_clip_w:.2f};{attr_clip_w:.2f};0" '
             f'keyTimes="0;{attr_start / TOTAL_CYCLE:.5f};{(attr_start + attr_dur) / TOTAL_CYCLE:.5f};'
             f'{end / TOTAL_CYCLE:.5f};1" dur="{TOTAL_CYCLE:g}s" begin="0s" '
@@ -258,6 +262,7 @@ def build(V, text_color, accent_color):
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
         'aria-label="Quotes from Chainsaw Man">\n'
+        '  <title>Quotes from Chainsaw Man</title>\n'
         '  <style>\n'
         '    @font-face {\n'
         '      font-family: \'EB Garamond\';\n'
