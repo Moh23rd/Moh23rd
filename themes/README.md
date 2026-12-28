@@ -4,13 +4,13 @@ The root `README.md` and `CREDITS.md` hold the active theme. Both themes keep th
 
 To switch with one click, open the **Actions** tab, choose **Switch profile theme**, pick `frieren` or `chainsaw-man`, and run the workflow. It copies the chosen `README.md` and `CREDITS.md` to the root, updates the active and saved labels in this file, and commits the change. You can also switch by hand with the commands below.
 
-## Chainsaw Man (saved)
+## Chainsaw Man (active)
 
 - Root files: `README.md`, `CREDITS.md` (copies are in `themes/chainsaw-man/`).
 - Assets stay at their original paths: `assets/intro-*`, `assets/quote-*`, `assets/footer-*`, `assets/headings/`, `assets/official/`, `assets/cards/`, `assets/stats/`, `assets/divider.svg`, and `output/snake-{dark,light}.svg` on the `output` branch.
 - Palette: red, black, cream and white. Fonts: Share Tech Mono, EB Garamond and Orbitron.
 
-## Frieren: Beyond Journey's End (active)
+## Frieren: Beyond Journey's End (saved)
 
 - Saved files: `themes/frieren/README.md` and `themes/frieren/CREDITS.md`.
 - Assets stay untouched under `assets/frieren/` plus `output/snake-frieren-{dark,light}.svg` on the `output` branch.
