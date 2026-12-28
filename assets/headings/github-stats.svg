@@ -3,7 +3,9 @@
     xmlns:xlink='http://www.w3.org/1999/xlink'
     viewBox='0 0 680 72'
     style='background-color: #00000000;'
-    width='680px' height='72px'>
+    width='680px' height='72px'
+    role='img' aria-label='GITHUB STATS'>
+    <title>GITHUB STATS</title>
 
     <style>
 @font-face {
@@ -15,7 +17,7 @@
 }
 </style>
 
-                                <path id='path0'>
+                                <path id='path0' d='m0,36 h680'>
                             <!-- Single line -->
                                 <animate id='d0' attributeName='d' begin='0s'
                     dur='2600ms' fill='freeze'

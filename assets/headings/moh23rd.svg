@@ -3,7 +3,9 @@
     xmlns:xlink='http://www.w3.org/1999/xlink'
     viewBox='0 10 560 50'
     style='background-color: #00000000;'
-    width='560px' height='50px'>
+    width='560px' height='50px'
+    role='img' aria-label='MOH23RD'>
+    <title>MOH23RD</title>
 
     <style>
 @font-face {
@@ -15,7 +17,7 @@
 }
 </style>
 
-                                <path id='path0'>
+                                <path id='path0' d='m0,38 h560'>
                             <!-- Single line -->
                                 <animate id='d0' attributeName='d' begin='0s'
                     dur='2400ms' fill='freeze'

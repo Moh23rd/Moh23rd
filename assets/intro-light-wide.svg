@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="181" viewBox="0 0 680 181" role="img" aria-label="About Moh23rd: CSS, Flutter, JavaScript and Kotlin; clean UI and smooth UX; anime, games and soccer; books, music and podcasts; photography">
+  <title>About Moh23rd</title>
   <style>
     @font-face {
       font-family: 'Share Tech Mono';
@@ -9,28 +10,28 @@
   </style>
   <defs>
     <clipPath id="c0">
-      <rect x="124.03" y="1.15" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="431.94" begin="0.25s" dur="1.73s" fill="freeze" calcMode="linear" />
+      <rect x="124.03" y="1.15" width="431.94" height="36.80">
+        <animate attributeName="width" values="0;0;431.94;431.94" keyTimes="0;0.03102;0.24566;1" dur="8.06s" begin="0s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c1">
-      <rect x="210.05" y="36.80" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="259.90" begin="2.32s" dur="1.04s" fill="freeze" calcMode="linear" />
+      <rect x="210.05" y="36.80" width="259.90" height="36.80">
+        <animate attributeName="width" values="0;0;259.90;259.90" keyTimes="0;0.28784;0.41687;1" dur="8.06s" begin="0s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c2">
-      <rect x="201.19" y="72.45" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="277.61" begin="3.70s" dur="1.11s" fill="freeze" calcMode="linear" />
+      <rect x="201.19" y="72.45" width="277.61" height="36.80">
+        <animate attributeName="width" values="0;0;277.61;277.61" keyTimes="0;0.45906;0.59677;1" dur="8.06s" begin="0s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c3">
-      <rect x="188.77" y="108.10" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="302.45" begin="5.15s" dur="1.21s" fill="freeze" calcMode="linear" />
+      <rect x="188.77" y="108.10" width="302.45" height="36.80">
+        <animate attributeName="width" values="0;0;302.45;302.45" keyTimes="0;0.63896;0.78908;1" dur="8.06s" begin="0s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
     <clipPath id="c4">
-      <rect x="262.38" y="143.75" width="0" height="36.80">
-        <animate attributeName="width" from="0" to="155.25" begin="6.70s" dur="0.62s" fill="freeze" calcMode="linear" />
+      <rect x="262.38" y="143.75" width="155.25" height="36.80">
+        <animate attributeName="width" values="0;0;155.25;155.25" keyTimes="0;0.83127;0.90819;1" dur="8.06s" begin="0s" fill="freeze" calcMode="linear" />
       </rect>
     </clipPath>
   </defs>
