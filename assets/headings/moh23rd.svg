@@ -17,14 +17,12 @@
 }
 </style>
 
-                                <path id='path0' d='m0,38 h560'>
+                                <path id='path0' d='m0,50.84 h560'>
                             <!-- Single line -->
                                 <animate id='d0' attributeName='d' begin='0s'
-                    dur='2400ms' fill='freeze'
-                    values='m0,38 h0 ; m0,38 h560 ; m0,38 h560 ; m0,38 h560' keyTimes='0;0.8;0.8;1' />
+                    dur='2400ms' fill='freeze' values='m0,50.84 h0 ; m0,50.84 h560 ; m0,50.84 h560 ; m0,50.84 h560' keyTimes='0;0.8;0.8;1' />
                     </path>
     <text font-family='"Orbitron", monospace' fill='#FF3B30' font-size='44'
-        dominant-baseline='middle'
         x='50%' text-anchor='middle'
         letter-spacing='normal'>
         <textPath xlink:href='#path0'>
