@@ -38,5 +38,5 @@ cp themes/chainsaw-man/CREDITS.md CREDITS.md
 - `.github/workflows/asset-check.yml` checks every image and link in the active root files and in both saved theme copies under `themes/`.
 - `.github/workflows/snake.yml` builds both snakes (`snake-{dark,light}.svg` and `snake-frieren-{dark,light}.svg`).
 - `.github/workflows/footer-gif.yml` rebuilds the slim narrow footer GIFs for both themes (510 px wide, 12 second loop, 8 fps).
-- `scripts/fix-typing-headings.py` keeps the Chainsaw Man headings visible without SVG animation by giving their text path a default full-width line, and adds a title to each heading.
+- `scripts/fix-typing-headings.py` keeps the Chainsaw Man headings visible without SVG animation by giving their text path a default full-width line, centres their text on an explicit cap-height baseline so the words sit in the middle on every SVG renderer, and adds a title to each heading.
 - The Frieren fonts and official media can be rebuilt with `scripts/make-frieren-flowers.py`, `scripts/make-frieren-headings-svg.py`, `scripts/make-frieren-divider.py`, `scripts/make-frieren-intro-svg.py`, `scripts/make-frieren-quote-svg.py`, `scripts/make-frieren-footer-svg.py`, `scripts/make-frieren-footer-gif.mjs` and `scripts/make-frieren-media.py`.

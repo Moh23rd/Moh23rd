@@ -1,0 +1,38 @@
+name: Centre Chainsaw Man headings
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: centre-chainsaw-man-headings
+  cancel-in-progress: false
+
+jobs:
+  headings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the profile repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+
+      - name: Centre the Chainsaw Man headings
+        run: python3 scripts/fix-typing-headings.py
+
+      - name: Commit the headings
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/headings/moh23rd.svg assets/headings/github-stats.svg
+          if git diff --cached --quiet; then
+            echo "Headings are already centred"
+            exit 0
+          fi
+          git commit -m "Centre Chainsaw Man headings without dominant-baseline"
+          git pull --rebase origin main
+          git push origin HEAD:refs/heads/main
